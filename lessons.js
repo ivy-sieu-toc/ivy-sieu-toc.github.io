@@ -21,6 +21,12 @@ window.ST_LESSONS = [
   { id: "tuan-03/nghe", skill: "Tuần 3 · Endangered animals", ic: "🎧", title: "Tuần 3 · Listening", sub: "Form completion: Wildlife volunteer programme · Bài nói: Endangered animals" },
   { id: "tuan-03/doc", skill: "Tuần 3 · Endangered animals", ic: "📖", title: "Tuần 3 · Reading", sub: "Text 1 + The role of the modern zoo · MCQ, TFNG, YNNG, Summary completion" },
   { id: "tuan-03/noi", skill: "Tuần 3 · Endangered animals", ic: "🗣️", title: "Tuần 3 · Speaking", sub: "Part 1: Wild animals · Part 2: A time you were close to a wild animal" },
-  { id: "tuan-03/viet", skill: "Tuần 3 · Endangered animals", ic: "✍️", title: "Tuần 3 · Writing", sub: "Writing Task 2 – Causes & Solutions: Animal extinction" }
+  { id: "tuan-03/viet", skill: "Tuần 3 · Endangered animals", ic: "✍️", title: "Tuần 3 · Writing", sub: "Writing Task 2 – Causes & Solutions: Animal extinction" },
+  { id: "tuan-04/vocab", skill: "Tuần 4 · Technology & Social media", ic: "📚", title: "Tuần 4 · Vocabulary", sub: "Technology in education, social media risks · 30 từ" },
+  { id: "tuan-04/grammar", skill: "Tuần 4 · Technology & Social media", ic: "🧩", title: "Tuần 4 · Grammar", sub: "Gerund & infinitive (V-ing / to V) · Câu bị động" },
+  { id: "tuan-04/nghe", skill: "Tuần 4 · Technology & Social media", ic: "🎧", title: "Tuần 4 · Listening", sub: "Gap-filling: Technology in education · Risks of social media" },
+  { id: "tuan-04/doc", skill: "Tuần 4 · Technology & Social media", ic: "📖", title: "Tuần 4 · Reading", sub: "Social media: Is it all good? · Matching headings, TFNG, Sentence completion" },
+  { id: "tuan-04/noi", skill: "Tuần 4 · Technology & Social media", ic: "🗣️", title: "Tuần 4 · Speaking", sub: "Part 1: Technology · Part 2: A piece of technology you use often" },
+  { id: "tuan-04/viet", skill: "Tuần 4 · Technology & Social media", ic: "✍️", title: "Tuần 4 · Writing", sub: "Writing Task 2 – Advantages & Disadvantages: Video games" }
   /* <<< Luyện tập theo tuần */
 ];

@@ -3,7 +3,7 @@ window.LT_WEEKS = [
   { n: 1, ready: true, ic: "🌅", color: "#1f5f8b", topic: "Daily routine, Hobbies & Leisure", grammar: "Present tenses · Pronouns" },
   { n: 2, ready: true, ic: "⚽", color: "#2e7d32", topic: "Sport", grammar: "Past simple · Past continuous · Past perfect" },
   { n: 3, ready: true, ic: "🐼", color: "#6d4c41", topic: "Endangered animals", grammar: "Present perfect vs Past simple · Cause & effect · Time clauses" },
-  { n: 4, ic: "📱", color: "#4527a0", topic: "Technology & Social media", grammar: "Gerund & infinitive · Passive voice" },
+  { n: 4, ready: true, ic: "📱", color: "#4527a0", topic: "Technology & Social media", grammar: "Gerund & infinitive · Passive voice" },
   { n: 5, ic: "💼", color: "#00695c", topic: "Jobs", grammar: "Wh-questions · Comparison" },
   { n: 6, ic: "🏮", color: "#c62828", topic: "Festivals", grammar: "Relative clauses · Reduced relative clauses" },
   { n: 7, review: true, topic: "Ôn tập Progress test 1", sub: "Ôn tuần 1–6 (làm lại các bài đã học)" },
