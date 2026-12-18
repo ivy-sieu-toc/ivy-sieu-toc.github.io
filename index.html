@@ -4,125 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IVY Siêu tốc</title>
-<meta name="description" content="IVY Siêu tốc: bài nghe, bài đọc tự chấm cho học viên.">
+<meta name="description" content="IVY Siêu tốc: bài nghe, bài đọc IELTS tự chấm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23BB0000%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22Arial%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>IVY</text></svg>">
 <style>
-:root{--ink:#141a3c;--muted:#5d6385;--line:#dfe2ef;--bg:#f4f5fa;--blue:#0b16b0;--blue-dd:#050a55;--st:#e4003a;--st-d:#a1002a;--st-soft:#ffe6ec;--gold:#ffc83d;
- --nghe:#0e6672;--nghe-soft:#e1f3f4;--doc:#0d3b55;--doc-soft:#e3eef6;--radius:20px;--shadow:0 2px 6px rgba(10,20,90,.06),0 10px 30px rgba(10,20,90,.08)}
+:root{--red:#BB0000;--red-d:#8f0000;--ink:#26262E;--muted:#6A6C78;--line:#E8E2DE;--bg:#F4F3F1}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;margin:0;line-height:1.15}
-a{color:inherit}
-.strip{background:var(--blue-dd);color:#c9cdf5;font-size:14px}
-.strip div{max-width:1100px;margin:0 auto;padding:7px 22px;display:flex;gap:10px;flex-wrap:wrap}
-.strip a{color:#fff;text-decoration:none}.strip a:hover{text-decoration:underline}
-.hero{background:linear-gradient(120deg,var(--st-d),var(--st) 55%,#ff5a3c);color:#fff;overflow:hidden;position:relative}
-.hero-in{max-width:1100px;margin:0 auto;padding:34px 22px 40px;display:flex;gap:24px;align-items:center}
-.hero-in>div{flex:1}
-.hero .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
-.hero h1{font-size:clamp(38px,6vw,62px);margin:10px 0 6px;letter-spacing:-.5px}
-.hero p{margin:0;max-width:600px;font-size:17px;opacity:.95}
-.hero .big{font-size:120px;line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
-.bolt{position:absolute;right:-40px;top:-30px;font-size:260px;opacity:.08;pointer-events:none;transform:rotate(12deg)}
-main{max-width:1100px;margin:0 auto;padding:10px 22px 60px}
-h2{font-size:26px;margin:34px 0 4px;color:var(--blue-dd);display:flex;gap:10px;align-items:center}
-.sub{color:var(--muted);margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);text-decoration:none;overflow:hidden;border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-3px);box-shadow:0 4px 10px rgba(10,20,90,.08),0 18px 40px rgba(10,20,90,.12)}
-.card .top{padding:16px 18px 14px;color:#fff;display:flex;gap:12px;align-items:center}
-.card .top .ic{font-size:28px;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
-.card .top b{font-family:"Baloo 2",sans-serif;font-size:21px;line-height:1.15;display:block}
-.card .top small{opacity:.85;font-size:13px}
-.card.nghe .top{background:var(--nghe)}.card.doc .top{background:var(--doc)}.card.gv .top{background:#5b2fb3}
-.card .body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--st-soft);color:var(--st-d)}
-.card.nghe .chip{background:var(--nghe-soft);color:var(--nghe)}.card.doc .chip{background:var(--doc-soft);color:var(--doc)}
-.card .body p{margin:0;color:var(--muted);font-size:14.5px}
-.go{margin-top:auto;font-weight:800;color:var(--st)}
-.card.nghe .go{color:var(--nghe)}.card.doc .go{color:var(--doc)}
-.how{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow)}
-.how ol{margin:6px 0 0;padding-left:20px}.how li{margin:3px 0}
-.gvbox{display:none}
-body.gv .gvbox{display:block}
-.note{font-size:13.5px;color:var(--muted);margin-top:8px}
-code{background:#eef0f8;padding:1px 6px;border-radius:6px;font-size:.9em}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
-@media(max-width:640px){.hero .big{display:none}}
+header{background:var(--red);color:#fff}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:22px;padding-bottom:22px}
+.logo{display:flex;align-items:center;gap:12px;line-height:1}
+.logo .box{background:#fff;color:var(--red);font-weight:800;font-size:30px;letter-spacing:.22em;padding:7px 8px 7px 14px}
+.logo .name{font-weight:800;font-size:32px;letter-spacing:.02em}
+.slogan{margin:12px 0 2px;font-weight:800;font-size:13px;letter-spacing:.18em}
+.sub{margin:0;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+main.wrap{padding-top:22px;padding-bottom:40px}
+.hint{margin:0 0 22px;color:var(--muted);font-size:14.5px}
+h2{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:26px 0 10px}
+.list{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(38,38,46,.06);overflow:hidden}
+.item{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:inherit;border-top:1px solid var(--line);transition:background .15s}
+.item:first-child{border-top:0}
+.item:hover{background:#fff6f6}
+.ic{flex:none;width:42px;height:42px;border-radius:12px;background:#fbeaea;display:grid;place-items:center;font-size:21px}
+.item b{display:block;font-size:16px;line-height:1.3}
+.item small{color:var(--muted);font-size:13px}
+.item .go{margin-left:auto;flex:none;font-weight:700;font-size:14px;color:#fff;background:var(--red);border-radius:999px;padding:6px 14px}
+.gv{display:none}body.gv .gv{display:block}
+.note{font-size:13px;color:var(--muted);margin:8px 2px 0}
+code{background:#eee;padding:1px 6px;border-radius:6px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+@media(max-width:520px){.item .go{display:none}.logo .box{font-size:24px;padding:6px 6px 6px 11px}.logo .name{font-size:26px}}
 </style>
 </head>
 <body>
-<header class="hero">
- <span class="bolt" aria-hidden="true">⚡</span>
- <div class="hero-in">
-  <div>
-   <span class="tag">⚡ IVY SIÊU TỐC · IELTS</span>
-   <h1>IVY Siêu tốc</h1>
-   <p>Bài luyện IELTS của IVY Siêu tốc: nghe – chép chính tả, điền form, đọc hiểu. Làm trên điện thoại hoặc máy tính, nộp bài là có điểm và giải thích ngay.</p>
+<header><div class="wrap">
+ <div class="logo"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></div>
+ <p class="slogan">FOLLOW LEADERS, LEAD THE FUTURE!</p>
+ <p class="sub">Luyện IELTS · Listening &amp; Reading</p>
+</div></header>
+<main class="wrap">
+ <p class="hint">Gõ họ tên ở đầu bài → làm bài → <b>Nộp bài</b> (chỉ 1 lần) → gửi <b>📷 Ảnh kết quả</b> cho cô.</p>
+
+ <h2>Listening</h2>
+ <div class="list">
+  <a class="item" href="nghe-transport/"><span class="ic">🚌</span><div><b>Transport Survey</b><small>Part 1 · Từ vựng + chép chính tả</small></div><span class="go">Làm bài</span></a>
+  <a class="item" href="nghe-job-details/"><span class="ic">💼</span><div><b>Job Details</b><small>Cambridge 18 · Test 4 · Part 1 · Notes + chép chính tả</small></div><span class="go">Làm bài</span></a>
+ </div>
+
+ <h2>Reading</h2>
+ <div class="list">
+  <a class="item" href="doc-here-today/"><span class="ic">🧊</span><div><b>Here today, gone tomorrow</b><small>Complete IELTS 4–5 · Unit 8 · TFNG + Matching</small></div><span class="go">Làm bài</span></a>
+ </div>
+
+ <section class="gv">
+  <h2>Giáo viên</h2>
+  <div class="list">
+   <a class="item" href="https://claude.ai/artifact/FLGsAa1SkScPqtpygxdXVb" target="_blank" rel="noopener"><span class="ic">🐋</span><div><b>Manatees – slide</b><small>W3L2 Endangered animals</small></div><span class="go">Mở ↗</span></a>
+   <a class="item" href="https://claude.ai/artifact/UAhdRch7k1RmwuVThc3YWt" target="_blank" rel="noopener"><span class="ic">📝</span><div><b>Giáo án 90 phút – Manatees</b><small>W3L2</small></div><span class="go">Mở ↗</span></a>
   </div>
-  <div class="big" aria-hidden="true">⚡</div>
- </div>
-</header>
-<main>
- <h2>🧭 Cách làm bài</h2>
- <div class="how">
-  <ol>
-   <li>Mở bài cô giao bên dưới, gõ <b>họ tên</b> vào ô đầu trang.</li>
-   <li>Bài nghe: học <b>thẻ từ vựng</b> trước (bấm 🔊 nghe phát âm), lật hết thẻ thì mở phần nghe.</li>
-   <li>Làm xong bấm <b>Nộp bài</b>. Em chỉ nộp được <b>1 lần</b>, nộp xong sẽ thấy điểm và đáp án.</li>
-   <li>Bấm <b>📷 Ảnh kết quả</b> hoặc <b>Copy result</b> rồi gửi cho cô theo cách cô dặn (Google Doc / nhóm lớp).</li>
-  </ol>
- </div>
-
- <h2>🎧 Listening</h2>
- <p class="sub">IELTS Listening Part 1 – form & note completion, chép chính tả.</p>
- <div class="grid">
-  <a class="card nghe" href="nghe-transport/">
-   <div class="top"><span class="ic">🚌</span><div><b>Transport Survey</b><small>Dictation · Part 1</small></div></div>
-   <div class="body"><div class="chips"><span class="chip">24 thẻ từ vựng</span><span class="chip">Chép chính tả</span><span class="chip">Tự chấm</span></div>
-   <p>Nghe khảo sát về phương tiện đi lại, học từ khoá rồi điền từ còn thiếu trong lời thoại.</p><span class="go">Vào làm bài →</span></div>
-  </a>
-  <a class="card nghe" href="nghe-job-details/">
-   <div class="top"><span class="ic">💼</span><div><b>Job Details</b><small>Cambridge 18 · Test 4 · Part 1</small></div></div>
-   <div class="body"><div class="chips"><span class="chip">Notes Q1–10</span><span class="chip">21 ô chép chính tả</span><span class="chip">24 thẻ từ vựng</span></div>
-   <p>Thông tin việc làm từ một công ty tuyển dụng: điền ghi chú Q1–10, sau đó nghe chép chính tả.</p><span class="go">Vào làm bài →</span></div>
-  </a>
- </div>
-
- <h2>📖 Reading</h2>
- <p class="sub">Đọc hiểu IELTS: bài đọc bên trái, câu hỏi bên phải.</p>
- <div class="grid">
-  <a class="card doc" href="doc-here-today/">
-   <div class="top"><span class="ic">🧊</span><div><b>Here today, gone tomorrow</b><small>Complete IELTS 4–5 · Unit 8</small></div></div>
-   <div class="body"><div class="chips"><span class="chip">TFNG Q1–7</span><span class="chip">Matching Q8–12</span><span class="chip">Có giải thích</span></div>
-   <p>Du lịch vùng cực: True / False / Not Given và nối thông tin, nộp xong thấy câu chứa đáp án.</p><span class="go">Vào làm bài →</span></div>
-  </a>
- </div>
-
- <section class="gvbox">
-  <h2>👩‍🏫 Góc giáo viên</h2>
-  <p class="sub">Chỉ hiện khi mở trang với đuôi <code>#ivy-gv-check</code>. Tài liệu dưới đây mở trên Claude bằng tài khoản của cô.</p>
-  <div class="grid">
-   <a class="card gv" href="https://claude.ai/artifact/FLGsAa1SkScPqtpygxdXVb" target="_blank" rel="noopener">
-    <div class="top"><span class="ic">🐋</span><div><b>Manatees – slide</b><small>W3L2 Endangered animals</small></div></div>
-    <div class="body"><p>Part of speech: Reading → Listening form completion, kèm Speaking Part 1–2.</p><span class="go">Mở slide ↗</span></div>
-   </a>
-   <a class="card gv" href="https://claude.ai/artifact/UAhdRch7k1RmwuVThc3YWt" target="_blank" rel="noopener">
-    <div class="top"><span class="ic">📝</span><div><b>Giáo án 90 phút</b><small>Manatees · W3L2</small></div></div>
-    <div class="body"><p>Giáo án chi tiết từng bước cho buổi Manatees.</p><span class="go">Mở giáo án ↗</span></div>
-   </a>
-  </div>
-  <p class="note">Xem đáp án từng bài: thêm <code>#ivy-gv-check</code> vào cuối link bài (ví dụ <code>nghe-job-details/#ivy-gv-check</code>).</p>
+  <p class="note">Xem đáp án: thêm <code>#ivy-gv-check</code> vào cuối link bài.</p>
  </section>
 </main>
 <footer>IVY Siêu tốc</footer>
 <script>
-function gv(){document.body.classList.toggle('gv',location.hash==='#ivy-gv-check');
- document.querySelectorAll('a.card:not(.gv)').forEach(a=>{const h=a.getAttribute('href').split('#')[0];a.setAttribute('href',location.hash==='#ivy-gv-check'?h+'#ivy-gv-check':h)})}
+function gv(){const on=location.hash==='#ivy-gv-check';document.body.classList.toggle('gv',on);
+ document.querySelectorAll('a.item:not([target])').forEach(a=>{const h=a.getAttribute('href').split('#')[0];a.setAttribute('href',on?h+'#ivy-gv-check':h)})}
 gv();addEventListener('hashchange',gv);
 </script>
 </body>
