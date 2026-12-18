@@ -1,6 +1,6 @@
-# Siêu tốc – IELTS Teen
+# IVY Siêu tốc
 
-Web tĩnh (GitHub Pages) cho lớp Siêu tốc: bài nghe, bài đọc tự chấm.
+Web tĩnh (GitHub Pages) của IVY Siêu tốc: bài nghe, bài đọc tự chấm.
 
 | Bài | Thư mục |
 |---|---|
