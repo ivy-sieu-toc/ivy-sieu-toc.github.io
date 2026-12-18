@@ -167,3 +167,4 @@ textarea.essay{display:block;width:100%;min-height:300px;font:16px/1.7 "Source S
 @media print{.tabs,.home,.bar,.say,.rec{display:none!important}}
 body:not(.done):not(.gvm) .mdl{display:none}
 body:not(.done):not(.gvm) .mdl-lock::after{content:" – nộp bài rồi mới mở được";font-weight:400;color:var(--muted)}
+.rule table.mini,.rules table.mini,table.mini{border-collapse:collapse;margin:6px 0}table.mini th,table.mini td{border:1px solid #ddd;padding:4px 10px;text-align:left}

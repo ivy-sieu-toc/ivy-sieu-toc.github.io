@@ -63,6 +63,12 @@ window.ST_LESSONS = [
   { id: "tuan-12/nghe", skill: "Tuần 12 · Education", ic: "🎧", title: "Tuần 12 · Listening", sub: "Matching features: Study abroad fair · Gap-filling: Where's the classroom gone? · Robot teachers" },
   { id: "tuan-12/doc", skill: "Tuần 12 · Education", ic: "📖", title: "Tuần 12 · Reading", sub: "Where's the classroom gone? · Robot teachers · Matching headings, Summary completion" },
   { id: "tuan-12/noi", skill: "Tuần 12 · Education", ic: "🗣️", title: "Tuần 12 · Speaking", sub: "Part 1: Studies · Part 2: Your favourite subject at school" },
-  { id: "tuan-12/viet", skill: "Tuần 12 · Education", ic: "✍️", title: "Tuần 12 · Writing", sub: "Writing Task 2 – Opinion: Online courses vs real-life courses" }
+  { id: "tuan-12/viet", skill: "Tuần 12 · Education", ic: "✍️", title: "Tuần 12 · Writing", sub: "Writing Task 2 – Opinion: Online courses vs real-life courses" },
+  { id: "tuan-13/vocab", skill: "Tuần 13 · Food & Drink", ic: "📚", title: "Tuần 13 · Vocabulary", sub: "Food, drinks, healthy diet & cooking · 30 từ" },
+  { id: "tuan-13/grammar", skill: "Tuần 13 · Food & Drink", ic: "🧩", title: "Tuần 13 · Grammar", sub: "Quantifiers (some, any, many, much, a few, a little, a lot of, few, little, fewer, less) · too / enough" },
+  { id: "tuan-13/nghe", skill: "Tuần 13 · Food & Drink", ic: "🎧", title: "Tuần 13 · Listening", sub: "Form completion: Cookery classes · Gap-filling: I Love Coffee! · Balancing Your Diet" },
+  { id: "tuan-13/doc", skill: "Tuần 13 · Food & Drink", ic: "📖", title: "Tuần 13 · Reading", sub: "I Love Coffee! · Balancing Your Diet · School Cooking Competition · Matching information, Matching names" },
+  { id: "tuan-13/noi", skill: "Tuần 13 · Food & Drink", ic: "🗣️", title: "Tuần 13 · Speaking", sub: "Part 1: Food & drink · Part 2: Your favourite food" },
+  { id: "tuan-13/viet", skill: "Tuần 13 · Food & Drink", ic: "✍️", title: "Tuần 13 · Writing", sub: "Writing Task 1 – Line graph: Fast food consumption" }
   /* <<< Luyện tập theo tuần */
 ];
