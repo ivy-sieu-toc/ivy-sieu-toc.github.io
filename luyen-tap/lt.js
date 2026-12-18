@@ -1,0 +1,326 @@
+/* IVY Siêu tốc – bộ dựng trang luyện tập theo tuần.
+   Mỗi tuần: tuan-XX/data.js đặt window.LT_WEEK = {...}; mỗi kỹ năng: tuan-XX/<kỹ năng>/index.html gọi LT.page('<kỹ năng>').
+   Đáp án ô trống: [[đáp án|cách viết khác]]. Giáo viên xem đáp án: thêm #ivy-gv-check vào cuối link. */
+(function () {
+  const SK = {
+    vocab: { ic: "📚", vi: "Từ vựng", en: "Vocabulary" },
+    grammar: { ic: "🧩", vi: "Ngữ pháp", en: "Grammar" },
+    nghe: { ic: "🎧", vi: "Nghe", en: "Listening" },
+    doc: { ic: "📖", vi: "Đọc", en: "Reading" },
+    noi: { ic: "🗣️", vi: "Nói", en: "Speaking" },
+    viet: { ic: "✍️", vi: "Viết", en: "Writing" }
+  };
+  const ORDER = ["vocab", "grammar", "nghe", "doc", "noi", "viet"];
+  const E = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const GV = () => location.hash === "#ivy-gv-check";
+  const ROOT = () => (window.ST && ST.ROOT) || "../../";
+  const slug = (s) => String(s).toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const who = () => (window.ST && ST.who ? ST.who() : "");
+
+  /* So khớp đáp án: không phân biệt hoa thường, dấu câu, khoảng trắng; 6.30 = 6:30; bỏ am/pm ở cuối */
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"')
+      .replace(/(\d)\.(\d\d)/g, "$1:$2").replace(/[.,!?;:"()]+(?=\s|$)/g, "").replace(/^["'(]+/, "")
+      .replace(/\s+/g, " ").trim().replace(/\s*(a\.?m|p\.?m)$/, "").trim();
+  }
+  function normSent(s) { return norm(s).replace(/[.,!?;:"]/g, "").replace(/\s+/g, " ").trim(); }
+  const alts = (k) => String(k).split("|").map((x) => x.trim()).filter(Boolean);
+  const first = (k) => alts(k)[0];
+
+  /* ---------- khung trang ---------- */
+  function shell(W, skill) {
+    const s = skill ? SK[skill] : null, base = skill ? "../" : "./", gv = GV() ? "#ivy-gv-check" : "";
+    document.documentElement.style.setProperty("--acc", W.color || "#0e6672");
+    if (W.color2) document.documentElement.style.setProperty("--acc2", W.color2);
+    if (W.soft) document.documentElement.style.setProperty("--soft", W.soft);
+    document.title = (s ? s.en + " · " : "") + "Tuần " + W.n + " – " + W.topic + " | IVY Siêu tốc";
+    const tabs = ORDER.filter((k) => W[k]).map((k) => `<a href="${base}${k}/${gv}" class="${k === skill ? "on" : ""}">${SK[k].ic} ${SK[k].vi}</a>`).join("");
+    document.body.innerHTML = `
+<header class="top"><div class="wrap"><a class="logo" href="${ROOT()}${gv}"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><span class="sp"></span><a class="wk" style="color:#fff" href="${ROOT()}luyen-tap/${gv}">Luyện tập 14 tuần</a></div></header>
+<section class="hero"><div class="wrap">
+ <p class="kick">Tuần ${W.n} · ${E(W.topic)}</p>
+ <h1>${s ? s.ic + " " + s.en + " – " + s.vi : "Tuần " + W.n + ": " + E(W.topic)}</h1>
+ <p>${s ? E((W[skill] && W[skill].sub) || "") : "Ngữ pháp: " + E(W.grammarTitle || "")}</p>
+ <nav class="tabs"><a href="${base}${gv}" class="${skill ? "" : "on"}">🏠 Tuần ${W.n}</a>${tabs}</nav>
+</div></section>
+<main class="wrap" id="main"></main>
+<a class="home" href="${ROOT()}${gv}">⚡ IVY Siêu tốc</a>`;
+    if (GV()) document.body.classList.add("gvm");
+    return document.getElementById("main");
+  }
+
+  /* ---------- trang tổng của tuần ---------- */
+  function hub() {
+    const W = window.LT_WEEK, m = shell(W, null), gv = GV() ? "#ivy-gv-check" : "";
+    m.innerHTML = `<div class="card goal"><h2>Mục tiêu tuần ${W.n} (outcomes)</h2><ul>${ORDER.filter((k) => W[k]).map((k) => `<li><b>${SK[k].vi}:</b> ${E(W[k].goal || "")}</li>`).join("")}</ul></div>
+<div class="skills">${ORDER.filter((k) => W[k]).map((k) => {
+      let st = ""; try { const d = JSON.parse(localStorage.getItem(key(W, k)) || "null"); if (d && d.done) st = `✓ Đã nộp · ${d.res.dung}/${d.res.tong}`; } catch (e) {}
+      return `<a class="sk" href="${k}/${gv}"><span class="ic">${SK[k].ic}</span><b>${SK[k].en} – ${SK[k].vi}</b><small>${E(W[k].sub || "")}</small>${st ? `<div class="st">${st}</div>` : ""}</a>`;
+    }).join("")}</div>
+<p class="msg" style="margin-top:16px">Gợi ý thứ tự: Từ vựng → Ngữ pháp → Nghe → Đọc → Nói → Viết. Mỗi bài nộp 1 lần, điểm tự gửi cho cô.</p>`;
+  }
+  const key = (W, skill) => "ivyst-lt-w" + pad(W.n) + "-" + skill + who();
+
+  /* ---------- trang kỹ năng ---------- */
+  function page(skill) {
+    const W = window.LT_WEEK, S = W[skill], m = shell(W, skill);
+    const id = "tuan-" + pad(W.n) + "/" + skill, KEY = key(W, skill);
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+    saved.v = saved.v || {};
+    const items = []; let N = 0; const secs = S.sections || [];
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+
+    function build() {
+    let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>
+<div class="card who"><label for="name">Họ và tên</label><input class="name" id="name" type="text" autocomplete="name" placeholder="Nhập họ tên"><span class="msg">Làm xong bấm <b>Nộp bài</b> ở cuối trang (nộp 1 lần).</span></div>
+<div class="score" id="score"></div>`;
+    const body = secs.map((sec, i) => renderSec(sec, "s" + i)).join("");
+    if (S.passages) {
+      const ps = S.passages;
+      html += `<div class="read"><article class="passage" id="passage">${ps.length > 1 ? `<div class="ptabs">${ps.map((p, i) => `<button data-p="${i}" class="${i ? "" : "on"}">${E(p.tab || "Text " + (i + 1))}</button>`).join("")}</div>` : ""}${ps.map((p, i) => `<div class="pp" data-p="${i}" ${i ? "hidden" : ""}><h2>${E(p.title)}</h2>${p.paras.map((t) => `<p>${t}</p>`).join("")}${p.src ? `<p class="msg">${E(p.src)}</p>` : ""}</div>`).join("")}</article><div>${body}</div></div>`;
+    } else html += body;
+    html += `<div class="card bar"><button class="btn" id="submit">📤 Nộp bài</button><button class="btn ghost" id="redo" hidden>Làm lại (luyện thêm)</button><span class="msg" id="msg"></span></div>`;
+    m.innerHTML = html;
+
+    /* gắn sự kiện + khôi phục */
+    m.querySelectorAll("[data-k]").forEach((el) => {
+      const k = el.dataset.k, v = saved.v[k];
+      if (el.type === "radio") { if (v === el.value) el.checked = true; el.addEventListener("change", () => { saved.v[k] = el.value; save(); }); }
+      else if (el.type === "checkbox") { if (v) el.checked = true; el.addEventListener("change", () => { saved.v[k] = el.checked; save(); }); }
+      else { if (v != null) el.value = v; el.addEventListener("input", () => { saved.v[k] = el.value; save(); }); }
+    });
+    const showP = (i) => { m.querySelectorAll(".ptabs button").forEach((x) => x.classList.toggle("on", x.dataset.p === String(i))); m.querySelectorAll(".pp").forEach((p) => p.hidden = p.dataset.p !== String(i)); };
+    m.querySelectorAll(".ptabs button").forEach((b) => b.onclick = () => showP(b.dataset.p));
+    m.querySelectorAll("section[data-sp]").forEach((s) => s.addEventListener("focusin", () => showP(s.dataset.sp)));
+    wireFlash(m, W); wireAudio(m); wireSpeak(m, saved, save); wireEssay(m, saved, save);
+    const nameEl = document.getElementById("name");
+    nameEl.value = saved.name || ""; nameEl.addEventListener("input", () => { saved.name = nameEl.value; save(); });
+    if (window.ST) { ST.guard(); ST.fillName("#name"); }
+
+    function lock(res, report) {
+      document.body.classList.add("done");
+      m.querySelectorAll("input:not(.name),textarea,select").forEach((el) => el.disabled = true);
+      m.querySelectorAll(".rec .b").forEach((b) => b.disabled = true);
+      const pct = res.tong ? Math.round(100 * res.dung / res.tong) : 0;
+      document.getElementById("score").innerHTML = `<div class="big">${res.dung}<small> / ${res.tong}</small></div><p>${E(saved.name || "")} · ${pct}% · ${pct >= 80 ? "Rất tốt! 🎉" : pct >= 50 ? "Khá rồi, xem lại các câu sai nhé." : "Em xem lại đáp án và từ vựng rồi luyện lại nhé."}</p><div class="tally">${res.marks.map((x) => `<i class="${x ? "y" : "x"}"></i>`).join("")}</div>`;
+      document.getElementById("submit").disabled = true;
+      document.getElementById("redo").hidden = false;
+      document.getElementById("msg").textContent = report ? "" : "Bài đã nộp.";
+    }
+    function grade() {
+      let dung = 0, tong = 0; const marks = [], lines = [];
+      items.forEach((it) => {
+        const r = it.check(); const w = it.weight == null ? 1 : it.weight;
+        it.mark(r);
+        if (!w) return;
+        tong += w; if (r.ok) dung += w; marks.push(!!r.ok);
+        lines.push(`${it.n}. ${r.user || "–"}${r.ok ? " ✓" : r.key ? " ✗ → " + r.key : " ✗"}`);
+        if (r.extra) lines.push(r.extra);
+      });
+      return { dung, tong, marks, lines };
+    }
+    document.getElementById("submit").onclick = () => {
+      const empty = items.filter((it) => it.empty && it.empty()).length;
+      if (!(saved.name || "").trim()) { document.getElementById("msg").textContent = "Em nhập họ tên trước khi nộp nhé."; nameEl.focus(); return; }
+      if (empty && !confirm(`Còn ${empty} câu chưa làm. Em vẫn nộp bài chứ?`)) return;
+      const g = grade();
+      saved.done = true; saved.res = { dung: g.dung, tong: g.tong, marks: g.marks }; save();
+      lock(saved.res, true);
+      document.getElementById("score").scrollIntoView({ behavior: "smooth" });
+      if (window.ST) ST.report(id, { dung: g.dung, tong: g.tong, chi_tiet: `${saved.name} – Tuần ${W.n} ${SK[skill].en} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
+    };
+    document.getElementById("redo").onclick = () => {
+      if (!confirm("Làm lại để luyện thêm? Điểm đã gửi cho cô vẫn giữ nguyên, bài làm trên trang sẽ được xoá.")) return;
+      try { localStorage.setItem(KEY + "-lan1", JSON.stringify(saved)); } catch (e) {}
+      saved = { name: saved.name, v: {}, redo: true }; save(); location.reload();
+    };
+    if (saved.done) { grade(); lock(saved.res, false); }
+    else if (saved.redo) {
+      const b = document.getElementById("submit");
+      b.textContent = "✅ Chấm lại (luyện thêm)";
+      b.onclick = () => { const g = grade(); lock({ dung: g.dung, tong: g.tong, marks: g.marks }, false); document.getElementById("msg").textContent = "Lần luyện thêm – không gửi điểm cho cô."; };
+    }
+
+    }
+    /* ---------- các dạng bài ---------- */
+    function head(sec) { return `${sec.title ? `<h2 class="sec">${E(sec.title)}</h2>` : ""}${sec.inst ? `<p class="inst">${sec.inst}</p>` : ""}`; }
+    function renderSec(sec, sid) {
+      const t = sec.type, f = R[t];
+      if (!f) return "";
+      return `<section class="card" id="${sid}"${sec.p != null ? ` data-sp="${sec.p}"` : ""}>${head(sec)}${f(sec, sid)}</section>`;
+    }
+    function fb(k) { return `<div class="fb"><span class="r"></span>${GV() && k != null ? ` <b style="color:var(--acc2)">Đáp án: ${E(k)}</b>` : ""}</div>`; }
+    function qItem(el, n, opts) { return Object.assign({ n }, opts); }
+    const R = {
+      rules(sec) { return (sec.items || []).map((r) => `<div class="rule">${r.h ? `<h3>${E(r.h)}</h3>` : ""}${r.html || ""}</div>`).join(""); },
+      html(sec) { return sec.html || ""; },
+      flash(sec) {
+        const words = sec.words || S.words || [];
+        return `<div class="fcbar"><button class="btn ghost" data-fc="shuffle" type="button">🔀 Xáo trộn</button><button class="btn ghost" data-fc="all" type="button">👁 Hiện/ẩn nghĩa</button><span class="msg">Bấm thẻ để xem nghĩa, bấm 🔊 để nghe.</span></div>
+<div class="fc">${words.map((w) => `<div class="fcard" role="button" tabindex="0"><button class="say" type="button" data-say="${E(w.w)}" data-a="${w.a === false ? "" : "v/" + slug(w.w) + ".mp3"}" aria-label="Nghe ${E(w.w)}">🔊</button><div class="w">${E(w.w)}</div><div class="p">${E(w.p || "")}${w.ipa ? " · " + E(w.ipa) : ""}</div><div class="hint">bấm để xem nghĩa</div><div class="m">${E(w.m)}</div>${w.ex ? `<div class="e">${E(w.ex)}</div>` : ""}</div>`).join("")}</div>`;
+      },
+      audio(sec, sid) { return player(sec.src) + (sec.script ? `<div class="script"><b>Transcript</b>${sec.script.map((p) => `<p>${E(p)}</p>`).join("")}</div>` : ""); },
+      mcq(sec, sid) {
+        return (sec.items || []).map((it, j) => {
+          const n = ++N, k = sid + "-" + j, opts = it.o;
+          const ans = typeof it.a === "number" ? opts[it.a] : it.a;
+          items.push({ n, empty: () => !m.querySelector(`input[name="${k}"]:checked`), check() { const c = m.querySelector(`input[name="${k}"]:checked`); const u = c ? c.value : ""; return { ok: norm(u) === norm(ans), user: u, key: ans }; }, mark(r) { mark(k, r, ans, it.ex); } });
+          return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div>${it.q}</div></div><div class="opts ${opts.some((o) => o.length > 34) ? "col" : ""}">${opts.map((o, x) => `<label><input type="radio" name="${k}" value="${E(o)}" data-k="${k}"><span>${sec.letters === false ? "" : String.fromCharCode(65 + x) + ". "}${E(o)}</span></label>`).join("")}</div>${fb(ans)}</div>`;
+        }).join("");
+      },
+      tfng(sec, sid) {
+        const o = sec.kind === "ynng" ? ["YES", "NO", "NOT GIVEN"] : ["TRUE", "FALSE", "NOT GIVEN"];
+        const box = sec.kind === "ynng" ? `<div class="rule"><b>YES</b> – đúng với ý kiến/khẳng định của tác giả · <b>NO</b> – trái với ý kiến của tác giả · <b>NOT GIVEN</b> – không biết tác giả nghĩ gì</div>`
+          : `<div class="rule"><b>TRUE</b> – đúng với thông tin trong bài · <b>FALSE</b> – trái với thông tin · <b>NOT GIVEN</b> – bài không nói đến</div>`;
+        return box + R.mcq({ items: sec.items.map((it) => ({ q: it.q, o, a: it.a, ex: it.ex })), letters: false }, sid);
+      },
+      select(sec, sid) {
+        const o = sec.opts;
+        return (sec.optsBox ? `<div class="rule">${sec.optsBox}</div>` : "") + (sec.items || []).map((it, j) => {
+          const n = ++N, k = sid + "-" + j, ans = it.a;
+          items.push({ n, empty: () => !m.querySelector(`#${k}`).value, check() { const u = m.querySelector(`#${k}`).value; return { ok: norm(u) === norm(ans), user: u, key: ans }; }, mark(r) { mark(k, r, ans, it.ex); } });
+          return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div style="flex:1">${it.q}<div style="margin-top:6px"><select class="sel" id="${k}" data-k="${k}"><option value="">– chọn –</option>${o.map((x) => `<option value="${E(x)}">${E(x)}</option>`).join("")}</select></div></div></div>${fb(ans)}</div>`;
+        }).join("");
+      },
+      gap(sec, sid) {
+        let j = 0;
+        const paraHtml = (p) => E(p).replace(/\[\[(.+?)\]\]/g, (_, raw) => {
+          const keyRaw = raw.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+          const n = ++N, k = sid + "-" + (j++), ans = first(keyRaw), words = ans.split(" ").length;
+          items.push({ n, empty: () => !m.querySelector(`#${k}`).value.trim(), check() { const u = m.querySelector(`#${k}`).value; return { ok: alts(keyRaw).some((a) => norm(a) === norm(u)), user: u.trim(), key: ans }; }, mark(r) { const el = m.querySelector(`#${k}`); el.classList.add("g", r.ok ? "right" : "wrong"); el.nextElementSibling.textContent = r.ok ? "✓" : "→ " + ans; el.nextElementSibling.classList.toggle("x", !r.ok); } });
+          return `<span class="gn">${n}</span><input class="gap ${words > 2 || ans.length > 14 ? "w3" : words > 1 || ans.length > 9 ? "w2" : ""}" id="${k}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${n}"><span class="gfb ${GV() ? "k" : ""}">${GV() ? "(" + E(ans) + ")" : ""}</span>`;
+        });
+        return (sec.audio ? player(sec.audio) : "") + (sec.bank ? `<div class="bank">${sec.bank.map((b) => `<span>${E(b)}</span>`).join("")}</div>` : "") +
+          `<div class="txt">${(sec.paras || []).map((p) => `<p>${paraHtml(p.replace(/^\d+\.\s+/, "").replace(/\((\d+)\.\s*([^)]*)\)/g, "($2)"))}</p>`).join("")}</div>` +
+          (sec.script ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${sec.script.map((p) => `<p>${E(p)}</p>`).join("")}</div>` : "");
+      },
+      write(sec, sid) {
+        return (sec.items || []).map((it, j) => {
+          const n = ++N, k = sid + "-" + j, ans = it.a[0];
+          items.push({ n, empty: () => !m.querySelector(`#${k}`).value.trim(), check() { const u = m.querySelector(`#${k}`).value; return { ok: it.a.some((a) => normSent(a) === normSent(u)), user: u.trim(), key: ans }; }, mark(r) { mark(k, r, ans, it.ex, true); } });
+          return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div class="cue">${E(it.cue)}</div></div><textarea class="line" id="${k}" data-k="${k}" rows="2" spellcheck="false" placeholder="Viết câu hoàn chỉnh…"></textarea>${fb(ans)}</div>`;
+        }).join("");
+      },
+      speak(sec, sid) {
+        return (sec.items || []).map((it, j) => {
+          const n = ++N, k = sid + "-" + j;
+          items.push({ n, empty: () => !saved.v[k + "-rec"], check() { const ok = !!saved.v[k + "-rec"]; return { ok, user: ok ? "đã ghi âm" : "chưa ghi âm", key: "" }; }, mark(r) { const q = m.querySelector(`#q-${k}`); q.classList.add(r.ok ? "right" : "wrong"); } });
+          const card = it.card ? `<div class="cuecard"><b>${E(it.card.topic)}</b><br>You should say:<ul>${it.card.say.map((x) => `<li>${E(x)}</li>`).join("")}</ul>${it.card.end ? E(it.card.end) : ""}</div>` : "";
+          const time = it.card ? "Chuẩn bị 1 phút, nói 1–2 phút" : sec.time || "Trả lời 2–4 câu";
+          return `<div class="sq q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div>${it.card ? "<b>Part 2 – Cue card</b>" : E(it.q)}<div class="msg">${E(time)}</div></div></div>${card}
+<div class="rec" data-k="${k}"><button class="b" type="button" data-act="rec">🎙 Ghi âm</button><span class="t"></span></div>
+${it.ideas ? `<div class="phr" style="margin-left:40px">${it.ideas.map((x) => `<span>${E(x)}</span>`).join("")}</div>` : ""}
+${it.model ? `<details class="model"><summary>Bài mẫu tham khảo (đọc sau khi đã tự nói)</summary><div>${it.model.split("\n").map((p) => `<p style="margin:0 0 8px">${E(p)}</p>`).join("")}</div></details>` : ""}</div>`;
+        }).join("") + (sec.phrases ? `<div class="rule" style="margin-top:12px"><h3>Cụm từ nên dùng</h3><div class="phr">${sec.phrases.map((x) => `<span>${E(x)}</span>`).join("")}</div></div>` : "");
+      },
+      essay(sec, sid) {
+        const k = sid + "-e", checks = sec.checks || [], useful = sec.useful || [];
+        const wcount = () => (m.querySelector("#" + k).value.match(/[A-Za-z0-9’']+/g) || []).length;
+        const usedList = () => { const t = " " + m.querySelector("#" + k).value.toLowerCase().replace(/[^a-z0-9' ]+/g, " ") + " "; return useful.filter((u) => usedWord(t, u)); };
+        checks.forEach((c, ci) => {
+          const n = ++N, ck = k + "-c" + ci;
+          items.push({ n, empty: () => !m.querySelector("#" + k).value.trim(), check() {
+            let ok;
+            if (c.wc) ok = wcount() >= c.wc; else if (c.use) ok = usedList().length >= c.use; else ok = !!(m.querySelector("#" + ck) || {}).checked;
+            return { ok, user: c.t, key: "", extra: ci === 0 ? `--- Bài viết (${wcount()} từ) ---\n${m.querySelector("#" + k).value}\n---` : "" };
+          }, mark(r) { const li = m.querySelector("#li-" + ck); if (li) li.style.color = r.ok ? "var(--ok)" : "var(--bad)"; } });
+        });
+        return `<div class="prompt">${sec.prompt}</div>
+${sec.outline ? `<details class="model" style="margin:0 0 10px"><summary>Dàn ý gợi ý</summary><div><ol class="outline">${sec.outline.map((o) => `<li>${o}</li>`).join("")}</ol></div></details>` : ""}
+${useful.length ? `<div class="rule used"><h3>Từ vựng/cấu trúc nên dùng (sáng lên khi em dùng)</h3><div class="phr" id="${k}-u">${useful.map((u) => `<span>${E(u)}</span>`).join("")}</div></div>` : ""}
+<textarea class="essay" id="${k}" data-k="${k}" placeholder="Viết bài ở đây…" spellcheck="true"></textarea>
+<div class="wc" id="${k}-wc"></div>
+<h3 style="font-size:16px;margin:10px 0 0">Tự kiểm tra trước khi nộp</h3>
+<ul class="chk">${checks.map((c, ci) => { const ck = k + "-c" + ci; return c.wc || c.use ? `<li class="auto" id="li-${ck}">${E(c.t)} <span class="msg">(tự chấm)</span></li>` : `<li id="li-${ck}"><input type="checkbox" id="${ck}" data-k="${ck}"><label for="${ck}">${E(c.t)}</label></li>`; }).join("")}</ul>
+${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-lock">Bài mẫu</summary><div class="mdl">${sec.model.split("\n").map((p) => `<p style="margin:0 0 8px">${E(p)}</p>`).join("")}</div></details>` : ""}`;
+      }
+    };
+    function mark(k, r, ans, ex, sent) {
+      const q = m.querySelector("#q-" + k); if (!q) return;
+      q.classList.add(r.ok ? "right" : "wrong");
+      const f = q.querySelector(".fb .r");
+      f.innerHTML = (r.ok ? "✓ Đúng" : "✗ " + (sent ? "Câu mẫu" : "Đáp án") + ": " + E(ans)) + (ex ? ` <span class="msg">– ${ex}</span>` : "");
+    }
+    function usedWord(t, u) { return alts(u.replace(/\s*\/\s*/g, "|").replace(/\bsb\b|\bsth\b|\bN\b|\.\.\./g, "")).some((a) => { const w = a.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").trim(); return w && t.includes(" " + w.split(" ").slice(0, 3).join(" ")); }); }
+    function wireEssay(m) {
+      m.querySelectorAll("textarea.essay").forEach((ta) => {
+        const k = ta.id, sec = secs.find((s, i) => "s" + i + "-e" === k), wcEl = m.querySelector("#" + k + "-wc");
+        const up = () => {
+          const n = (ta.value.match(/[A-Za-z0-9’']+/g) || []).length, min = (sec.checks || []).find((c) => c.wc);
+          wcEl.innerHTML = `<span class="${min && n < min.wc ? "lo" : "ok"}">${n} từ</span>${min ? `<span class="msg">(tối thiểu ${min.wc})</span>` : ""}`;
+          const t = " " + ta.value.toLowerCase().replace(/[^a-z0-9' ]+/g, " ") + " ";
+          m.querySelectorAll("#" + k + "-u span").forEach((s, i) => s.classList.toggle("y", usedWord(t, sec.useful[i])));
+        };
+        ta.addEventListener("input", up); setTimeout(up, 0);
+      });
+    }
+    build();
+  }
+
+  /* ---------- âm thanh ---------- */
+  function player(src) {
+    return `<div class="player"><audio controls preload="metadata" src="${E(src)}"></audio><div class="rate">${[0.75, 0.9, 1].map((r) => `<button type="button" data-rate="${r}" class="${r === 1 ? "on" : ""}">${r}×</button>`).join("")}</div></div>`;
+  }
+  function wireAudio(m) {
+    m.querySelectorAll(".player").forEach((p) => p.querySelectorAll("[data-rate]").forEach((b) => b.onclick = () => {
+      p.querySelector("audio").playbackRate = +b.dataset.rate; p.querySelectorAll("[data-rate]").forEach((x) => x.classList.toggle("on", x === b));
+    }));
+  }
+  let cur;
+  function speak(btn) {
+    const src = btn.dataset.a, text = btn.dataset.say;
+    if (cur) { cur.pause(); }
+    const tts = () => { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); };
+    if (!src) return tts();
+    cur = new Audio(src); cur.play().catch(tts); cur.onerror = tts;
+  }
+  function wireFlash(m) {
+    m.querySelectorAll(".say").forEach((b) => b.onclick = (e) => { e.stopPropagation(); speak(b); });
+    m.querySelectorAll(".fcard").forEach((c) => { c.onclick = () => c.classList.toggle("open"); c.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.classList.toggle("open"); } }; });
+    m.querySelectorAll("[data-fc]").forEach((b) => b.onclick = () => {
+      const box = b.closest("section").querySelector(".fc");
+      if (b.dataset.fc === "shuffle") [...box.children].sort(() => Math.random() - .5).forEach((c) => box.appendChild(c));
+      else { const open = !box.querySelector(".fcard.open"); box.querySelectorAll(".fcard").forEach((c) => c.classList.toggle("open", open)); }
+    });
+  }
+  /* ---------- ghi âm (Nói) ---------- */
+  function wireSpeak(m, saved, save) {
+    m.querySelectorAll(".rec").forEach((box) => {
+      const k = box.dataset.k, btn = box.querySelector("[data-act=rec]"), t = box.querySelector(".t");
+      if (saved.v[k + "-rec"]) t.textContent = "✓ Đã ghi âm (" + saved.v[k + "-rec"] + "s)";
+      let rec, chunks, start, timer, stream;
+      btn.onclick = async () => {
+        if (rec && rec.state === "recording") { rec.stop(); return; }
+        if (!navigator.mediaDevices || !window.MediaRecorder) { t.textContent = "Trình duyệt không ghi âm được – em dùng Chrome/Safari mới nhé."; return; }
+        try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { t.textContent = "Em cho phép dùng micro để ghi âm nhé."; return; }
+        chunks = []; rec = new MediaRecorder(stream);
+        rec.ondataavailable = (e) => chunks.push(e.data);
+        rec.onstop = () => {
+          clearInterval(timer); stream.getTracks().forEach((x) => x.stop());
+          const sec = Math.round((Date.now() - start) / 1000), blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }), url = URL.createObjectURL(blob);
+          box.querySelectorAll("audio,a.dl").forEach((x) => x.remove());
+          btn.textContent = "🔁 Ghi lại"; btn.classList.remove("stop");
+          t.textContent = "✓ " + sec + "s";
+          const a = document.createElement("audio"); a.controls = true; a.src = url; box.appendChild(a);
+          const d = document.createElement("a"); d.className = "dl b ghost"; d.href = url; d.download = "noi-" + k + (/(mp4|aac)/.test(blob.type) ? ".m4a" : ".webm"); d.textContent = "⬇ Tải về"; d.style.textDecoration = "none"; box.appendChild(d);
+          if (sec >= 3) { saved.v[k + "-rec"] = sec; save(); }
+        };
+        rec.start(); start = Date.now(); btn.textContent = "⏹ Dừng"; btn.classList.add("stop");
+        timer = setInterval(() => t.textContent = "● " + Math.round((Date.now() - start) / 1000) + "s", 500);
+      };
+    });
+  }
+
+  /* ---------- bản đồ khoá học ---------- */
+  function course(weeks) {
+    const gv = GV() ? "#ivy-gv-check" : "";
+    document.title = "Luyện tập 14 tuần | IVY Siêu tốc";
+    document.body.innerHTML = `<header class="top"><div class="wrap"><a class="logo" href="${ROOT()}${gv}"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a></div></header>
+<section class="hero" style="background:var(--red)"><div class="wrap"><p class="kick">IELTS Siêu tốc · 4 tháng</p><h1>Luyện tập theo tuần</h1><p>Mỗi tuần 6 bài: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết – bám theo outcomes của tuần.</p></div></section>
+<main class="wrap"><div class="skills">${weeks.map((w) => w.review || !w.ready ? `<div class="sk" style="border-top-color:#bbb;opacity:.75"><span class="ic">${w.review ? "📝" : w.ic}</span><b>Tuần ${w.n}: ${E(w.topic)}</b><small>${E(w.review ? w.sub || "" : w.grammar)}</small>${w.review ? "" : '<div class="st" style="color:var(--muted)">Đang soạn…</div>'}</div>`
+      : `<a class="sk" style="border-top-color:${w.color}" href="../tuan-${pad(w.n)}/${gv}"><span class="ic">${w.ic}</span><b>Tuần ${w.n}: ${E(w.topic)}</b><small>${E(w.grammar)}</small></a>`).join("")}</div></main><a class="home" href="${ROOT()}${gv}">⚡ IVY Siêu tốc</a>`;
+    if (GV()) document.body.classList.add("gvm");
+  }
+  window.LT = { page, hub, course, slug, norm };
+})();
