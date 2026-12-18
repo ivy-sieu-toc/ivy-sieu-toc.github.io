@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Here today, gone tomorrow</title>
+<meta name="claude:search" content="An IELTS reading practice page about polar tourism in the Arctic and Antarctica. Students read the passage, answer True/False/Not Given questions 1–7 and match statements to people A–D for questions 8–12, then submit to see their score with evidence highlighted in the text. Icy blue page with an iceberg and cruise ship illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3fafc,#07202c);--ink:light-dark(#0d2633,#e4f2f7);--soft:light-dark(#5a7380,#9bb8c4);
+--sea:light-dark(#0d3b55,#0b3a52);--ice:light-dark(#d8eff6,#123546);--card:light-dark(#fff,#0d2b39);
+--line:light-dark(#c6dde6,#24485a);--acc:#f2643c;--ok:light-dark(#127a4a,#5fd39a);--bad:light-dark(#c0392b,#ff8a7a);--mark:light-dark(#ffe28a,#7a5a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--sea);color:#eaf7fb;position:relative;overflow:hidden}
+header svg{display:block;width:100%;height:clamp(150px,24vw,250px)}
+.head{padding:20px 0 26px}
+h1{font:800 clamp(32px,5vw,52px)/1.05 Archivo,sans-serif;margin:0 0 8px}
+.head p{margin:0;max-width:62ch;color:#bfe0ea}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.who label{font-weight:600}
+input[type=text]{font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid #5d8ba0;background:#0a2f44;color:#fff;min-height:44px;width:min(320px,100%)}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:start;padding-block:28px 60px}
+@media(max-width:620px){main{grid-template-columns:minmax(0,1fr)}}
+.passage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,30px);font:17px/1.7 "Source Serif 4",Georgia,serif}
+@media(min-width:621px){.passage{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.passage h2{font:800 28px/1.1 Archivo,sans-serif;margin:0 0 10px}
+.passage .lead{font-style:italic;color:var(--soft)}
+.passage p{margin:0 0 14px}
+.passage .src{font-size:14px;color:var(--soft);text-align:right}
+.ev{transition:background .3s}
+.show .ev{background:var(--mark);border-radius:3px;box-shadow:0 0 0 2px var(--mark)}
+.ev.flash{background:var(--acc);color:#fff;box-shadow:0 0 0 2px var(--acc)}
+h3{font:800 22px/1.2 Archivo,sans-serif;margin:0 0 4px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(16px,3vw,26px);margin-bottom:22px}
+.inst{color:var(--soft);margin:0 0 14px}
+.inst b{color:var(--ink)}
+.key{background:var(--ice);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.key b{color:var(--ink)}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qt{display:flex;gap:10px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font:600 14px Inter,sans-serif}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 40px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;font:600 15px Inter,sans-serif;cursor:pointer;background:var(--bg)}
+.opts input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.locked .opts span{cursor:default}
+.fb{margin:10px 0 0 40px;font-size:15px;display:none}
+.done .fb{display:block}
+.fb .r{font-weight:600}
+.q.right .fb .r{color:var(--ok)}.q.wrong .fb .r{color:var(--bad)}
+.q.right .n{background:var(--ok)}.q.wrong .n{background:var(--bad)}
+.fb button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--acc);cursor:pointer;padding:6px 0;min-height:32px;text-decoration:underline}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px;background:var(--ice);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.msg{color:var(--soft);font-size:15px}
+.score{display:none;background:var(--sea);color:#fff;border-radius:14px;padding:20px clamp(16px,3vw,26px);margin-bottom:22px}
+.done .score{display:block}
+.score .big{font:800 clamp(40px,7vw,60px)/1 Archivo,sans-serif}
+.score .big small{font-size:.45em;color:#bfe0ea}
+.score p{margin:6px 0 0;color:#d6eef5}
+.tally{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tally i{width:26px;height:8px;border-radius:4px;background:#ffffff33}
+.tally i.y{background:#5fd39a}.tally i.x{background:#ff8a7a}
+.teacher{display:none;border:2px dashed var(--acc);border-radius:14px;padding:16px 20px;margin-bottom:22px}
+.gv .teacher{display:block}
+.teacher table{border-collapse:collapse;width:100%;font-size:15px}
+.teacher td,.teacher th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#e4003a;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)">⚡ Siêu tốc</a>
+<header>
+<svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5b7c"/><stop offset="1" stop-color="#7fbfd6"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c5f80"/><stop offset="1" stop-color="#0d3b55"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe6f2"/></linearGradient>
+</defs>
+<rect width="1200" height="250" fill="url(#sky)"/>
+<circle cx="980" cy="70" r="34" fill="#fff6dc" opacity=".85"/>
+<path d="M0 170 L120 130 L210 150 L330 110 L430 150 L560 125 L700 160 L820 120 L960 150 L1080 128 L1200 150 V185 H0Z" fill="#cfe9f2" opacity=".55"/>
+<path d="M0 182 L90 160 L180 172 L300 150 L420 176 L600 162 L760 178 L900 158 L1040 174 L1200 162 V195 H0Z" fill="#e6f5fa" opacity=".8"/>
+<rect y="190" width="1200" height="60" fill="url(#sea)"/>
+<path d="M120 192 L170 118 L205 140 L240 98 L300 192Z" fill="url(#ice)"/>
+<path d="M240 98 L300 192 L250 192 L228 140Z" fill="#a9d6e6"/>
+<path d="M110 192 L310 192 L270 230 L150 228Z" fill="#5aa7c4" opacity=".55"/>
+<g transform="translate(640 150)">
+<path d="M0 30 L250 30 L232 52 L18 52Z" fill="#f4f7f8"/>
+<path d="M0 30 L250 30 L246 36 L4 36Z" fill="#14232c"/>
+<rect x="40" y="8" width="150" height="22" rx="3" fill="#ffffff"/>
+<rect x="70" y="-10" width="90" height="18" rx="3" fill="#f4f7f8"/>
+<rect x="100" y="-26" width="22" height="16" fill="#f2643c"/>
+<g fill="#2a4655">
+<rect x="50" y="14" width="10" height="6"/><rect x="66" y="14" width="10" height="6"/><rect x="82" y="14" width="10" height="6"/><rect x="98" y="14" width="10" height="6"/><rect x="114" y="14" width="10" height="6"/><rect x="130" y="14" width="10" height="6"/><rect x="146" y="14" width="10" height="6"/><rect x="162" y="14" width="10" height="6"/>
+</g>
+<ellipse cx="60" cy="10" rx="14" ry="5" fill="#f2643c"/><ellipse cx="170" cy="10" rx="14" ry="5" fill="#f2643c"/>
+<path d="M18 52 L232 52 L240 60 L10 60Z" fill="#0b2f44" opacity=".5"/>
+</g>
+<g fill="#13242e">
+<ellipse cx="480" cy="190" rx="7" ry="12"/><ellipse cx="500" cy="192" rx="6" ry="10"/><ellipse cx="516" cy="190" rx="7" ry="12"/>
+</g>
+<g fill="#fff"><ellipse cx="482" cy="193" rx="3.5" ry="8"/><ellipse cx="502" cy="195" rx="3" ry="6"/><ellipse cx="518" cy="193" rx="3.5" ry="8"/></g>
+<path d="M430 190 L560 190 L540 198 L445 198Z" fill="#f4fbfd"/>
+</svg>
+<div class="wrap head">
+<h1>Here today, gone tomorrow</h1>
+<p>Reading – Unit 8 (Complete IELTS 4–5, tr. 78–79). Đọc bài về du lịch vùng cực, làm câu 1–12 rồi bấm <b>Nộp bài</b>. Bài chỉ nộp được một lần.</p>
+<div class="who"><label for="name">Họ và tên</label><input type="text" id="name" autocomplete="name" placeholder="Nhập tên của em"></div>
+</div>
+</header>
+
+<div class="wrap">
+<main>
+<article class="passage" id="passage">
+<h2>Here today, gone tomorrow</h2>
+<p class="lead">The Arctic and Antarctica are now within reach of the modern tourist, with many going to see these icy wildernesses before it's too late. Christian Amodeo reports on the growth of polar tourism.</p>
+<p>Travel at the North and South Poles has become an expensive leisure activity, suitable for tourists of all ages. The poles may be inhospitable places, but they are seeing increasing numbers of visitors.</p>
+<p>Annual figures for the Arctic, <span class="ev" id="e1">where tourism has existed since the 19th century</span>, have increased from about a million in the early 1990s to more than 1.5 million today. <span class="ev" id="e3">This is partly because of the lengthening summer season brought about by climate change.</span></p>
+<p><span class="ev" id="e4">Most visitors arrive by ship.</span> In 2007, 370,000 cruise passengers visited Norway, twice the number that arrived in 2000. Iceland, a country where tourism is the second-largest industry, has enjoyed an annual growth rate of nine percent since 1990. Meanwhile, Alaska received some 1,029,800 passengers, a rise of 7.3 percent from 2006. <span class="ev" id="e5">Greenland has seen the most rapid growth in marine tourism, with a sharp increase in cruise-ship arrivals of 250 percent since 2004.</span></p>
+<p>The global economic downturn may have affected the annual 20.6 percent rate of increase in visitors to the Antarctic – <span class="ev" id="e6">last season saw a drop of 17 percent to 38,200</span> – but there has been a 760 percent rise in land-based tourism there since 1997. More people than ever are landing at fragile sites, with light aircraft, helicopters and all-terrain vehicles increasingly used for greater access, while in the past two seasons, <span class="ev" id="e7">'fly-sail' operations have begun. These deliver tourists by air to ships, so far more groups can enjoy a cruise in a season</span>; large cruise ships capable of carrying up to 800 passengers are not uncommon.</p>
+<p>In addition, it seems that a high number of visitors return to the poles. <span class="ev" id="e11">'Looking at six years' worth of data, of the people who have been to the polar regions, roughly 25 percent go for a second time,' says Louisa Richardson</span>, a senior marketing executive at tour operator Exodus.</p>
+<p>In the same period that tourism has exploded, the 'health' of the poles has 'deteriorated'. 'The biggest changes taking place in the Antarctic are related to climate change,' says Rod Downie, Environmental Manager with the British Antarctic Survey (BAS). Large numbers of visitors increase these problems.</p>
+<p>Although polar tourism is widely accepted, there have been few regulations up until recently. At the meeting of the Antarctic Treaty in Baltimore, the 28 member nations adopted proposals for limits to tourist numbers. These included safety codes for tourist vessels in Antarctic waters, and improved environmental protection for the continent. They agreed to prevent ships with more than 500 passengers from landing in Antarctica, as well as limit the number of passengers going ashore to a maximum of 100 at any one time, with a minimum of one guide for every 20 tourists. <span class="ev" id="e9">'Tourism in Antarctica is not without its risks,' says Downie. 'After all, Antarctica doesn't have a coastguard rescue service.'</span></p>
+<p><span class="ev" id="e12">'So far, no surveys confirm that people are going quickly to see polar regions before they change,'</span> says Frigg Jørgensen, General Secretary of the Association of Arctic Expedition Cruise Operators (AECO). <span class="ev" id="e10">'However, Hillary Clinton and many other big names have been to Svalbard in the northernmost part of Norway to see the effects of climate change.</span> The associated media coverage could influence others to do the same.'</p>
+<p>These days, rarely a week passes without a negative headline in the newspapers. The suffering polar bear has become a symbol of a warming world, its plight a warning that the clock is ticking. It would seem that this ticking clock is a small but growing factor for some tourists. <span class="ev" id="e8">'There's an element of "do it now",' acknowledges Prisca Campbell</span>, Marketing Director of Quark Expeditions, which takes 7,000 people to the poles annually. 'Leaving the trip until later, it seems, may mean leaving it too late.'</p>
+<p class="src">adapted from <i>Geographical</i> magazine</p>
+</article>
+
+<section id="qs">
+<div class="score" id="score"><div class="big" id="big"></div><p id="who"></p><div class="tally" id="tally"></div></div>
+
+<div class="teacher"><h3>Đáp án (giáo viên)</h3><div class="scroll"><table id="keytab"></table></div></div>
+
+<div class="task">
+<h3>Questions 1–7</h3>
+<p class="inst">Do the following statements agree with the information given in the passage? Chọn đáp án cho mỗi câu.</p>
+<div class="key"><b>TRUE</b> – thông tin khớp với bài đọc &nbsp;·&nbsp; <b>FALSE</b> – thông tin trái với bài đọc &nbsp;·&nbsp; <b>NOT GIVEN</b> – bài đọc không nói đến</div>
+<div id="tf"></div>
+</div>
+
+<div class="task">
+<h3>Questions 8–12</h3>
+<p class="inst">Look at the following statements and the list of people below. Match each statement with the correct person, <b>A–D</b>. <i>NB You may use any letter more than once.</i></p>
+<div class="people"><span><b>A</b> Louisa Richardson</span><span><b>B</b> Rod Downie</span><span><b>C</b> Frigg Jørgensen</span><span><b>D</b> Prisca Campbell</span></div>
+<div id="mf"></div>
+</div>
+
+<div class="bar"><button class="btn" id="send" type="button">Nộp bài</button><span class="msg" id="msg">Còn 12 câu chưa làm.</span></div>
+</section>
+</main>
+</div>
+
+<script>
+{
+const TF=[
+ {n:1,s:"Tourism in the Arctic first started in the early 1990s.",a:"FALSE",ev:"e1",why:"Du lịch Bắc Cực có từ thế kỷ 19; 'early 1990s' chỉ là mốc số liệu khoảng 1 triệu khách."},
+ {n:2,s:"Most tourists who visit the Arctic come from Europe.",a:"NOT GIVEN",ev:null,why:"Bài chỉ nói khách đến những nơi nào (Norway, Iceland, Alaska, Greenland), không nói khách đến từ nước nào."},
+ {n:3,s:"Climate change has made the summer season in the Arctic longer.",a:"TRUE",ev:"e3",why:"'the lengthening summer season brought about by climate change' = mùa hè dài hơn do biến đổi khí hậu."},
+ {n:4,s:"Most visitors to the Arctic travel there by plane.",a:"FALSE",ev:"e4",why:"Bài nói phần lớn khách đến bằng tàu (by ship), không phải máy bay."},
+ {n:5,s:"Marine tourism has grown faster in Greenland than in Norway, Iceland or Alaska.",a:"TRUE",ev:"e5",why:"'Greenland has seen the most rapid growth in marine tourism' (tăng 250%), nhanh nhất trong các nơi ở Bắc Cực được nhắc đến."},
+ {n:6,s:"The total number of visitors to the Antarctic rose last season.",a:"FALSE",ev:"e6",why:"Mùa vừa rồi tổng số khách giảm 17% (a drop of 17 percent). Con số tăng 760% là du lịch trên đất liền từ năm 1997, không phải mùa vừa rồi."},
+ {n:7,s:"'Fly-sail' trips are more expensive than ordinary cruises.",a:"NOT GIVEN",ev:"e7",why:"Bài chỉ giải thích fly-sail (bay đến rồi lên tàu) và nói du lịch vùng cực đắt nói chung, không so sánh giá fly-sail với cruise thường."}
+];
+const MF=[
+ {n:8,s:"Some tourists believe they should not delay their trip to the poles.",a:"D",ev:"e8",why:"Prisca Campbell: 'There's an element of \"do it now\"'."},
+ {n:9,s:"There are some dangers to travelling in Antarctica.",a:"B",ev:"e9",why:"Rod Downie: 'not without its risks' (risks = dangers)."},
+ {n:10,s:"Some famous people have travelled to polar regions to look at the impacts of global warming.",a:"C",ev:"e10",why:"Frigg Jørgensen: Hillary Clinton và 'big names' đến Svalbard xem tác động của biến đổi khí hậu."},
+ {n:11,s:"Some tourists make more than one trip to the poles.",a:"A",ev:"e11",why:"Louisa Richardson: khoảng 25% quay lại lần thứ hai."},
+ {n:12,s:"There is no evidence that visitors are hurrying to the poles.",a:"C",ev:"e12",why:"Frigg Jørgensen: 'no surveys confirm that people are going quickly…'."}
+];
+const ALL=[...TF,...MF];
+const KEY="polar-here-today-v1";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const row=(q,opts)=>`<div class="q" id="q${q.n}"><div class="qt"><span class="n">${q.n}</span><span>${q.s}</span></div>
+<div class="opts" role="radiogroup" aria-label="Question ${q.n}">${opts.map(o=>`<label><input type="radio" name="a${q.n}" id="a${q.n}${o[0]}" value="${o[0]}"><span>${o[1]}</span></label>`).join("")}</div>
+<div class="fb"><span class="r"></span> <span class="w">${q.why}</span>${q.ev?` <button type="button" data-ev="${q.ev}">Xem trong bài</button>`:""}</div></div>`;
+$("tf").innerHTML=TF.map(q=>row(q,[["T","TRUE"],["F","FALSE"],["N","NOT GIVEN"]])).join("");
+$("mf").innerHTML=MF.map(q=>row(q,[["A","A"],["B","B"],["C","C"],["D","D"]])).join("");
+const code=a=>({"TRUE":"T","FALSE":"F","NOT GIVEN":"N"}[a]||a);
+const label=c=>({T:"TRUE",F:"FALSE",N:"NOT GIVEN"}[c]||c);
+$("keytab").innerHTML="<tr><th>Câu</th><th>Đáp án</th><th>Căn cứ</th></tr>"+ALL.map(q=>`<tr><td>${q.n}</td><td><b>${q.a}</b></td><td>${q.why}</td></tr>`).join("");
+
+function answers(){const o={};ALL.forEach(q=>{const c=document.querySelector(`input[name=a${q.n}]:checked`);o[q.n]=c?c.value:""});return o}
+function left(){const a=answers();return ALL.filter(q=>!a[q.n]).length}
+function upd(){if(document.body.classList.contains("done"))return;const l=left();$("msg").textContent=l?`Còn ${l} câu chưa làm.`:"Em đã làm hết. Kiểm tra lại rồi bấm Nộp bài nhé.";}
+document.addEventListener("change",e=>{if(e.target.matches(".opts input"))upd()});
+
+function grade(res){
+ document.body.classList.add("done","locked");$("passage").classList.add("show");
+ document.querySelectorAll(".opts input,#name").forEach(i=>i.disabled=true);
+ $("send").disabled=true;
+ let s=0;
+ ALL.forEach(q=>{const mine=res.a[q.n];const ok=mine===code(q.a);if(ok)s++;
+  const el=$("q"+q.n);el.classList.add(ok?"right":"wrong");
+  const box=el.querySelector(`input[value="${mine}"]`);if(box)box.checked=true;
+  el.querySelector(".r").textContent=ok?`Đúng – ${q.a}.`:`Sai – đáp án: ${q.a}${mine?` (em chọn ${label(mine)})`:" (em bỏ trống)"}.`;});
+ $("big").innerHTML=`${s}<small> / 12</small>`;
+ $("who").textContent=(res.name?res.name+" · ":"")+"Nộp lúc "+res.t+". Phần tô vàng trong bài là chỗ có đáp án.";
+ $("tally").innerHTML=ALL.map(q=>`<i class="${res.a[q.n]===code(q.a)?"y":"x"}" title="Câu ${q.n}"></i>`).join("");
+ $("msg").textContent="Đã nộp bài.";
+ $("name").value=res.name||"";
+}
+$("send").addEventListener("click",()=>{
+ const l=left();
+ if(l&&$("send").dataset.sure!=="1"){$("send").dataset.sure="1";$("msg").textContent=`Em còn ${l} câu trống. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.`;return}
+ const d=new Date(),p=n=>String(n).padStart(2,"0");
+ const res={a:answers(),name:$("name").value.trim(),t:`${p(d.getHours())}:${p(d.getMinutes())} ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`};
+ try{localStorage.setItem(KEY,JSON.stringify(res))}catch(e){}
+ grade(res);$("score").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-ev]");if(!b)return;const t=$(b.dataset.ev);if(!t)return;
+ t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1600)});
+function mode(){document.body.classList.toggle("gv",location.hash==="#ivy-gv-check")}
+addEventListener("hashchange",mode);mode();
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.a)grade(r)}catch(e){}
+upd();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

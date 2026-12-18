@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Details – Listening</title>
+<meta name="claude:search" content="An interactive IELTS Listening Part 1 page (Cambridge 18 Test 4 Part 1, a phone call between an employment agency and Julie about a receptionist job at a medical centre): students flip 24 vocabulary flashcards with meanings, IPA, example sentences and a recorded British-English pronunciation of each word (finishing unlocks step 2), then play the built-in recording with 5-second skip buttons, complete IELTS-style notes (questions 1–10, one word and/or a number), lock them, then fill 21 dictation gaps in the transcript. One submission locks everything, scores both exercises, reveals the key, and lets students copy their result as text or an image.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom, calm and very readable
+   IDEA: a job card from an employment agency – the call is about a receptionist job
+   PICTURE: the agency's job-details card, then the phone transcript with gaps to fill
+   COLOUR and TYPE: agency medical teal ground, paper white, coral accent; Inter Tight titles, Atkinson Hyperlegible body
+   LAYOUT: header band with steps, sticky progress bar, job card then dialogue */
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ea,#0f1828);--card:light-dark(#ffffff,#18243a);--ink:light-dark(#141c2b,#edf1f7);--soft:light-dark(#5a6375,#a7b2c4);--green:#0e6672;--yellow:#ff8f6b;--ok:light-dark(#0f7a3d,#5fd48d);--okbg:light-dark(#e3f6ea,#123d27);--bad:light-dark(#c0262d,#ff7f84);--badbg:light-dark(#fde6e6,#46191c);--line:light-dark(#d8d4c8,#2c3b55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.7 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--green);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(28px,4vw,52px)}
+.wrap{max-width:980px;margin:0 auto}
+.route{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:#141c2b;font:800 18px "Inter Tight",sans-serif;padding:4px 14px;border-radius:6px}
+.top h1{font-size:clamp(34px,5.5vw,54px);margin:16px 0 10px}
+.player{margin-top:22px;background:rgba(255,255,255,.12);border-radius:16px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.player audio{flex:1 1 320px;height:52px;width:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.pb{min-height:48px;min-width:64px;padding:6px 14px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font:700 18px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.pb:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.pb:disabled{opacity:.5;cursor:not-allowed}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;margin-top:24px;background:rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.sn{width:52px;height:52px;border-radius:50%;background:var(--yellow);color:#141c2b;display:grid;place-items:center;font:800 26px "Inter Tight",sans-serif}
+.step h2{font-size:clamp(24px,3vw,30px)}
+.hint{font-size:18px;margin:12px 0 0;opacity:.9}
+.fc{margin-top:16px}
+.card{display:block;width:100%;min-height:240px;border:0;padding:0;background:none;cursor:pointer;font:inherit;perspective:1200px}
+.card:focus-visible{outline:4px solid var(--yellow);outline-offset:4px;border-radius:18px}
+.inner{display:grid;min-height:240px;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border-radius:18px;background:#fff;color:#141c2b;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:var(--yellow);transform:rotateY(180deg)}
+.card.noanim .inner{transition:none}
+.w{font:800 clamp(36px,6vw,56px)/1.05 "Inter Tight",sans-serif}
+.ipa{font-size:22px;color:#4a5466}
+.tap{font-size:16px;color:#6b7385}
+.m{font:800 clamp(28px,4.5vw,40px)/1.15 "Inter Tight",sans-serif}
+.ex{font-size:20px;max-width:40ch;font-style:italic}
+.fcnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.cnt{margin-left:auto;font-weight:700;font-size:19px;white-space:nowrap}
+.fmeter{height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:12px}
+.fmeter i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+.lockmsg{display:none}
+.locked .lockmsg{display:block}
+.locked .s2 .sn{background:rgba(255,255,255,.3)}
+.locked .player,.locked .bar,.locked main,.locked .foot{display:none}
+@media(max-width:600px){.step{grid-template-columns:1fr}}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px dashed var(--line);padding:12px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.name{display:flex;align-items:center;gap:12px;max-width:560px;margin-top:6px}
+.name label{font-weight:700;white-space:nowrap;font-size:21px}
+.name input{flex:1;min-height:52px;border:2px solid #fff;border-radius:10px;padding:6px 14px;background:#fff;color:#141c2b;font-size:20px}
+.name input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.prog{flex:1 1 180px;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.meter{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+
+main{padding:clamp(20px,3vw,40px) max(5vw,16px) 40px}
+.ticket{background:var(--card);border-radius:18px;padding:clamp(18px,3.5vw,40px);box-shadow:0 2px 0 var(--line);position:relative}
+.ticket+.ticket{margin-top:24px}
+.ticket h2{font-size:clamp(24px,3vw,30px);margin-bottom:10px;color:var(--green)}
+:root[data-theme=dark] .ticket h2{color:var(--yellow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ticket h2{color:var(--yellow)}}
+.inst{margin:0 0 18px;color:var(--soft)}
+.inst b{color:var(--ink)}
+.line{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border:0}
+.who{font-weight:700;font-family:"Inter Tight",sans-serif;letter-spacing:.01em;padding-top:2px}
+.who.s{color:var(--green)}
+:root[data-theme=dark] .who.s{color:var(--yellow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .who.s{color:var(--yellow)}}
+.gap{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;margin:2px 0}
+.gap b{font-size:16px;color:var(--soft)}
+.gap input{width:var(--w,8em);max-width:62vw;min-height:44px;border:0;border-bottom:3px solid var(--soft);background:light-dark(#f8f6f0,#121c2e);color:var(--ink);padding:2px 8px;border-radius:8px 8px 0 0;font-size:20px;font-weight:700}
+.gap input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.gap.ok input{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.bad input{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.key{display:none;font-size:17px;font-weight:700;color:var(--ok);margin-left:4px}
+.done .gap:not(.ok) .key{display:inline}
+.done .player{display:none}
+.donemsg{display:none}.done .donemsg{display:block}
+.conf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;color:var(--bad);width:100%}
+.conf[hidden],.b[hidden],.dlock[hidden]{display:none}
+
+/* job card (notes completion) */
+.job{border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.job h3{background:var(--green);color:#fff;padding:12px 18px;font-size:clamp(20px,2.6vw,26px)}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;padding:12px 18px;border-top:1px solid var(--line)}
+.row h3{all:unset;font:700 20px "Inter Tight",sans-serif}
+.row ul{margin:0;padding-left:1.1em}
+.row li{margin:2px 0}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.qn{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--yellow);color:#141c2b;font:800 16px "Inter Tight",sans-serif;margin-right:4px}
+.job .gap b{display:none}
+.nlock{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.nlocked .nlock .b{display:none}
+.nlockmsg{display:none;font-weight:700;color:var(--soft)}
+.nlocked .nlockmsg{display:block}
+.dlock{padding:22px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--soft);font-weight:700}
+.dict.closed #script{display:none}
+.sc{font:800 24px "Inter Tight",sans-serif;margin-top:14px;display:none}
+.done .sc{display:block}
+
+.foot{position:sticky;bottom:0;background:var(--card);border-top:2px dashed var(--line);padding:12px max(5vw,16px)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.b{min-height:52px;padding:8px 20px;border-radius:12px;border:2px solid var(--green);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-size:19px}
+:root[data-theme=dark] .b{border-color:var(--yellow)}
+.b.main{background:var(--green);color:#fff}
+.b:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.score{margin-left:auto;font:800 clamp(24px,3.5vw,34px) "Inter Tight",sans-serif;white-space:nowrap}
+.msg{width:100%;font-size:17px;color:var(--soft);min-height:1.2em}
+@media(max-width:600px){body{font-size:19px}.line{grid-template-columns:1fr;gap:0}.score{margin-left:0;width:100%}.b{flex:1 1 40%}}
+
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:18px;padding:18px;width:min(720px,100%);max-height:94vh;display:flex;flex-direction:column;gap:12px}
+.mt{margin:0;font-weight:700;font-size:18px}
+.mimg{overflow:auto;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:120px}
+.mimg img{display:block;width:100%;height:auto}
+.mbtn{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body class="locked">
+<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#e4003a;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)">⚡ Siêu tốc</a>
+
+<header class="top">
+ <div class="wrap">
+  <span class="route">IELTS Listening · Part 1</span>
+  <h1>Job details from an employment agency</h1>
+  <div class="name"><label for="stu">Tên em:</label><input id="stu" placeholder="Họ và tên" autocomplete="name"></div>
+  <div class="step" id="step1">
+   <div class="sn">1</div>
+   <div>
+    <h2>Vocab: flashcards</h2>
+    <p class="hint" id="vhint">Bấm vào thẻ để lật xem nghĩa. Bấm 🔊 nghe từ và đọc to theo. Lật hết tất cả thẻ thì Bước 2 sẽ mở.</p>
+    <div class="fc">
+     <button class="card" id="card" aria-live="polite"><span class="inner">
+      <span class="face front"><span class="w" id="cw"></span><span class="ipa" id="ci"></span><span class="tap">Bấm để lật</span></span>
+      <span class="face back"><span class="m" id="cm"></span><span class="ex" id="ce"></span></span>
+     </span></button>
+     <div class="fcnav">
+      <button class="pb" id="prev">← Trước</button>
+      <button class="pb" id="pw">🔊 Nghe từ</button>
+      <button class="pb" id="next">Sau →</button>
+      <span class="cnt" id="cnt"></span>
+     </div>
+     <div class="fmeter"><i id="fmeter"></i></div>
+    </div>
+   </div>
+  </div>
+  <div class="step s2">
+   <div class="sn">2</div>
+   <div>
+    <h2>Listening: nghe và làm bài</h2>
+    <p class="hint">Làm Exercise 1 trước (giống đề thi IELTS). Bấm “Xong Exercise 1” thì Exercise 2 (chép chính tả) mới mở.</p>
+    <p class="hint donemsg">🔒 Em đã nộp bài – không nghe lại được nữa.</p>
+    <p class="hint lockmsg">🔒 Phần nghe đang khoá. Em lật hết các flashcard ở Bước 1 trước nhé.</p>
+    <div class="player">
+     <audio id="aud" controls controlslist="noplaybackrate nodownload" preload="metadata" src="audio.mp3"></audio>
+     <div class="ctl">
+      <button class="pb" data-skip="-5">⟲ 5s</button>
+      <button class="pb" data-skip="5">5s ⟳</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="bar">
+ <div class="wrap">
+  <div class="prog"><span id="filled">0/31</span><div class="meter"><i id="meter"></i></div></div>
+ </div>
+</div>
+
+<main>
+ <div class="wrap">
+  <section class="ticket" id="notes">
+   <h2>Exercise 1: Complete the notes below.</h2>
+   <p class="inst">Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</p>
+   <div class="job">
+    <h3>Job details from employment agency</h3>
+    <div class="row"><h3>Role</h3><div>[n1]</div></div>
+    <div class="row"><h3>Location</h3><div>Fordham [n2] Centre<br>[n3] Road, Fordham</div></div>
+    <div class="row"><h3>Work involves</h3><ul><li>dealing with enquiries</li><li>making [n4] and reorganising them</li><li>maintaining the internal [n5]</li><li>general administration</li></ul></div>
+    <div class="row"><h3>Requirements</h3><ul><li>[n6] (essential)</li><li>a calm and [n7] manner</li><li>good IT skills</li></ul></div>
+    <div class="row"><h3>Other information</h3><ul><li>a [n8] job – further opportunities may be available</li><li>hours: 7.45 a.m. to [n9] p.m. Monday to Friday</li><li>[n10] is available onsite</li></ul></div>
+   </div>
+   <div class="nlock"><button class="b main" id="nlockbtn">Xong Exercise 1 → mở Exercise 2</button><span class="nlockmsg">✓ Đã chốt Exercise 1. Đáp án sẽ hiện khi em nộp bài.</span></div>
+   <div class="sc" id="sc1"></div>
+  </section>
+
+  <section class="ticket dict closed" id="dict">
+   <h2>Exercise 2: Listen again and fill in the gaps.</h2>
+   <p class="inst">Write <b>NO MORE THAN THREE WORDS AND/OR A NUMBER</b> for each answer.</p>
+   <div class="dlock" id="dlock">🔒 Em làm xong Exercise 1 rồi bấm “Xong Exercise 1” để mở bài chép chính tả.</div>
+   <div id="script"></div>
+   <div class="sc" id="sc2"></div>
+  </section>
+ </div>
+</main>
+
+<div class="foot">
+ <div class="wrap">
+  <button class="b main" id="submit">Nộp bài</button>
+  <span class="conf" id="conf" hidden>Nộp rồi sẽ không sửa và không nghe lại được nữa. Em chắc chắn nộp?
+   <button class="b main" id="yes">Nộp luôn</button><button class="b" id="no">Làm tiếp</button></span>
+  <button class="b main" id="post" hidden>💬 Nộp vào bình luận</button>
+  <button class="b" id="shot" hidden>📷 Ảnh kết quả</button>
+  <button class="b" id="copy" hidden>Copy result</button>
+  <button class="b" id="gvreset" hidden>Xoá bài (GV)</button>
+  <span class="score" id="score"></span>
+  <div class="msg" id="msg">Em được nghe lại bao nhiêu lần cũng được. Làm xong cả Exercise 1 và 2 rồi bấm Nộp bài – sau khi nộp mới xem được đáp án.</div>
+ </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+ <div class="mbox">
+  <p class="mt" id="mt">Đang tạo ảnh…</p>
+  <div class="mimg"><img id="rimg" alt="Ảnh kết quả bài làm"></div>
+  <div class="mbtn"><button class="b main" id="cpimg">Copy ảnh</button><button class="b" id="mclose">Đóng</button></div>
+ </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// Exercise 1 – notes completion (Cambridge 18 Test 4, Q1–10)
+const NK={
+'n1':['receptionist'],'n2':['medical'],'n3':['Chastons'],'n4':['appointments'],'n5':['database'],
+'n6':['experience'],'n7':['confident'],'n8':['temporary'],'n9':['1.15','1:15','one fifteen'],'n10':['parking']};
+const NW={'n1':'9em','n3':'8em','n4':'9.5em','n8':'8em','n9':'5em'};
+// Exercise 2 – dictation key
+const K={
+'1':['Employment Agency'],'2':['office work'],'3':['job'],'4':['position'],
+'5':['medical centre','medical center'],'6':['enquiries','inquiries'],'7':['making appointments'],
+'8':['duties'],'9':['administrative'],'10':['experience'],
+'11':['high-pressure environment','high pressure environment'],'12':['interacting with'],'13':['IT skills'],
+'14':['following'],'15':['permanent'],'16':['opportunities'],'17':['hours'],'18':['at work'],
+'19':['staff'],'20':['forward'],'21':['arrange']};
+const W={'1':'10em','2':'7.5em','5':'9em','7':'11em','9':'9.5em','11':'13em','12':'9em','16':'9.5em'};
+
+const S=[
+['J','Hello?'],
+['G','Oh, hello. Is that Julie Davison?'],
+['J','Yes.'],
+['G','This is Greg Preston from the [1]. We met last week when you came in to enquire about [2].'],
+['J','Oh, that’s right.'],
+['G','Now we’ve just had some details come in of a [3] which might interest you.'],
+['J','OK.'],
+['G','So this is a [4] for a receptionist – I believe you’ve done that sort of work before?'],
+['J','Yes, I have, I worked in a sports centre for a couple of years before I got married and had the children.'],
+['G','Right. Well, this job’s in Fordham, so not too far away for you, and it’s at the [5] there.'],
+['J','OK. So where exactly is that?'],
+['G','It’s quite near the station, on Chastons Road.'],
+['J','Sorry?'],
+['G','Chastons Road – that’s C-H-A-S-T-O-N-S.'],
+['J','OK, thanks. So what would the work involve? Dealing with [6] from patients?'],
+['G','Yes, and you’d also be involved in [7], whether face to face or on the phone. And rescheduling them if necessary.'],
+['J','Fine, that shouldn’t be a problem.'],
+['G','And another of your [8] would be keeping the centre’s database up-to-date. Then you might have other [9] duties as well, but those would be the main ones.'],
+['J','OK.'],
+['G','Now when the details came in, I immediately thought of you because one thing they do require is someone with [10], and you did mention your work at the sports centre when you came in to see us.'],
+['J','Yes, in fact I enjoyed that job. Is there anything else they’re looking for?'],
+['G','Well, they say it’s quite a [11], they’re always very busy, and patients are often under stress, so they want someone who can cope with that and stay calm, and at the same time be confident when [12] the public.'],
+['J','Well, after dealing with three children all under five, I reckon I can cope with that.'],
+['G','I’m sure you can. And then another thing they mention is that they’re looking for someone with good [13].'],
+['J','Not a problem.'],
+['G','So you’d be interested in [14] this up?'],
+['J','Sure. When would it start?'],
+['G','Well, they’re looking for someone from the beginning of next month, but I should tell you that this isn’t a [15] job, it’s temporary, so the contract would be just to the end of September. But they do say that there could be further [16] after that.'],
+['J','OK. And what would the [17] be?'],
+['G','Well, they want someone who can start at a quarter to eight in the morning – could you manage that?'],
+['J','Yes, my husband would have to get the kids up and off to my mother’s – she’s going to be looking after them while I’m [18]. What time would I finish?'],
+['G','One fifteen.'],
+['J','That should work out all right. I can pick the kids up on my way home, and then I’ll have the afternoon with them. Oh, one thing … is there parking available for [19] at the centre?'],
+['G','Yes, there is, and it’s also on a bus route.'],
+['J','Right. Well, I expect I’ll have the car but it’s good to know that. OK, so where do I go from here?'],
+['G','Well, if you’re happy for me to do so, I’ll [20] your CV and references, and then the best thing would probably be for you to phone them so they can [21] for an interview.'],
+['J','Great. Well thank you very much.'],
+['G','You’re welcome. Bye now.'],
+['J','Bye.']];
+
+const gap=(id,keyArr,w,label)=>`<span class="gap" data-id="${id}">${label}<input id="g${id}" aria-label="${id.startsWith('n')?'Question '+id.slice(1):'Gap '+id}" autocomplete="off" autocapitalize="off" spellcheck="false" style="--w:${w||'7em'}"><span class="key">${keyArr[0]}</span></span>`;
+// notes inputs
+{const jb=document.querySelector('.job');jb.innerHTML=jb.innerHTML.replace(/\[(n\d+)\]/g,(_,id)=>gap(id,NK[id],NW[id],`<span class="qn">${id.slice(1)}</span>`))}
+$('script').innerHTML=S.map(([w,t])=>`<div class="line"><span class="who ${w==='J'?'s':''}">${w==='J'?'JULIE':'GREG'}:</span><span>${t.replace(/\[(\d+)\]/g,(_,id)=>gap(id,K[id],W[id],`<b>(${id})</b>`))}</span></div>`).join('');
+
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+const tight=s=>norm(s).replace(/\s/g,'');
+const okAns=(arr,v)=>!!v.trim()&&arr.some(a=>norm(a)===norm(v)||tight(a)===tight(v));
+
+const nids=Object.keys(NK), ids=Object.keys(K), NN=nids.length, N=ids.length, TOT=NN+N;
+const ninputs=nids.map(id=>$('g'+id)), inputs=ids.map(id=>$('g'+id)), all=[...ninputs,...inputs];
+const KEY='ivy-job-details-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+[...nids,...ids].forEach((id,i)=>{if(store[id])all[i].value=store[id]});
+if(store._name)$('stu').value=store._name;
+
+function save(){const o={_name:$('stu').value,_submitted:!!store._submitted,_time:store._time||'',_nlock:!!store._nlock};[...nids,...ids].forEach((id,i)=>o[id]=all[i].value);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function progress(){const n=all.filter(e=>e.value.trim()).length;$('filled').textContent=n+'/'+TOT;$('meter').style.width=(n/TOT*100)+'%'}
+function lockNotes(){store._nlock=true;ninputs.forEach(e=>e.readOnly=true);$('notes').classList.add('nlocked');$('dict').classList.remove('closed');$('dlock').hidden=true}
+$('nlockbtn').addEventListener('click',()=>{const e=ninputs.filter(x=>!x.value.trim()).length;
+ if(e&&!$('nlockbtn').dataset.sure){$('nlockbtn').dataset.sure=1;$('nlockbtn').textContent=`Còn ${e} câu trống – bấm lần nữa để chốt`;return}
+ lockNotes();save();inputs[0].focus()});
+
+let last=null;
+function mark(list,keys,arr){let c=0;const wrong=[];list.forEach((id,i)=>{const g=arr[i].parentNode,ok=okAns(keys[id],arr[i].value);g.classList.toggle('ok',ok);g.classList.toggle('bad',!ok);ok?c++:wrong.push(id.replace('n',''))});return{c,wrong}}
+function check(){const a=mark(nids,NK,ninputs),b=mark(ids,K,inputs);last={a,b};
+ $('sc1').textContent=`Exercise 1: ${a.c} / ${NN}`;$('sc2').textContent=`Exercise 2: ${b.c} / ${N}`;
+ $('score').textContent=`${a.c}/${NN} · ${b.c}/${N}`;
+ $('msg').textContent=(a.wrong.length?`Ex 1 sai/bỏ trống: ${a.wrong.join(', ')}. `:'Ex 1 đúng hết! ')+(b.wrong.length?`Ex 2 sai/bỏ trống: ${b.wrong.join(', ')}. `:'Ex 2 đúng hết! ')+'Đáp án đúng hiện màu xanh. Bấm 📷 Ảnh kết quả hoặc Copy result để nộp cho cô.'}
+function finalize(){const a=$('aud');try{a.pause()}catch(e){}a.removeAttribute('src');a.load();
+ lockNotes();document.body.classList.add('done');all.forEach(e=>e.readOnly=true);$('submit').hidden=true;$('conf').hidden=true;$('copy').hidden=false;$('shot').hidden=false;$('post').hidden=false;check()}
+all.forEach((el,i)=>{el.addEventListener('input',()=>{progress();save()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const t=i===NN-1&&!store._nlock?$('nlockbtn'):(all[i+1]||$('submit'));t.focus()}})});
+$('stu').addEventListener('input',save);
+$('submit').addEventListener('click',()=>{const g=all.filter(e=>!e.value.trim()).length;$('conf').hidden=false;$('submit').hidden=true;
+ $('conf').firstChild.textContent=(g?`Còn ${g} chỗ trống. `:'')+'Nộp rồi sẽ không sửa và không nghe lại được nữa. Em chắc chắn nộp? ';$('yes').focus()});
+$('no').addEventListener('click',()=>{$('conf').hidden=true;$('submit').hidden=false});
+$('yes').addEventListener('click',()=>{store._submitted=true;store._time=new Date().toLocaleString('vi-VN');save();finalize()});
+function resultText(){const nm=$('stu').value.trim()||'(chưa ghi tên)';
+ return `${nm} – Vocab: ${seen.size}/${V.length} cards – Job details (Cam 18 Test 4 Part 1)\nExercise 1 (notes): ${last.a.c}/${NN}`+(last.a.wrong.length?` – Wrong: ${last.a.wrong.join(', ')}`:'')+
+ `\nExercise 2 (dictation): ${last.b.c}/${N}`+(last.b.wrong.length?` – Wrong: ${last.b.wrong.join(', ')}`:'')}
+$('copy').addEventListener('click',async()=>{if(!last)return;const txt=resultText();
+ try{await navigator.clipboard.writeText(txt);$('msg').textContent='Đã copy kết quả. Em dán vào Google Doc nhé.'}catch(e){$('msg').textContent='Không copy được, em chép tay: '+txt}});
+
+progress();
+if(store._nlock)lockNotes();
+if(store._submitted)finalize();
+
+let imgBlob=null;
+async function makeImg(){try{await document.fonts.ready}catch(e){}
+ const Wd=1080,P=56,cv=document.createElement('canvas'),c=cv.getContext('2d'),F='"Atkinson Hyperlegible",Arial,sans-serif',T='"Inter Tight",Arial,sans-serif';
+ const nm=$('stu').value.trim()||'(chưa ghi tên)';
+ const ops=[];let y=0;const add=(h,fn)=>{const yy=y;ops.push(()=>fn(yy));y+=h};
+ add(170,yy=>{c.fillStyle='#0e6672';c.fillRect(0,yy,Wd,170);c.fillStyle='#ff8f6b';c.font=`800 24px ${T}`;c.fillText('IVY English · IELTS Listening Part 1',P,yy+56);c.fillStyle='#fff';c.font=`800 46px ${T}`;c.fillText('Job details — Result',P,yy+118)});
+ add(20,()=>{});
+ add(56,yy=>{c.fillStyle='#141c2b';c.font=`700 34px ${F}`;c.fillText(nm,P,yy+40)});
+ add(44,yy=>{c.fillStyle='#5a6375';c.font=`400 24px ${F}`;c.fillText('Nộp lúc: '+(store._time||''),P,yy+30)});
+ const stats=[['Exercise 1 (notes)',`${last.a.c} / ${NN}`],['Exercise 2 (dictation)',`${last.b.c} / ${N}`],['Flashcards',`${seen.size} / ${V.length}`]];
+ add(150,yy=>{const bw=(Wd-2*P-40)/3;stats.forEach(([k,v],i)=>{const x=P+i*(bw+20);c.fillStyle='#f2f0ea';c.fillRect(x,yy+16,bw,118);c.fillStyle='#5a6375';c.font=`400 22px ${F}`;c.fillText(k,x+18,yy+56);c.fillStyle=i<2?'#0e6672':'#141c2b';c.font=`800 44px ${T}`;c.fillText(v,x+18,yy+112)})});
+ const block=(title,list,keys,arr,lab)=>{add(64,yy=>{c.fillStyle='#0e6672';c.font=`800 32px ${T}`;c.fillText(title,P,yy+48)});
+  const colW=(Wd-2*P-30)/2,rowsN=Math.ceil(list.length/2);
+  add(rowsN*44+10,yy=>{list.forEach((id,i)=>{const col=i<rowsN?0:1,row=col?i-rowsN:i,x=P+col*(colW+30),ry=yy+row*44+32,v=arr[i].value.trim(),ok=okAns(keys[id],arr[i].value);
+   c.font=`700 24px ${F}`;c.fillStyle='#5a6375';c.fillText(`(${lab(id)})`,x,ry);const t=(ok?'✓ ':'✗ ')+(v||'—');c.fillStyle=ok?'#0f7a3d':'#c0262d';c.fillText(t,x+62,ry);
+   if(!ok){const vw=c.measureText(t).width;c.fillStyle='#0f7a3d';c.font=`400 22px ${F}`;c.fillText('→ '+keys[id][0],x+62+vw+12,ry)}})})};
+ block('Exercise 1: Notes completion',nids,NK,ninputs,id=>id.slice(1));
+ block('Exercise 2: Fill in the gaps',ids,K,inputs,id=>id);
+ add(30,()=>{});
+ cv.width=Wd;cv.height=y;c.fillStyle='#fff';c.fillRect(0,0,Wd,y);ops.forEach(f=>f());
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+$('shot').addEventListener('click',async()=>{$('modal').hidden=false;$('mt').textContent='Đang tạo ảnh…';
+ imgBlob=await makeImg();if(!imgBlob){$('mt').textContent='Không tạo được ảnh. Em dùng nút Copy result nhé.';return}
+ $('rimg').src=URL.createObjectURL(imgBlob);$('mt').textContent='Bấm “Copy ảnh” rồi dán (Ctrl+V) vào Google Doc. Trên điện thoại: nhấn giữ vào ảnh để lưu hoặc sao chép.'});
+$('cpimg').addEventListener('click',async()=>{if(!imgBlob)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':imgBlob})]);$('mt').textContent='Đã copy ảnh! Mở Google Doc của em và dán (Ctrl+V).'}catch(e){$('mt').textContent='Máy không cho copy tự động. Em nhấn chuột phải (hoặc nhấn giữ) vào ảnh → Sao chép hình ảnh, rồi dán vào Google Doc.'}});
+$('mclose').addEventListener('click',()=>{$('modal').hidden=true});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').hidden=true});
+let CM=null;try{if(window.claude&&claude.use)claude.use('comments').then(x=>{CM=x},()=>{})}catch(e){}
+let posted=false;
+$('post').addEventListener('click',async()=>{if(!last||posted)return;
+ if(!CM){$('msg').textContent='Em dùng 📷 Ảnh kết quả hoặc Copy result rồi nộp vào Google Doc nhé.';return}
+ const t=resultText();
+ $('post').disabled=true;$('msg').textContent='Đang gửi bình luận…';
+ try{const anchor=await CM.anchorFor($('score'));await CM.create({anchor,text:t});posted=true;$('post').textContent='✓ Đã nộp vào bình luận';$('msg').textContent='Đã nộp! Cô sẽ xem bài của em trong phần bình luận.'}
+ catch(e){$('post').disabled=false;const c=e&&e.code;$('msg').textContent=c==='consent_required'?'Em cần bấm Cho phép để trang gửi bình luận, rồi bấm lại nút nhé.':c==='forbidden'||c==='not_granted'?'Em dùng 📷 Ảnh kết quả hoặc Copy result nhé.':'Chưa gửi được, em bấm lại sau một chút nhé.'}});
+
+const V=[
+['employment agency','/ɪmˈplɔɪmənt ˌeɪdʒənsi/','(n) trung tâm giới thiệu việc làm','I found my first job through an employment agency.'],
+['enquire','/ɪnˈkwaɪə/','(v) hỏi thông tin','She phoned to enquire about the course.'],
+['position','/pəˈzɪʃn/','(n) vị trí công việc','They have a position for a shop assistant.'],
+['receptionist','/rɪˈsepʃənɪst/','(n) lễ tân','The receptionist answered the phone.'],
+['medical centre','/ˈmedɪkl ˌsentə/','(n) trung tâm y tế, phòng khám','There is a medical centre near the station.'],
+['enquiry','/ɪnˈkwaɪəri/','(n) câu hỏi, yêu cầu thông tin','We get many enquiries about the summer camp.'],
+['patient','/ˈpeɪʃnt/','(n) bệnh nhân','The doctor sees thirty patients a day.'],
+['appointment','/əˈpɔɪntmənt/','(n) cuộc hẹn','I have a dentist appointment at 3 p.m.'],
+['reschedule','/ˌriːˈʃedjuːl/','(v) dời lịch, xếp lại lịch','Can we reschedule the meeting to Friday?'],
+['database','/ˈdeɪtəbeɪs/','(n) cơ sở dữ liệu','All student names are in the school database.'],
+['duty','/ˈdjuːti/','(n) nhiệm vụ','Her duties include answering emails.'],
+['administrative','/ədˈmɪnɪstrətɪv/','(adj) (thuộc) hành chính','He does administrative work in an office.'],
+['experience','/ɪkˈspɪəriəns/','(n) kinh nghiệm','Do you have any experience with children?'],
+['high-pressure','/ˌhaɪ ˈpreʃə/','(adj) áp lực cao','A hospital is a high-pressure place to work.'],
+['cope with','/ˈkəʊp wɪð/','(v) đối phó, xoay xở với','She copes well with stress.'],
+['calm','/kɑːm/','(adj) bình tĩnh','Stay calm and read the question again.'],
+['confident','/ˈkɒnfɪdənt/','(adj) tự tin','He is confident when he speaks English.'],
+['interact with','/ˌɪntərˈækt wɪð/','(v) giao tiếp, tương tác với','Teachers interact with students every day.'],
+['IT skills','/ˌaɪ ˈtiː skɪlz/','(n) kỹ năng tin học','Good IT skills are useful in every job.'],
+['permanent','/ˈpɜːmənənt/','(adj) lâu dài, cố định','She wants a permanent job, not a summer job.'],
+['temporary','/ˈtemprəri/','(adj) tạm thời','This is a temporary job for three months.'],
+['contract','/ˈkɒntrækt/','(n) hợp đồng','My contract ends in September.'],
+['opportunity','/ˌɒpəˈtjuːnəti/','(n) cơ hội','This job is a great opportunity to learn.'],
+['reference','/ˈrefrəns/','(n) thư giới thiệu (từ nơi làm cũ)','My old manager wrote me a good reference.']];
+const VK='ivy-job-details-cards';
+let ci=0,seen=new Set();try{(JSON.parse(localStorage.getItem(VK))||[]).forEach(i=>seen.add(i))}catch(e){}
+const card=$('card');
+function showCard(){const v=V[ci];card.classList.add('noanim');card.classList.remove('flip');void card.offsetWidth;card.classList.remove('noanim');$('cw').textContent=v[0];$('ci').textContent=v[1];$('cm').textContent=v[2];$('ce').textContent=v[3];showCardCount()}
+function unlock(){if(!document.body.classList.contains('locked'))return;document.body.classList.remove('locked');$('vhint').textContent='Em đã hoàn thành Bước 1! Bước 2 đã mở. Em vẫn có thể xem lại thẻ bất cứ lúc nào.'}
+function tryUnlock(){if(seen.size>=V.length)unlock()}
+card.addEventListener('click',()=>{card.classList.toggle('flip');if(card.classList.contains('flip')){seen.add(ci);try{localStorage.setItem(VK,JSON.stringify([...seen]))}catch(e){}showCardCount();tryUnlock()}});
+function showCardCount(){$('cnt').textContent=`Thẻ ${ci+1}/${V.length} · đã lật ${seen.size}/${V.length}`;$('fmeter').style.width=(seen.size/V.length*100)+'%'}
+// word audio: recorded files v/w01.mp3…, the browser's voice only if a file fails
+const snd=new Audio();const nn=i=>String(i+1).padStart(2,'0');
+const tts=w=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+$('pw').addEventListener('click',()=>{const i=ci;try{snd.pause();snd.src=`v/w${nn(i)}.mp3`;snd.currentTime=0;snd.play().catch(()=>tts(V[i][0]))}catch(e){tts(V[i][0])}});
+const go=d=>{ci=(ci+d+V.length)%V.length;showCard()};
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+showCard();tryUnlock();
+const tv=()=>{if(location.hash==='#ivy-gv-check'){document.body.classList.remove('locked');$('vhint').textContent='Chế độ giáo viên: Bước 2 đã mở sẵn.';$('gvreset').hidden=false}};tv();addEventListener('hashchange',tv);
+$('gvreset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+const aud=$('aud');
+document.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>{aud.currentTime=Math.max(0,(aud.currentTime||0)+ +b.dataset.skip)}));
+}
+</script>
+</body>
+</html>

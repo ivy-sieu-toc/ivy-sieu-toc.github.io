@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport Survey – Dictation</title>
+<meta name="claude:search" content="An interactive IELTS Listening Part 1 dictation: students first flip through 24 vocabulary flashcards with meanings, IPA and examples with word audio and a shadowing check that scores the student saying each word (70% needed; finishing unlocks step 2), then play the built-in recording (with 5-second skip buttons) of a transport survey conversation and type 34 missing words (numbered 1–34) into the transcript. The page checks answers, shows a score, reveals the key and and answer 10 open comprehension questions in their own words while the audio is still available; one submission locks both, reveals the answers and lets students copy a result image, and lets students copy their result. Styled like a bus ticket with large, readable text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom, calm and very readable
+   IDEA: a city bus ticket / route card – the survey happens at a bus stop
+   PICTURE: the transcript itself, gaps as ticket punch-holes to fill
+   COLOUR and TYPE: bus green ground, ticket white, sunny yellow accent; Inter Tight titles, Atkinson Hyperlegible body
+   LAYOUT: header band with links, sticky score bar, one column of dialogue */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#10201b);--card:light-dark(#ffffff,#18302a);--ink:light-dark(#14221d,#eef3ee);--soft:light-dark(#5a6b64,#a9bdb4);--green:#0b5d45;--yellow:#ffc928;--ok:light-dark(#0f7a3d,#5fd48d);--okbg:light-dark(#e3f6ea,#123d27);--bad:light-dark(#c0262d,#ff7f84);--badbg:light-dark(#fde6e6,#46191c);--line:light-dark(#d9d3c2,#2c4a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.7 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#e4003a;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)">⚡ Siêu tốc</a>
+
+<style>
+.top{background:var(--green);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(28px,4vw,52px)}
+.wrap{max-width:980px;margin:0 auto}
+.route{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:#14221d;font:800 18px "Inter Tight",sans-serif;padding:4px 14px;border-radius:6px}
+.top h1{font-size:clamp(34px,5.5vw,54px);margin:16px 0 10px}
+.top p{margin:0;font-size:20px;opacity:.92;max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btnlink{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 20px;border-radius:12px;background:#fff;color:#0b5d45;font-weight:700;text-decoration:none;font-size:19px}
+.btnlink.y{background:var(--yellow);color:#14221d}
+.btnlink:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.btnlink svg{width:24px;height:24px;flex:none}
+</style>
+<header class="top">
+ <div class="wrap">
+  <span class="route">IELTS Listening · Part 1</span>
+  <h1>Transport survey — Dictation</h1>
+  <div class="name top-name"><label for="stu">Tên em:</label><input id="stu" placeholder="Họ và tên" autocomplete="name"></div>
+  <div class="step" id="step1">
+   <div class="sn">1</div>
+   <div class="sb">
+    <h2>Vocab: flashcards</h2>
+    <p class="hint" id="vhint">Bấm vào thẻ để lật xem nghĩa. Bấm 🔊 nghe từ và đọc to theo. Lật hết tất cả thẻ thì Bước 2 sẽ mở.</p>
+    <div class="fc">
+     <button class="card" id="card" aria-live="polite"><span class="inner">
+      <span class="face front"><span class="w" id="cw"></span><span class="ipa" id="ci"></span><span class="tap">Bấm để lật</span></span>
+      <span class="face back"><span class="m" id="cm"></span></span>
+     </span></button>
+     <div class="fcnav">
+      <button class="pb" id="prev">← Trước</button>
+      <button class="pb" id="pw">🔊 Nghe từ</button>
+      <button class="pb" id="next">Sau →</button>
+      <span class="cnt" id="cnt"></span>
+     </div>
+     <div class="fmeter"><i id="fmeter"></i></div>
+    </div>
+   </div>
+  </div>
+  <div class="step s2">
+   <div class="sn">2</div>
+   <div class="sb">
+    <h2>Listening: nghe và điền từ</h2>
+    <p class="hint donemsg">🔒 Em đã nộp bài – không nghe lại được nữa.</p>
+    <p class="hint lockmsg">🔒 Phần nghe đang khoá. Em lật hết các flashcard ở Bước 1 trước nhé.</p>
+  <div class="player">
+   <audio id="aud" controls controlslist="noplaybackrate nodownload" preload="metadata" src="audio.mp3"></audio>
+   <div class="ctl">
+    <button class="pb" data-skip="-5">⟲ 5s</button>
+    <button class="pb" data-skip="5">5s ⟳</button>
+   </div>
+  </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+<style>
+.player{margin-top:22px;background:rgba(255,255,255,.12);border-radius:16px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.player audio{flex:1 1 320px;height:52px;width:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.pb{min-height:48px;min-width:64px;padding:6px 14px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font:700 18px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.pb.on{background:var(--yellow);border-color:var(--yellow);color:#14221d}
+.pb:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;margin-top:24px;background:rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.sn{width:52px;height:52px;border-radius:50%;background:var(--yellow);color:#14221d;display:grid;place-items:center;font:800 26px "Inter Tight",sans-serif}
+.step h2{font-size:clamp(24px,3vw,30px)}
+.step .links{margin-top:14px}
+.hint{font-size:18px;margin:12px 0 0;opacity:.9}
+.fc{margin-top:16px}
+.card{display:block;width:100%;min-height:240px;border:0;padding:0;background:none;cursor:pointer;font:inherit;perspective:1200px}
+.card:focus-visible{outline:4px solid var(--yellow);outline-offset:4px;border-radius:18px}
+.inner{display:grid;min-height:240px;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border-radius:18px;background:#fff;color:#14221d;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:var(--yellow);transform:rotateY(180deg)}
+.card.noanim .inner{transition:none}
+.w{font:800 clamp(36px,6vw,56px)/1.05 "Inter Tight",sans-serif}
+.ipa{font-size:22px;color:#4a5a54}
+.tap{font-size:16px;color:#6b7a74}
+.m{font:800 clamp(28px,4.5vw,40px)/1.15 "Inter Tight",sans-serif}
+.ex{font-size:20px;max-width:40ch;font-style:italic}
+.pb:disabled{opacity:.5;cursor:not-allowed}
+.fcnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.cnt{margin-left:auto;font-weight:700;font-size:19px;white-space:nowrap}
+.fmeter{height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:12px}
+.fmeter i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+button.btnlink{border:0;cursor:pointer;font-family:inherit}
+.vok .step#step1{opacity:.75}
+.lockmsg{display:none}
+.locked .lockmsg{display:block}
+.locked .s2 .sn{background:rgba(255,255,255,.3)}
+.locked .player,.locked .bar,.locked main,.locked .foot{display:none}
+@media(max-width:600px){.step{grid-template-columns:1fr}}
+</style>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px dashed var(--line);padding:12px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.name{display:flex;align-items:center;gap:12px;max-width:560px;margin-top:6px}
+.name label{font-weight:700;white-space:nowrap;font-size:21px}
+.name input{flex:1;min-height:52px;border:2px solid #fff;border-radius:10px;padding:6px 14px;background:#fff;color:#14221d;font-size:20px}
+.name input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.prog{flex:1 1 180px;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.meter{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+</style>
+<div class="bar">
+ <div class="wrap">
+  <div class="prog"><span id="filled">0/34</span><div class="meter"><i id="meter"></i></div></div>
+ </div>
+</div>
+
+<style>
+main{padding:clamp(20px,3vw,40px) max(5vw,16px) 40px}
+.ticket{background:var(--card);border-radius:18px;padding:clamp(18px,3.5vw,40px);box-shadow:0 2px 0 var(--line);position:relative}
+.ticket h2{font-size:clamp(24px,3vw,30px);margin-bottom:18px;color:var(--green)}
+:root[data-theme=dark] .ticket h2{color:var(--yellow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ticket h2{color:var(--yellow)}}
+.line{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border:0}
+.who{font-weight:700;font-family:"Inter Tight",sans-serif;letter-spacing:.01em;padding-top:2px}
+.who.s{color:var(--green)}
+:root[data-theme=dark] .who.s{color:var(--yellow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .who.s{color:var(--yellow)}}
+.gap{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;margin:2px 0}
+.gap b{font-size:16px;color:var(--soft)}
+.gap input{width:var(--w,8em);max-width:62vw;min-height:44px;border:0;border-bottom:3px solid var(--soft);background:light-dark(#fbf8ef,#12261f);color:var(--ink);padding:2px 8px;border-radius:8px 8px 0 0;font-size:20px;font-weight:700}
+.gap input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.gap.ok input{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.gap.bad input{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.key{display:none;font-size:17px;font-weight:700;color:var(--ok);margin-left:4px}
+.done .gap:not(.ok) .key{display:inline}
+.done .player{display:none}
+.donemsg{display:none}.done .donemsg{display:block}
+.conf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;color:var(--bad);width:100%}
+.conf[hidden],.b[hidden]{display:none}
+.cut{border:0;border-top:3px dashed var(--line);margin:18px 0}
+@media(max-width:600px){body{font-size:19px}.line{grid-template-columns:1fr;gap:0}}
+</style>
+<main>
+ <div class="wrap">
+  <section class="ticket">
+   <h2>Exercise 1: Listen and fill in the gaps.</h2>
+   <div id="script"></div>
+  </section>
+  <section class="ticket quiz" id="quiz">
+   <h2>Exercise 2: Comprehension – answer in your own words</h2>
+   <p class="qhint" id="qhint">Answer the questions in your own words.</p>
+   <ol class="qs" id="qs"></ol>
+   <div class="qfoot"><span class="qscore" id="qscore"></span></div>
+  </section>
+ </div>
+</main>
+<style>
+.quiz{margin-top:24px}
+.qhint{margin:0 0 10px;color:var(--soft)}
+.qs{margin:0;padding-left:1.6em;display:grid;gap:18px}
+.qs li{font-weight:700}
+.qs textarea{display:block;width:100%;margin-top:8px;min-height:84px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 20px/1.5 "Atkinson Hyperlegible",sans-serif;resize:vertical}
+.qs textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.qs textarea:read-only{border-style:dashed}
+.model{display:none;margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--okbg);color:var(--ink);font-weight:400}
+.model b{color:var(--ok)}
+.qdone .model{display:block}
+.qfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.qscore{font:800 28px "Inter Tight",sans-serif}
+</style>
+
+<style>
+.foot{position:sticky;bottom:0;background:var(--card);border-top:2px dashed var(--line);padding:12px max(5vw,16px)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.b{min-height:52px;padding:8px 20px;border-radius:12px;border:2px solid var(--green);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-size:19px}
+.b.main{background:var(--green);color:#fff}
+.b:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.score{margin-left:auto;font:800 clamp(24px,3.5vw,34px) "Inter Tight",sans-serif;white-space:nowrap}
+.msg{width:100%;font-size:17px;color:var(--soft);min-height:1.2em}
+@media(max-width:600px){.score{margin-left:0;width:100%}.b{flex:1 1 40%}}
+</style>
+<div class="foot">
+ <div class="wrap">
+  <button class="b main" id="submit">Nộp bài</button>
+  <span class="conf" id="conf" hidden>Nộp rồi sẽ không sửa và không nghe lại được nữa. Em chắc chắn nộp?
+   <button class="b main" id="yes">Nộp luôn</button><button class="b" id="no">Làm tiếp</button></span>
+  <button class="b main" id="post" hidden>💬 Nộp vào bình luận</button>
+  <button class="b" id="shot" hidden>📷 Ảnh kết quả</button>
+  <button class="b" id="copy" hidden>Copy result</button>
+  <button class="b" id="gvreset" hidden>Xoá bài (GV)</button>
+  <span class="score" id="score"></span>
+  <div class="msg" id="msg">Em được nghe lại bao nhiêu lần cũng được. Làm xong cả Exercise 1 và 2 rồi bấm Nộp bài – sau khi nộp mới xem được đáp án.</div>
+ </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+ <div class="mbox">
+  <p class="mt" id="mt">Đang tạo ảnh…</p>
+  <div class="mimg"><img id="rimg" alt="Ảnh kết quả bài làm"></div>
+  <div class="mbtn"><button class="b main" id="cpimg">Copy ảnh</button><button class="b" id="mclose">Đóng</button></div>
+ </div>
+</div>
+<style>
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:18px;padding:18px;width:min(720px,100%);max-height:94vh;display:flex;flex-direction:column;gap:12px}
+.mt{margin:0;font-weight:700;font-size:18px}
+.mimg{overflow:auto;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:120px}
+.mimg img{display:block;width:100%;height:auto}
+.mbtn{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<script>
+{
+// Answer key: label, accepted answers (first = shown), input width
+const K={
+'1':['name'],'2':['1991'],'3':['DW30 7YZ'],'4':['grandmother','grandma'],
+'5':['how you travelled','how you traveled','your journey','your trip'],
+'6':['public transport','public transportation'],'7':['bus'],
+'8':['24th of April','24 april','april 24','24th april','april 24th','24/4','the 24th of april'],
+'9':['reason','purpose'],'10':['shopping'],'11':['dentist'],'12':['check-up','checkup','check up'],
+'13':['city centre','city center','centre','center','town centre'],'14':['parking'],'15':['convenient'],
+'16':['20','twenty'],'17':['journey','trip'],'18':['C-L-A-X-B-Y','claxby','c l a x b y'],'19':['complaints','complaint'],
+'20':['on time'],'21':['10','ten'],'22':['frequency','frequency of the buses','frequency of buses'],'23':['evening'],
+'24':['long'],'25':['car'],'26':['supermarket'],'27':['coast'],'28':['bicycle','bike'],'29':['rent','hire'],
+'30':['traffic'],'31':['work'],'32':['flat','apartment'],'33':['storage'],'34':['hall','hallway','corridor']};
+const W={'3':'7em','5':'10em','6':'9.5em','8':'9em','13':'7.5em','18':'9em','22':'7.5em'};
+
+const S=[
+['M','Excuse me. Would you mind if I asked you some questions? We’re doing a survey on transport.'],
+['S','Yes, that’s OK.'],
+['M','First of all, can I take your [1]?'],
+['S','Yes. It’s Sadie Jones.'],
+['M','Thanks very much. And could I have your date of birth – just the year will do, actually. Is that all right?'],
+['S','Yes, that’s fine. It’s [2].'],
+['M','So next your postcode, please.'],
+['S','It’s [3].'],
+['M','Great. Thanks. Is that in Wells?'],
+['S','No it’s actually in Harborne – Wells isn’t far from there, though.'],
+['M','I really like that area. My [4] lived there when I was a kid.'],
+['S','Yes, it is nice.'],
+['M','Right, so now I want to ask you some questions about [5] here today. Did you use [6]?'],
+['S','Yes. I came by [7].'],
+['M','OK. And that was today. It’s the [8], isn’t it?'],
+['S','Isn’t it the 25th? No, actually, you’re right.'],
+['M','Ha ha. And what was the [9] for your trip today? I can see you’ve got some shopping with you.'],
+['S','Yes. I did some [10] but the main reason I came here was to go to the [11].'],
+['M','That’s not much fun. Hope it was nothing serious.'],
+['S','No, it was just a [12]. It’s fine.'],
+['M','Good. Do you normally travel by bus into the [13]?'],
+['S','Yes. I stopped driving in ages ago because [14] was so difficult to find and it costs so much.'],
+['M','I see.'],
+['S','The bus is much more [15] too. It only takes about [16] minutes.'],
+['M','That’s good. So where did you start your [17]?'],
+['S','At the bus stop on ***** Street.'],
+['M','Is that [18]?'],
+['S','That’s right.'],
+['-'],
+['M','And how <b>satisfied</b> with the service are you? Do you have any [19]?'],
+['S','Well, as I said, it’s very convenient and quick when it’s [20], but this morning it was late. Only about [21] minutes, but still.'],
+['M','Yes, I understand that’s annoying. And what about the [22]? Do you have any comments about that?'],
+['S','Mmm. I <b>suppose</b> I mainly use the bus during the day, but any time I’ve been in town in the [23] – for dinner or at the cinema – I’ve noticed you have to wait a [24] time for a bus – there aren’t that many.'],
+['M','OK, thanks. So now I’d like to ask you about your [25] use.'],
+['S','Well, I have got a car but I don’t use it that often. Mainly just to go to the [26]. But that’s about it really. My husband uses it at the weekends to go to the [27].'],
+['M','And what about a [28]?'],
+['S','I don’t actually have one at the moment.'],
+['M','What about the city bikes you can [29]? Do you ever use those?'],
+['S','No – I’m not keen on cycling there because of all the [30]. But I would like to get a bike – it would be good to use it to get to [31].'],
+['M','So why haven’t you got one now?'],
+['S','Well, I live in a [32] – on the second floor and it doesn’t have any [33] – so we’d have to leave it in the [34] outside the flat.'],
+['M','I see. OK. Well, I think that’s all ...']];
+
+const ids=Object.keys(K), N=ids.length;
+const gap=id=>`<span class="gap" data-id="${id}"><b>(${id})</b><input id="g${id}" aria-label="Gap ${id}" autocomplete="off" autocapitalize="off" spellcheck="false" style="--w:${W[id]||'7em'}"><span class="key">${K[id][0]}</span></span>`;
+document.getElementById('script').innerHTML=S.map(([w,t])=>w==='-'?'<hr class="cut">':
+ `<div class="line"><span class="who ${w==='S'?'s':''}">${w==='S'?'SADIE':'MAN'}:</span><span>${t.replace(/\[(\w+)\]/g,(_,id)=>gap(id))}</span></div>`).join('');
+
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/\bof\b/g,' ').replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9\/]+/g,' ').trim().replace(/\s+/g,' ');
+const tight=s=>norm(s).replace(/[\s\/]/g,'');
+const right=(id,v)=>{if(!v.trim())return false;return K[id].some(a=>norm(a)===norm(v)||tight(a)===tight(v))};
+
+const $=id=>document.getElementById(id);
+const inputs=ids.map(id=>$('g'+id));
+const KEY='ivy-transport-survey-v2';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+inputs.forEach((el,i)=>{if(store[ids[i]])el.value=store[ids[i]]});
+if(store._name)$('stu').value=store._name;
+
+function save(){const o={_name:$('stu').value,_submitted:!!store._submitted,_time:store._time||''};ids.forEach((id,i)=>o[id]=inputs[i].value);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function progress(){const n=inputs.filter(e=>e.value.trim()).length;$('filled').textContent=n+'/'+N;$('meter').style.width=(n/N*100)+'%'}
+let last=null;
+function check(){let c=0;const wrong=[];ids.forEach((id,i)=>{const g=inputs[i].parentNode,ok=right(id,inputs[i].value);g.classList.toggle('ok',ok);g.classList.toggle('bad',!ok);ok?c++:wrong.push(id)});
+ last={c,wrong};$('score').textContent=c+' / '+N;
+ $('msg').textContent=(c===N?'Xuất sắc! Exercise 1 em đúng hết. ':`Exercise 1 – câu sai/bỏ trống: ${wrong.join(', ')} (đáp án đúng màu xanh). `)+'Xem gợi ý đáp án Exercise 2, rồi bấm Copy result dán vào Google Doc.';}
+function finalize(){const a=document.getElementById('aud');try{a.pause()}catch(e){}a.removeAttribute('src');a.load();
+ document.body.classList.add('done');inputs.forEach(e=>e.readOnly=true);qFinal();$('submit').hidden=true;$('conf').hidden=true;$('copy').hidden=false;$('shot').hidden=false;$('post').hidden=false;check()}
+inputs.forEach((el,i)=>{el.addEventListener('input',()=>{progress();save()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(inputs[i+1]||$('submit')).focus()}})});
+$('stu').addEventListener('input',save);
+$('submit').addEventListener('click',()=>{const g=inputs.filter(e=>!e.value.trim()).length,q=tas.filter(t=>!t.value.trim()).length;$('conf').hidden=false;$('submit').hidden=true;
+ $('conf').firstChild.textContent=(g?`Còn ${g} chỗ trống (Exercise 1). `:'')+(q?`Còn ${q} câu chưa trả lời (Exercise 2). `:'')+'Nộp rồi sẽ không sửa và không nghe lại được nữa. Em chắc chắn nộp? ';$('yes').focus()});
+$('no').addEventListener('click',()=>{$('conf').hidden=true;$('submit').hidden=false});
+$('yes').addEventListener('click',()=>{store._submitted=true;store._time=new Date().toLocaleString('vi-VN');save();finalize()});
+function resultText(){const nm=$('stu').value.trim()||'(chưa ghi tên)';return `${nm} – Vocab: ${seen.size}/${V.length} cards – Transport survey dictation – Score: ${last.c}/${N}`+(last.wrong.length?` – Wrong: ${last.wrong.join(', ')}`:'')+'\n\nComprehension'+(qResult==null?': not done':':\n'+Q.map(([q],i)=>`${i+1}. ${q}\n→ ${tas[i].value.trim()||'(no answer)'}`).join('\n'))}
+$('copy').addEventListener('click',async()=>{if(!last)return;const txt=resultText();
+ try{await navigator.clipboard.writeText(txt);$('msg').textContent='Đã copy kết quả (điểm + câu trả lời đọc hiểu). Em dán vào Google Doc nhé.'}catch(e){$('msg').textContent='Không copy được, em chép tay: '+txt}});
+const Q=[
+['Why does the man stop Sadie?','He is doing a survey about transport, so he wants to ask her some questions.'],
+['Where does Sadie live?','She lives in Harborne, which is not far from Wells.'],
+['How did Sadie travel into town today?','She came by bus (public transport).'],
+['What was the main reason for her trip today?','She came to go to the dentist for a check-up. She also did some shopping.'],
+['Why did Sadie stop driving into the city?','Because it was difficult to find parking and it was very expensive.'],
+['Why does she think the bus is better?','It is more convenient and quick – the journey only takes about 20 minutes.'],
+['What problem did she have with the bus this morning?','The bus was late – about 10 minutes.'],
+['When is it difficult for her to get a bus, and why?','In the evening, because there are not many buses, so she has to wait a long time.'],
+['What does Sadie use her car for, and who else uses it?','She mainly uses it to go to the supermarket. Her husband uses it at the weekends to go to the coast.'],
+['Why doesn’t Sadie cycle in the city, and why hasn’t she got a bike?','She doesn’t like cycling there because of the traffic. She lives in a second-floor flat with no storage, so there is nowhere to keep a bike.']];
+const QK='ivy-transport-survey-quiz-open';
+let qs={};try{qs=JSON.parse(localStorage.getItem(QK))||{}}catch(e){}
+$('qs').innerHTML=Q.map(([q,m],i)=>`<li><label for="t${i}">${q}</label><textarea id="t${i}" placeholder="Write your answer…"></textarea><div class="model"><b>Gợi ý đáp án:</b> ${m}</div></li>`).join('');
+const tas=Q.map((_,i)=>$('t'+i));
+tas.forEach((t,i)=>{if(qs.a&&qs.a[i])t.value=qs.a[i]});
+let qResult=null;
+const qSave=()=>{try{localStorage.setItem(QK,JSON.stringify(qs))}catch(e){}};
+tas.forEach(t=>t.addEventListener('input',()=>{if(store._submitted)return;qs.a=tas.map(x=>x.value);qSave()}));
+function qFinal(){tas.forEach(t=>t.readOnly=true);$('quiz').classList.add('qdone');
+ qResult=tas.filter(t=>t.value.trim()).length;$('qscore').textContent=`Đã trả lời ${qResult} / ${Q.length} câu`;
+ $('qhint').textContent='Em so sánh câu trả lời của mình với gợi ý đáp án. Cô sẽ chấm phần này – bấm Copy result và dán vào Google Doc của em.'}
+progress();
+if(store._submitted)finalize();
+let imgBlob=null;
+function wrap(c,t,w){const out=[];for(const para of String(t).split('\n')){let line='';for(const word of para.split(' ')){const tr=line?line+' '+word:word;if(c.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr}out.push(line)}return out}
+async function makeImg(){try{await document.fonts.ready}catch(e){}
+ const W=1080,P=56,cv=document.createElement('canvas'),c=cv.getContext('2d'),F='"Atkinson Hyperlegible",Arial,sans-serif',T='"Inter Tight",Arial,sans-serif';
+ const nm=$('stu').value.trim()||'(chưa ghi tên)';
+ const ops=[];let y=0;const add=(h,fn)=>{const yy=y;ops.push(()=>fn(yy));y+=h};
+ add(170,yy=>{c.fillStyle='#0b5d45';c.fillRect(0,yy,W,170);c.fillStyle='#ffc928';c.font=`800 24px ${T}`;c.fillText('IVY English · IELTS Listening Part 1',P,yy+56);c.fillStyle='#fff';c.font=`800 46px ${T}`;c.fillText('Transport survey — Result',P,yy+118)});
+ add(20,()=>{});
+ c.font=`700 34px ${F}`;
+ add(56,yy=>{c.fillStyle='#14221d';c.font=`700 34px ${F}`;c.fillText(nm,P,yy+40)});
+ add(44,yy=>{c.fillStyle='#5a6b64';c.font=`400 24px ${F}`;c.fillText('Nộp lúc: '+(store._time||''),P,yy+30)});
+ const stats=[['Exercise 1',`${last.c} / ${N}`],['Flashcards',`${seen.size} / ${V.length}`]];
+ add(150,yy=>{const bw=(W-2*P-20)/2;stats.forEach(([k,v],i)=>{const x=P+i*(bw+20);c.fillStyle='#f4f1e8';c.fillRect(x,yy+16,bw,118);c.fillStyle='#5a6b64';c.font=`400 24px ${F}`;c.fillText(k,x+20,yy+56);c.fillStyle=i===0?'#0b5d45':'#14221d';c.font=`800 44px ${T}`;c.fillText(v,x+20,yy+112)})});
+ add(64,yy=>{c.fillStyle='#0b5d45';c.font=`800 32px ${T}`;c.fillText('Exercise 1: Fill in the gaps',P,yy+48)});
+ const colW=(W-2*P-30)/2,rowsN=Math.ceil(N/2);
+ add(rowsN*44+10,yy=>{ids.forEach((id,i)=>{const col=i<rowsN?0:1,row=col?i-rowsN:i,x=P+col*(colW+30),ry=yy+row*44+32,v=inputs[i].value.trim(),ok=right(id,inputs[i].value);
+  c.font=`700 24px ${F}`;c.fillStyle='#5a6b64';c.fillText(`(${id})`,x,ry);c.fillStyle=ok?'#0f7a3d':'#c0262d';c.fillText((ok?'✓ ':'✗ ')+(v||'—'),x+62,ry);
+  if(!ok){const vw=c.measureText((ok?'✓ ':'✗ ')+(v||'—')).width;c.fillStyle='#0f7a3d';c.font=`400 22px ${F}`;c.fillText('→ '+K[id][0],x+62+vw+12,ry)}})});
+ add(80,yy=>{c.fillStyle='#0b5d45';c.font=`800 32px ${T}`;c.fillText('Exercise 2: Comprehension',P,yy+60)});
+ Q.forEach(([q],i)=>{c.font=`700 25px ${F}`;const ql=wrap(c,`${i+1}. ${q}`,W-2*P);c.font=`400 25px ${F}`;const al=wrap(c,tas[i].value.trim()||'(no answer)',W-2*P-30);
+  add(ql.length*34+al.length*34+22,yy=>{c.fillStyle='#14221d';c.font=`700 25px ${F}`;ql.forEach((l,k)=>c.fillText(l,P,yy+30+k*34));c.fillStyle='#1f4fa0';c.font=`400 25px ${F}`;al.forEach((l,k)=>c.fillText(l,P+30,yy+30+ql.length*34+k*34))})});
+ add(40,()=>{});
+ cv.width=W;cv.height=y;c.fillStyle='#fff';c.fillRect(0,0,W,y);ops.forEach(f=>f());
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+$('shot').addEventListener('click',async()=>{$('modal').hidden=false;$('mt').textContent='Đang tạo ảnh…';
+ imgBlob=await makeImg();if(!imgBlob){$('mt').textContent='Không tạo được ảnh. Em dùng nút Copy result nhé.';return}
+ $('rimg').src=URL.createObjectURL(imgBlob);$('mt').textContent='Bấm “Copy ảnh” rồi dán (Ctrl+V) vào Google Doc. Trên điện thoại: nhấn giữ vào ảnh để lưu hoặc sao chép.'});
+$('cpimg').addEventListener('click',async()=>{if(!imgBlob)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':imgBlob})]);$('mt').textContent='Đã copy ảnh! Mở Google Doc của em và dán (Ctrl+V).'}catch(e){$('mt').textContent='Máy không cho copy tự động. Em nhấn chuột phải (hoặc nhấn giữ) vào ảnh → Sao chép hình ảnh, rồi dán vào Google Doc.'}});
+$('mclose').addEventListener('click',()=>{$('modal').hidden=true});
+let CM=null;try{if(window.claude&&claude.use)claude.use('comments').then(x=>{CM=x},()=>{})}catch(e){}
+let posted=false;
+$('post').addEventListener('click',async()=>{if(!last||posted)return;
+ if(!CM){$('msg').textContent='Em dùng 📷 Ảnh kết quả hoặc Copy result rồi nộp vào Google Doc nhé.';return}
+ let t=resultText();const enc=new TextEncoder();while(enc.encode(t).length>4000)t=t.slice(0,-50);
+ $('post').disabled=true;$('msg').textContent='Đang gửi bình luận…';
+ try{const anchor=await CM.anchorFor($('score'));await CM.create({anchor,text:t});posted=true;$('post').textContent='✓ Đã nộp vào bình luận';$('msg').textContent='Đã nộp! Cô sẽ xem bài của em trong phần bình luận.'}
+ catch(e){$('post').disabled=false;const c=e&&e.code;$('msg').textContent=c==='consent_required'?'Em cần bấm Cho phép để trang gửi bình luận, rồi bấm lại nút nhé.':c==='forbidden'||c==='not_granted'?'Em dùng 📷 Ảnh kết quả hoặc Copy result nhé.':'Chưa gửi được, em bấm lại sau một chút nhé.'}});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').hidden=true});
+const V=[
+['survey','/ˈsɜːveɪ/','(n) cuộc khảo sát','We are doing a survey about school lunches.'],
+['postcode','/ˈpəʊstkəʊd/','(n) mã bưu điện','Please write your postcode on the form.'],
+['date of birth','/ˌdeɪt əv ˈbɜːθ/','(n) ngày sinh','My date of birth is the 3rd of May.'],
+['public transport','/ˌpʌblɪk ˈtrænspɔːt/','(n) phương tiện giao thông công cộng','Buses and trains are public transport.'],
+['dentist','/ˈdentɪst/','(n) nha sĩ','I have toothache, so I need to see a dentist.'],
+['check-up','/ˈtʃek ʌp/','(n) buổi khám (sức khoẻ) định kỳ','You should have a check-up every six months.'],
+['city centre','/ˌsɪti ˈsentə/','(n) trung tâm thành phố','The city centre is always busy at weekends.'],
+['parking','/ˈpɑːkɪŋ/','(n) chỗ đỗ xe; việc đỗ xe','Parking near the hospital is very expensive.'],
+['convenient','/kənˈviːniənt/','(adj) tiện lợi','Online shopping is very convenient.'],
+['journey','/ˈdʒɜːni/','(n) chuyến đi, hành trình','The journey to school takes 15 minutes.'],
+['satisfied','/ˈsætɪsfaɪd/','(adj) hài lòng','Are you satisfied with your test result?'],
+['complaint','/kəmˈpleɪnt/','(n) lời phàn nàn','We received a complaint about the noise.'],
+['on time','/ɒn ˈtaɪm/','(phr) đúng giờ','The train left on time.'],
+['annoying','/əˈnɔɪɪŋ/','(adj) gây khó chịu, phiền','The noise from the road is really annoying.'],
+['frequency','/ˈfriːkwənsi/','(n) tần suất (bao lâu có một lần)','The frequency of trains is every ten minutes.'],
+['suppose','/səˈpəʊz/','(v) cho rằng, nghĩ là','I suppose he is still at work.'],
+['supermarket','/ˈsuːpəmɑːkɪt/','(n) siêu thị','We buy fruit at the supermarket.'],
+['coast','/kəʊst/','(n) bờ biển, vùng ven biển','They live in a small town on the coast.'],
+['rent','/rent/','(v) thuê','You can rent a boat for one hour.'],
+['keen on','/ˈkiːn ɒn/','(adj) thích, hứng thú với','I’m not keen on horror films.'],
+['traffic','/ˈtræfɪk/','(n) xe cộ, giao thông','There is a lot of traffic in the morning.'],
+['flat','/flæt/','(n) căn hộ','She lives in a flat on the fifth floor.'],
+['storage','/ˈstɔːrɪdʒ/','(n) chỗ để đồ, kho chứa','My room has very little storage.'],
+['hall','/hɔːl/','(n) hành lang, sảnh','Leave your shoes in the hall.']];
+const VK='ivy-transport-survey-cards';
+let ci=0,seen=new Set();try{(JSON.parse(localStorage.getItem(VK))||[]).forEach(i=>seen.add(i))}catch(e){}
+const card=$('card');
+const snd=new Audio();
+const play=src=>{try{snd.pause();snd.src=src;snd.play().catch(()=>{})}catch(e){}};
+function showCard(){const v=V[ci];card.classList.add('noanim');card.classList.remove('flip');void card.offsetWidth;card.classList.remove('noanim');$('cw').textContent=v[0];$('ci').textContent=v[1];$('cm').textContent=v[2];showCardCount()}
+function unlock(){if(!document.body.classList.contains('locked'))return;document.body.classList.remove('locked');$('vhint').textContent='Em đã hoàn thành Bước 1! Bước 2 đã mở. Em vẫn có thể xem lại thẻ bất cứ lúc nào.'}
+function tryUnlock(){if(seen.size>=V.length)unlock()}
+card.addEventListener('click',()=>{card.classList.toggle('flip');if(card.classList.contains('flip')){seen.add(ci);try{localStorage.setItem(VK,JSON.stringify([...seen]))}catch(e){}showCardCount();tryUnlock()}});
+function showCardCount(){$('cnt').textContent=`Thẻ ${ci+1}/${V.length} · đã lật ${seen.size}/${V.length}`;$('fmeter').style.width=(seen.size/V.length*100)+'%'}
+const nn=i=>String(i+1).padStart(2,'0');
+$('pw').addEventListener('click',()=>play(`v/w${nn(ci)}.mp3`));
+const go=d=>{ci=(ci+d+V.length)%V.length;showCard()};
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+showCard();tryUnlock();
+const tv=()=>{if(location.hash==='#ivy-gv-check'){document.body.classList.remove('locked');$('vhint').textContent='Chế độ giáo viên: Bước 2 đã mở sẵn.';$('gvreset').hidden=false}};tv();addEventListener('hashchange',tv);
+$('gvreset').addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(QK)}catch(e){}location.reload()});
+const aud=$('aud');
+document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{
+ aud.currentTime=Math.max(0,aud.currentTime+ +b.dataset.skip)}));
+}
+</script>
+</body>
+</html>
