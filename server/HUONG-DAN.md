@@ -1,0 +1,42 @@
+# Bật tài khoản IVY Siêu tốc (Google Sheet + Apps Script)
+
+Làm **một lần**, khoảng 10 phút. Tài khoản, mật khẩu và điểm chỉ nằm trong Google Sheet của cô, **không** nằm trên GitHub.
+
+Cách vận hành (giống web IVY Teen và IVY IELTS Vocab):
+- **Quản trị** (cô) cấp tài khoản cho từng giáo viên.
+- **Giáo viên** tạo lớp, dán danh sách học viên → web cấp tên đăng nhập + mật khẩu → in phiếu hoặc gửi Zalo → giao bài, xem bảng điểm.
+- **Học viên** đăng nhập bằng mã lớp + tên đăng nhập + mật khẩu, chỉ thấy bài được giao. Nộp bài là điểm tự về bảng điểm của cô.
+
+## Bước 1 – Tạo Google Sheet
+1. Mở <https://sheets.new> bằng Gmail của trung tâm.
+2. Đặt tên, ví dụ **IVY Siêu tốc – Tài khoản**.
+
+## Bước 2 – Dán mã máy chủ
+1. Trong Sheet: **Tiện ích mở rộng → Apps Script**.
+2. Xoá hết nội dung có sẵn trong `Code.gs`.
+3. Mở file [`server/Code.gs`](Code.gs) → bấm nút **Copy raw file** (biểu tượng 2 trang giấy) → dán vào Apps Script.
+4. Bấm 💾 **Lưu**.
+
+## Bước 3 – Chạy `setup`
+1. Ở thanh trên, chọn hàm **setup** → bấm **▶ Chạy**.
+2. Google hỏi quyền → **Xem xét quyền** → chọn tài khoản → **Nâng cao → Đi tới … (không an toàn)** → **Cho phép**. (Cảnh báo này hiện vì script do cô tự tạo.)
+3. Quay lại Sheet: có thêm các trang **HuongDan, GiaoVien, Lop, HocVien, BaiGiao, KetQua**.
+   Ô **B2** trang **HuongDan** là **mật khẩu quản trị** (dạng `QT-XXXXXX`). Giữ kín.
+
+## Bước 4 – Triển khai thành ứng dụng web
+1. Apps Script: **Triển khai → Tùy chọn triển khai mới**.
+2. Bấm ⚙️ cạnh "Chọn loại" → **Ứng dụng web**.
+3. **Thực thi với tư cách: Tôi** · **Ai có quyền truy cập: Bất kỳ ai**.
+4. **Triển khai** → copy **URL ứng dụng web** (kết thúc bằng `/exec`).
+
+## Bước 5 – Nối web với máy chủ
+Gửi URL đó cho Claude để dán vào `config.js`. Hoặc tự làm: mở [`config.js`](../config.js) trên GitHub → ✏️ → dán URL vào giữa hai dấu ngoặc kép → **Commit changes**.
+
+## Bước 6 – Dùng
+1. Vào <https://ivy-sieu-toc.github.io/giao-vien/> → tên đăng nhập **quantri** + mật khẩu ô B2.
+2. Tab **🗝️ Giáo viên** → nhập tên giáo viên → **Tạo tài khoản** → gửi tên đăng nhập + mật khẩu cho giáo viên.
+3. Giáo viên đăng nhập cùng link → **＋ Lớp mới** → tab **Học viên** dán danh sách tên → **Tạo tài khoản** → **🖨 In phiếu** / **📋 Sao chép gửi Zalo**.
+4. Tab **📌 Giao bài**: chọn hạn nộp → **Giao bài**. Tab **🏆 Bảng điểm**: điểm từng em, bấm vào ô để xem bài làm.
+
+## Sửa mã máy chủ về sau
+Khi `Code.gs` có bản mới: dán lại vào Apps Script → Lưu → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai**. URL giữ nguyên.

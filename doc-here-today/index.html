@@ -163,6 +163,7 @@ h3{font:800 22px/1.2 Archivo,sans-serif;margin:0 0 4px}
 </main>
 </div>
 
+<script src="../config.js"></script><script src="../st.js"></script>
 <script>
 {
 const TF=[
@@ -182,7 +183,7 @@ const MF=[
  {n:12,s:"There is no evidence that visitors are hurrying to the poles.",a:"C",ev:"e12",why:"Frigg Jørgensen: 'no surveys confirm that people are going quickly…'."}
 ];
 const ALL=[...TF,...MF];
-const KEY="polar-here-today-v1";
+const KEY="polar-here-today-v1"+ST.who();
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const row=(q,opts)=>`<div class="q" id="q${q.n}"><div class="qt"><span class="n">${q.n}</span><span>${q.s}</span></div>
@@ -228,6 +229,11 @@ function mode(){document.body.classList.toggle("gv",location.hash==="#ivy-gv-che
 addEventListener("hashchange",mode);mode();
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.a)grade(r)}catch(e){}
 upd();
+/* IVY Siêu tốc: tên theo tài khoản + gửi điểm */
+ST.guard();ST.fillName('#name');
+document.getElementById('send').addEventListener('click',()=>{if(!document.body.classList.contains('done'))return;const a=answers();let s=0;
+ const lines=ALL.map(q=>{const ok=a[q.n]===code(q.a);if(ok)s++;return `Câu ${q.n}: ${a[q.n]?label(a[q.n]):'(trống)'} – ${ok?'đúng':'sai, đáp án '+q.a}`});
+ ST.report('doc-here-today',{dung:s,tong:ALL.length,chi_tiet:(document.getElementById('name').value||'')+' – Here today, gone tomorrow – '+s+'/'+ALL.length+'\n'+lines.join('\n')})});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

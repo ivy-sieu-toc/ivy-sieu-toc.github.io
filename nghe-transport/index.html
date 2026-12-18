@@ -233,6 +233,7 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 40px}
 .mimg img{display:block;width:100%;height:auto}
 .mbtn{display:flex;flex-wrap:wrap;gap:10px}
 </style>
+<script src="../config.js"></script><script src="../st.js"></script>
 <script>
 {
 // Answer key: label, accepted answers (first = shown), input width
@@ -304,7 +305,7 @@ const right=(id,v)=>{if(!v.trim())return false;return K[id].some(a=>norm(a)===no
 
 const $=id=>document.getElementById(id);
 const inputs=ids.map(id=>$('g'+id));
-const KEY='ivy-transport-survey-v2';
+const KEY='ivy-transport-survey-v2'+ST.who();
 let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 inputs.forEach((el,i)=>{if(store[ids[i]])el.value=store[ids[i]]});
 if(store._name)$('stu').value=store._name;
@@ -338,7 +339,7 @@ const Q=[
 ['When is it difficult for her to get a bus, and why?','In the evening, because there are not many buses, so she has to wait a long time.'],
 ['What does Sadie use her car for, and who else uses it?','She mainly uses it to go to the supermarket. Her husband uses it at the weekends to go to the coast.'],
 ['Why doesn’t Sadie cycle in the city, and why hasn’t she got a bike?','She doesn’t like cycling there because of the traffic. She lives in a second-floor flat with no storage, so there is nowhere to keep a bike.']];
-const QK='ivy-transport-survey-quiz-open';
+const QK='ivy-transport-survey-quiz-open'+ST.who();
 let qs={};try{qs=JSON.parse(localStorage.getItem(QK))||{}}catch(e){}
 $('qs').innerHTML=Q.map(([q,m],i)=>`<li><label for="t${i}">${q}</label><textarea id="t${i}" placeholder="Write your answer…"></textarea><div class="model"><b>Gợi ý đáp án:</b> ${m}</div></li>`).join('');
 const tas=Q.map((_,i)=>$('t'+i));
@@ -414,7 +415,7 @@ const V=[
 ['flat','/flæt/','(n) căn hộ','She lives in a flat on the fifth floor.'],
 ['storage','/ˈstɔːrɪdʒ/','(n) chỗ để đồ, kho chứa','My room has very little storage.'],
 ['hall','/hɔːl/','(n) hành lang, sảnh','Leave your shoes in the hall.']];
-const VK='ivy-transport-survey-cards';
+const VK='ivy-transport-survey-cards'+ST.who();
 let ci=0,seen=new Set();try{(JSON.parse(localStorage.getItem(VK))||[]).forEach(i=>seen.add(i))}catch(e){}
 const card=$('card');
 const snd=new Audio();
@@ -435,6 +436,9 @@ $('gvreset').addEventListener('click',()=>{try{localStorage.removeItem(KEY);loca
 const aud=$('aud');
 document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{
  aud.currentTime=Math.max(0,aud.currentTime+ +b.dataset.skip)}));
+/* IVY Siêu tốc: tên theo tài khoản + gửi điểm */
+ST.guard();ST.fillName('#stu');
+document.getElementById('yes').addEventListener('click',()=>{if(!last)return;ST.report('nghe-transport',{dung:last.c,tong:N,chi_tiet:resultText()})});
 }
 </script>
 </body>

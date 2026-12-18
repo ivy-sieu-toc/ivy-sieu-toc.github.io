@@ -236,6 +236,7 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 40px}
  </div>
 </div>
 
+<script src="../config.js"></script><script src="../st.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -306,7 +307,7 @@ const okAns=(arr,v)=>!!v.trim()&&arr.some(a=>norm(a)===norm(v)||tight(a)===tight
 
 const nids=Object.keys(NK), ids=Object.keys(K), NN=nids.length, N=ids.length, TOT=NN+N;
 const ninputs=nids.map(id=>$('g'+id)), inputs=ids.map(id=>$('g'+id)), all=[...ninputs,...inputs];
-const KEY='ivy-job-details-v1';
+const KEY='ivy-job-details-v1'+ST.who();
 let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 [...nids,...ids].forEach((id,i)=>{if(store[id])all[i].value=store[id]});
 if(store._name)$('stu').value=store._name;
@@ -404,7 +405,7 @@ const V=[
 ['contract','/ˈkɒntrækt/','(n) hợp đồng','My contract ends in September.'],
 ['opportunity','/ˌɒpəˈtjuːnəti/','(n) cơ hội','This job is a great opportunity to learn.'],
 ['reference','/ˈrefrəns/','(n) thư giới thiệu (từ nơi làm cũ)','My old manager wrote me a good reference.']];
-const VK='ivy-job-details-cards';
+const VK='ivy-job-details-cards'+ST.who();
 let ci=0,seen=new Set();try{(JSON.parse(localStorage.getItem(VK))||[]).forEach(i=>seen.add(i))}catch(e){}
 const card=$('card');
 function showCard(){const v=V[ci];card.classList.add('noanim');card.classList.remove('flip');void card.offsetWidth;card.classList.remove('noanim');$('cw').textContent=v[0];$('ci').textContent=v[1];$('cm').textContent=v[2];$('ce').textContent=v[3];showCardCount()}
@@ -424,6 +425,9 @@ const tv=()=>{if(location.hash==='#ivy-gv-check'){document.body.classList.remove
 $('gvreset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
 const aud=$('aud');
 document.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>{aud.currentTime=Math.max(0,(aud.currentTime||0)+ +b.dataset.skip)}));
+/* IVY Siêu tốc: tên theo tài khoản + gửi điểm */
+ST.guard();ST.fillName('#stu');
+document.getElementById('yes').addEventListener('click',()=>{if(!last)return;ST.report('nghe-job-details',{dung:last.a.c+last.b.c,tong:NN+N,chi_tiet:resultText()})});
 }
 </script>
 </body>

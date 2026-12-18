@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo viên · IVY Siêu tốc</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../st.css">
+<style>
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.bar select{min-width:200px}
+.code{font-weight:800;letter-spacing:.12em;color:var(--red);background:#fbeaea;border-radius:8px;padding:2px 10px}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;border-bottom:2px solid var(--line)}
+.tabs button{border:0;background:none;font:inherit;font-weight:700;color:var(--muted);padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--red);border-bottom-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:0}
+td.c,th.c{text-align:center}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+.pct{display:inline-block;min-width:54px;border-radius:999px;padding:2px 8px;font-weight:800;font-size:13px;cursor:pointer;border:0;font-family:inherit}
+.pct.g{background:#e2f7ea;color:#0d7a44}.pct.y{background:#fff4d6;color:#8a5a00}.pct.r{background:#ffe4e4;color:#b40000}.pct.n{background:#f0efed;color:#999;cursor:default}
+.lrow{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lrow:first-child{border-top:0}
+.lrow .t{flex:1;min-width:200px}.lrow .t b{display:block}.lrow .t small{color:var(--muted)}
+.lrow .st{font-size:13px;font-weight:700;color:#0d7a44}
+.print{display:none}
+@media print{body>*{display:none!important}.print{display:block!important}.slip{display:inline-block;width:48%;border:1px dashed #999;padding:10px 12px;margin:0 1% 10px 0;font:14px/1.5 system-ui;page-break-inside:avoid}}
+.slip b{font-size:16px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="logo" href="../"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a>
+ <span class="sp"></span><span class="who" id="who"></span>
+</div></header>
+<main class="wrap">
+ <section id="login" class="card narrow" hidden>
+  <h1>👩‍🏫 Giáo viên</h1>
+  <p class="muted">Đăng nhập để quản lý lớp, cấp tài khoản học viên, giao bài và xem điểm. Tài khoản giáo viên do quản trị IVY Siêu tốc cấp.</p>
+  <form id="lf"><label>Tên đăng nhập<input id="lu" autocomplete="username" autocapitalize="none" placeholder="gv.ten… hoặc quantri" required></label>
+  <label>Mật khẩu<input id="lp" type="password" autocomplete="current-password" required></label>
+  <button class="btn">Đăng nhập</button><p class="err" id="le"></p></form>
+ </section>
+ <section id="noapi" class="card narrow" hidden>
+  <h1>Chưa nối máy chủ</h1>
+  <p>Web cần máy chủ Google Sheet để lưu tài khoản và điểm. Làm theo <a href="https://github.com/ivy-sieu-toc/ivy-sieu-toc.github.io/blob/main/server/HUONG-DAN.md">hướng dẫn cài máy chủ</a> (khoảng 10 phút), rồi dán URL vào <code>config.js</code>.</p>
+ </section>
+
+ <section id="app" hidden>
+  <div class="bar">
+   <select id="cls"></select>
+   <span id="clsinfo"></span>
+   <span class="sp"></span>
+   <button class="btn ghost" id="newcls">＋ Lớp mới</button>
+  </div>
+  <div class="tabs"><button data-t="hv" class="on">👩‍🎓 Học viên</button><button data-t="bg">📌 Giao bài</button><button data-t="kq">🏆 Bảng điểm</button><button data-t="gv" id="tabgv" hidden>🗝️ Giáo viên</button></div>
+
+  <div id="t-hv">
+   <div class="card">
+    <h3>Thêm học viên</h3>
+    <p class="muted small">Dán danh sách họ tên, mỗi dòng một em. Web tự tạo tên đăng nhập và mật khẩu 4 số.</p>
+    <textarea id="names" rows="4" placeholder="Nguyễn Văn An&#10;Trần Thị Bình"></textarea>
+    <div class="row gap"><button class="btn" id="addhv">Tạo tài khoản</button><span class="err" id="hve"></span></div>
+   </div>
+   <div class="card">
+    <div class="row gap"><h3 style="margin:0">Danh sách lớp</h3><span class="sp"></span>
+     <button class="btn ghost sm" id="copyhv">📋 Sao chép gửi Zalo</button><button class="btn ghost sm" id="printhv">🖨 In phiếu</button></div>
+    <div id="hvlist"></div>
+   </div>
+  </div>
+
+  <div id="t-bg" hidden>
+   <div class="card flush" id="bglist"></div>
+   <p class="muted small">Học viên đăng nhập sẽ thấy bài được giao ở trang chủ. Làm xong, điểm tự gửi về tab Bảng điểm.</p>
+  </div>
+
+  <div id="t-kq" hidden>
+   <div class="card" id="kqlist"></div>
+   <p class="muted small">Bấm vào ô điểm để xem bài làm chi tiết.</p>
+  </div>
+  <div id="t-gv" hidden>
+   <div class="card">
+    <h3>Cấp tài khoản giáo viên</h3>
+    <div class="row gap"><input id="gvname" placeholder="Họ tên giáo viên" style="flex:1;min-width:200px;margin:0"><button class="btn" id="addgv">Tạo tài khoản</button></div>
+    <p class="err" id="gve"></p>
+    <div id="gvlist"></div>
+   </div>
+   <div class="card">
+    <h3>Lớp của từng giáo viên</h3>
+    <div id="clsgv"></div>
+   </div>
+   <p class="muted small">Mật khẩu quản trị đổi ở ô B2 trang HuongDan của Google Sheet.</p>
+  </div>
+  <p class="small" style="margin-top:24px"><button class="link" id="delcls">Xoá lớp này</button> · <button class="link" id="chpw">Đổi mật khẩu</button> · <button class="link" id="out">Đăng xuất</button></p>
+ </section>
+</main>
+<div class="modal" id="mod" hidden><div class="mbox"><button class="x" id="mx">✕</button><div id="mbody"></div></div></div>
+<div class="print" id="print"></div>
+<script src="../config.js"></script><script src="../lessons.js"></script><script src="../st.js"></script>
+<script>
+const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l]));
+let S=ST.get('gv'),D=null,cur=localStorage.getItem('ivyst-gv-cls')||'',tab='hv';
+const SITE=ST.ROOT;
+function show(id){['login','noapi','app'].forEach(x=>$(x).hidden=x!==id)}
+function modal(h){$('mbody').innerHTML=h;$('mod').hidden=false}
+$('mx').onclick=()=>$('mod').hidden=true;$('mod').onclick=e=>{if(e.target.id==='mod')$('mod').hidden=true};
+async function call(a,d){try{return await ST.call(a,Object.assign({token:S&&S.token},d||{}))}catch(e){if(/hết hạn/.test(e.message)){ST.set('gv',null);S=null;start()}throw e}}
+async function start(){
+ if(!ST.api())return show('noapi');
+ if(!S)return show('login');
+ show('app');$('who').textContent=(S.admin?'🗝️ ':'👩‍🏫 ')+(S.ho_ten||'Giáo viên');$('tabgv').hidden=!S.admin;await load();
+}
+$('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';
+ try{const j=await ST.call('gvLogin',{ten_dn:$('lu').value,pass:$('lp').value});S={token:j.token,ho_ten:j.ho_ten,admin:j.admin};ST.set('gv',S);start()}catch(x){$('le').textContent=x.message}};
+$('chpw').onclick=async()=>{if(S.admin)return alert('Mật khẩu quản trị đổi ở ô B2 trang HuongDan của Google Sheet.');const cu=prompt('Mật khẩu hiện tại:');if(!cu)return;const moi=prompt('Mật khẩu mới (ít nhất 6 ký tự):');if(!moi)return;try{await call('changePass',{cu,moi});alert('Đã đổi mật khẩu.')}catch(x){alert(x.message)}};
+$('out').onclick=()=>{ST.set('gv',null);S=null;start()};
+async function load(){D=await call('gvData');if(!D.classes.find(c=>c.id===cur))cur=(D.classes[0]||{}).id||'';render()}
+function render(){
+ $('cls').innerHTML=D.classes.length?D.classes.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${E(c.ten)}${S.admin?' · '+E(D.gvNames[c.gv]||'chưa gán GV'):''}</option>`).join(''):'<option value="">(chưa có lớp)</option>';
+ const c=D.classes.find(x=>x.id===cur);
+ $('clsinfo').innerHTML=c?`Mã lớp <span class="code">${E(c.ma_lop)}</span>`:'';
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ ['hv','bg','kq','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
+ $('delcls').hidden=!c;
+ if(S.admin)renderGv();
+ if(!c){$('t-hv').hidden=$('t-bg').hidden=$('t-kq').hidden=true;$('clsinfo').innerHTML='<span class="muted">Bấm “＋ Lớp mới” để bắt đầu.</span>';return}
+ const hv=D.students.filter(h=>h.lop===cur),asg=D.asg.filter(a=>a.lop===cur);
+ // học viên
+ $('hvlist').innerHTML=hv.length?`<table><tr><th>#</th><th>Họ tên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th></th></tr>${hv.map((h,i)=>`<tr><td>${i+1}</td><td>${E(h.ho_ten)}</td><td class="mono">${E(h.ten_dn)}</td><td class="mono">${E(h.mat_khau)}</td><td class="c" style="white-space:nowrap"><button class="link" data-rp="${h.id}">Đặt lại MK</button> · <button class="link" data-dh="${h.id}">Xoá</button></td></tr>`).join('')}</table>`:'<p class="muted">Lớp chưa có học viên.</p>';
+ // giao bài
+ const today=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+ $('bglist').innerHTML=L.map(l=>{const a=asg.find(x=>x.bai===l.id);const done=D.results.filter(r=>r.lop===cur&&r.bai===l.id).length;
+  return `<div class="lrow"><span class="ic">${l.ic}</span><div class="t"><b>${E(l.title)}</b><small>${E(l.skill)} · ${E(l.sub)}</small>${a?`<div class="st">✓ Đã giao${a.han?' · hạn '+fmt(a.han):''} · ${done}/${hv.length} em đã nộp</div>`:''}</div>
+  <label class="small">Hạn nộp <input type="date" data-han="${l.id}" value="${a?E(a.han):today}"></label>
+  <button class="btn sm" data-as="${l.id}">${a?'Cập nhật':'Giao bài'}</button>${a?`<button class="btn ghost sm" data-ua="${a.id}">Bỏ giao</button>`:''}
+  <button class="link small" data-cp="${l.id}">Copy link</button></div>`}).join('');
+ // kết quả
+ const cols=L.filter(l=>asg.some(a=>a.bai===l.id));
+ $('kqlist').innerHTML=!hv.length?'<p class="muted">Lớp chưa có học viên.</p>':!cols.length?'<p class="muted">Chưa giao bài nào. Vào tab Giao bài nhé.</p>':
+  `<div style="overflow-x:auto"><table><tr><th>Học viên</th>${cols.map(l=>`<th class="c">${l.ic} ${E(l.title)}</th>`).join('')}<th class="c">TB</th></tr>${hv.map(h=>{const rs=cols.map(l=>D.results.find(r=>r.hv===h.id&&r.bai===l.id));const got=rs.filter(Boolean);
+   return `<tr><td>${E(h.ho_ten)}</td>${rs.map((r,i)=>`<td class="c">${r?`<button class="pct ${cl(+r.phan_tram)}" data-dt="${h.id}|${cols[i].id}" title="${E(r.lan_cuoi)}${+r.so_lan>1?' · nộp '+r.so_lan+' lần':''}">${E(r.dung)}/${E(r.tong)}</button>`:'<span class="pct n">–</span>'}</td>`).join('')}<td class="c"><b>${got.length?Math.round(got.reduce((s,r)=>s+ +r.phan_tram,0)/got.length)+'%':'–'}</b></td></tr>`}).join('')}</table></div>`;
+}
+function renderGv(){const T=D.teachers||[];
+ $('gvlist').innerHTML=T.length?`<table><tr><th>Giáo viên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th class="c">Lớp</th><th></th></tr>${T.map(g=>`<tr><td>${E(g.ho_ten)}</td><td class="mono">${E(g.ten_dn)}</td><td class="mono">${E(g.mat_khau)}</td><td class="c">${D.classes.filter(c=>c.gv===g.id).length}</td><td class="c" style="white-space:nowrap"><button class="link" data-rg="${g.id}">Đặt lại MK</button> · <button class="link" data-dg="${g.id}">Xoá</button></td></tr>`).join('')}</table><p class="small muted">Gửi giáo viên: web ${E(SITE)}giao-vien/ · tên đăng nhập và mật khẩu ở trên.</p>`:'<p class="muted">Chưa có giáo viên nào.</p>';
+ $('clsgv').innerHTML=D.classes.length?`<table><tr><th>Lớp</th><th>Mã lớp</th><th>Giáo viên phụ trách</th></tr>${D.classes.map(c=>`<tr><td>${E(c.ten)}</td><td class="mono">${E(c.ma_lop)}</td><td><select data-mv="${c.id}"><option value="">— chưa gán —</option>${T.map(g=>`<option value="${g.id}" ${g.id===c.gv?'selected':''}>${E(g.ho_ten)}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'<p class="muted">Chưa có lớp.</p>';}
+$('addgv').onclick=async()=>{const n=$('gvname').value.trim();$('gve').textContent='';if(!n)return;try{const j=await call('addTeacher',{ho_ten:n});$('gvname').value='';await load();$('gve').textContent=`✓ Tài khoản ${j.gv.ten_dn} · mật khẩu ${j.gv.mat_khau}`}catch(x){$('gve').textContent=x.message}};
+document.addEventListener('change',async e=>{const m=e.target.dataset&&e.target.dataset.mv;if(!m)return;try{await call('moveClass',{id:m,gv:e.target.value});await load()}catch(x){alert(x.message)}});
+const cl=p=>p>=80?'g':p>=50?'y':'r';
+const fmt=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
+$('cls').onchange=e=>{cur=e.target.value;localStorage.setItem('ivyst-gv-cls',cur);render()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+$('newcls').onclick=async()=>{const t=prompt('Tên lớp mới (ví dụ: Siêu tốc 01 – T3/T5):');if(!t)return;try{const j=await call('addClass',{ten:t});cur=j.cls.id;localStorage.setItem('ivyst-gv-cls',cur);await load()}catch(e){alert(e.message)}};
+$('delcls').onclick=async()=>{const c=D.classes.find(x=>x.id===cur);if(!c||!confirm(`Xoá lớp “${c.ten}” cùng toàn bộ tài khoản học viên và bài giao của lớp? (Điểm đã nộp vẫn giữ trong Google Sheet)`))return;await call('delClass',{id:cur});cur='';await load()};
+$('addhv').onclick=async()=>{const names=$('names').value.split(/\n/).map(s=>s.trim()).filter(Boolean);$('hve').textContent='';if(!names.length)return;
+ $('addhv').disabled=true;try{const j=await call('addStudents',{lop:cur,names});$('names').value='';await load();$('hve').textContent=`✓ Đã tạo ${j.added.length} tài khoản.`}catch(e){$('hve').textContent=e.message}$('addhv').disabled=false};
+function slips(){const c=D.classes.find(x=>x.id===cur);return D.students.filter(h=>h.lop===cur).map(h=>({c,h}))}
+$('copyhv').onclick=async()=>{const c=D.classes.find(x=>x.id===cur);const t=`IVY Siêu tốc – lớp ${c.ten}\nVào web: ${SITE}\nBấm Đăng nhập, nhập Mã lớp: ${c.ma_lop}\n\n`+slips().map(({h})=>`${h.ho_ten}: tên đăng nhập ${h.ten_dn} · mật khẩu ${h.mat_khau}`).join('\n');
+ try{await navigator.clipboard.writeText(t);$('copyhv').textContent='✓ Đã sao chép'}catch(e){modal(`<h3>Sao chép danh sách</h3><textarea rows="12" style="width:100%">${E(t)}</textarea>`)}setTimeout(()=>$('copyhv').textContent='📋 Sao chép gửi Zalo',2000)};
+$('printhv').onclick=()=>{$('print').innerHTML=slips().map(({c,h})=>`<div class="slip"><b>IVY Siêu tốc</b> · ${E(c.ten)}<br>Họ tên: <b>${E(h.ho_ten)}</b><br>Web: ${E(SITE)}<br>Mã lớp: <b>${E(c.ma_lop)}</b> · Tên đăng nhập: <b>${E(h.ten_dn)}</b> · Mật khẩu: <b>${E(h.mat_khau)}</b></div>`).join('');window.print()};
+document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-dt]');if(!b)return;const d=b.dataset;
+ try{
+ if(d.rg){if(!confirm('Đặt lại mật khẩu giáo viên này?'))return;await call('resetTeacher',{id:d.rg});await load()}
+ else if(d.dg){if(!confirm('Xoá tài khoản giáo viên này?'))return;await call('delTeacher',{id:d.dg});await load()}
+ else if(d.rp){if(!confirm('Đặt lại mật khẩu cho em này?'))return;await call('resetPass',{id:d.rp});await load()}
+ else if(d.dh){const h=D.students.find(x=>x.id===d.dh);if(!confirm(`Xoá tài khoản ${h.ho_ten}?`))return;await call('delStudent',{id:d.dh});await load()}
+ else if(d.as){const han=document.querySelector(`[data-han="${d.as}"]`).value;b.disabled=true;await call('assign',{lop:cur,bai:d.as,han});await load()}
+ else if(d.ua){if(!confirm('Bỏ giao bài này? (điểm đã nộp vẫn giữ)'))return;await call('unassign',{id:d.ua});await load()}
+ else if(d.cp){const u=SITE+d.cp+'/';try{await navigator.clipboard.writeText(u);b.textContent='✓ Đã copy'}catch(x){prompt('Link bài:',u)}}
+ else if(d.dt){const [hv,bai]=d.dt.split('|');const j=await call('detail',{hv,bai});const k=j.kq,h=D.students.find(x=>x.id===hv);
+  modal(k?`<h3>${E(h?h.ho_ten:'')} · ${E(LB[bai]?LB[bai].title:bai)}</h3><p><b>${E(k.dung)}/${E(k.tong)}</b> (${E(k.phan_tram)}%) · nộp lúc ${E(k.lan_cuoi)}${+k.so_lan>1?' · '+E(k.so_lan)+' lần':''}</p><pre class="pre">${E(k.chi_tiet)}</pre>`:'<p>Chưa có bài làm.</p>')}
+ }catch(x){alert(x.message);b.disabled=false}});
+start();
+</script>
+</body>
+</html>
