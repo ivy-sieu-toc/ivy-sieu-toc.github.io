@@ -69,6 +69,12 @@ window.ST_LESSONS = [
   { id: "tuan-13/nghe", skill: "Tuần 13 · Food & Drink", ic: "🎧", title: "Tuần 13 · Listening", sub: "Form completion: Cookery classes · Gap-filling: I Love Coffee! · Balancing Your Diet" },
   { id: "tuan-13/doc", skill: "Tuần 13 · Food & Drink", ic: "📖", title: "Tuần 13 · Reading", sub: "I Love Coffee! · Balancing Your Diet · School Cooking Competition · Matching information, Matching names" },
   { id: "tuan-13/noi", skill: "Tuần 13 · Food & Drink", ic: "🗣️", title: "Tuần 13 · Speaking", sub: "Part 1: Food & drink · Part 2: Your favourite food" },
-  { id: "tuan-13/viet", skill: "Tuần 13 · Food & Drink", ic: "✍️", title: "Tuần 13 · Writing", sub: "Writing Task 1 – Line graph: Fast food consumption" }
+  { id: "tuan-13/viet", skill: "Tuần 13 · Food & Drink", ic: "✍️", title: "Tuần 13 · Writing", sub: "Writing Task 1 – Line graph: Fast food consumption" },
+  { id: "tuan-14/vocab", skill: "Tuần 14 · Environment", ic: "📚", title: "Tuần 14 · Vocabulary", sub: "Pollution, waste, global warming & solutions · 30 từ" },
+  { id: "tuan-14/grammar", skill: "Tuần 14 · Environment", ic: "🧩", title: "Tuần 14 · Grammar", sub: "Concession: although, even though, despite, in spite of · Prepositions: for, since, during, while, from…to, along, across, over" },
+  { id: "tuan-14/nghe", skill: "Tuần 14 · Environment", ic: "🎧", title: "Tuần 14 · Listening", sub: "Gap-filling: Pollution and Its Consequences · Global Warming" },
+  { id: "tuan-14/doc", skill: "Tuần 14 · Environment", ic: "📖", title: "Tuần 14 · Reading", sub: "Pollution and Its Consequences · Global Warming · TFNG, Summary completion" },
+  { id: "tuan-14/noi", skill: "Tuần 14 · Environment", ic: "🗣️", title: "Tuần 14 · Speaking", sub: "Part 1: Environment · Part 2: Something you do to protect the environment" },
+  { id: "tuan-14/viet", skill: "Tuần 14 · Environment", ic: "✍️", title: "Tuần 14 · Writing", sub: "Writing Task 2 – Causes & Solutions: Pollution" }
   /* <<< Luyện tập theo tuần */
 ];
