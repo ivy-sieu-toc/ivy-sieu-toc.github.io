@@ -39,6 +39,12 @@ window.ST_LESSONS = [
   { id: "tuan-06/nghe", skill: "Tuần 6 · Festivals", ic: "🎧", title: "Tuần 6 · Listening", sub: "Gap-filling: Christmas Magic · Tet holiday" },
   { id: "tuan-06/doc", skill: "Tuần 6 · Festivals", ic: "📖", title: "Tuần 6 · Reading", sub: "The Diversity in Global Traditions · Christmas Magic · Matching names, TFNG, YNNG, Gap-filling" },
   { id: "tuan-06/noi", skill: "Tuần 6 · Festivals", ic: "🗣️", title: "Tuần 6 · Speaking", sub: "Part 1: Festivals & celebrations · Part 2: An important festival in your country" },
-  { id: "tuan-06/viet", skill: "Tuần 6 · Festivals", ic: "✍️", title: "Tuần 6 · Writing", sub: "Writing Task 2 – Problem & Solution: Traditional celebrations" }
+  { id: "tuan-06/viet", skill: "Tuần 6 · Festivals", ic: "✍️", title: "Tuần 6 · Writing", sub: "Writing Task 2 – Problem & Solution: Traditional celebrations" },
+  { id: "tuan-09/vocab", skill: "Tuần 9 · Travel & Transport", ic: "📚", title: "Tuần 9 · Vocabulary", sub: "Public transport, traffic congestion & solutions · 30 từ" },
+  { id: "tuan-09/grammar", skill: "Tuần 9 · Travel & Transport", ic: "🧩", title: "Tuần 9 · Grammar", sub: "Future: be going to · present continuous · will/won't · To V / V-ing / bare V" },
+  { id: "tuan-09/nghe", skill: "Tuần 9 · Travel & Transport", ic: "🎧", title: "Tuần 9 · Listening", sub: "Part 2 MCQ: A city day trip · Gap-filling: Straphanger · Traffic Jams" },
+  { id: "tuan-09/doc", skill: "Tuần 9 · Travel & Transport", ic: "📖", title: "Tuần 9 · Reading", sub: "Straphanger · Traffic Jams – No End in Sight · MCQ, TFNG, Matching information" },
+  { id: "tuan-09/noi", skill: "Tuần 9 · Travel & Transport", ic: "🗣️", title: "Tuần 9 · Speaking", sub: "Part 1: Transport · Part 2: A trip you plan to go on in the near future" },
+  { id: "tuan-09/viet", skill: "Tuần 9 · Travel & Transport", ic: "✍️", title: "Tuần 9 · Writing", sub: "Writing Task 2 – Opinion (Agree/Disagree): Public transport vs private vehicles" }
   /* <<< Luyện tập theo tuần */
 ];

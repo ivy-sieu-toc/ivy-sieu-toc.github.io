@@ -162,12 +162,13 @@
       },
       audio(sec, sid) { return player(sec.src) + (sec.script ? `<div class="script"><b>Transcript</b>${sec.script.map((p) => `<p>${E(p)}</p>`).join("")}</div>` : ""); },
       mcq(sec, sid) {
-        return (sec.items || []).map((it, j) => {
+        const tr = (sec.script || sec.tts) ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${(sec.script || sec.tts).map((p) => `<p>${E(p.replace(/^[a-z]{2}_[a-z]+\|/, ""))}</p>`).join("")}</div>` : "";
+        return (sec.audio ? player(sec.audio) : "") + (sec.items || []).map((it, j) => {
           const n = ++N, k = sid + "-" + j, opts = it.o;
           const ans = typeof it.a === "number" ? opts[it.a] : it.a;
           items.push({ n, empty: () => !m.querySelector(`input[name="${k}"]:checked`), check() { const c = m.querySelector(`input[name="${k}"]:checked`); const u = c ? c.value : ""; return { ok: norm(u) === norm(ans), user: u, key: ans }; }, mark(r) { mark(k, r, ans, it.ex); } });
           return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div>${it.q}</div></div><div class="opts ${opts.some((o) => o.length > 34) ? "col" : ""}">${opts.map((o, x) => `<label><input type="radio" name="${k}" value="${E(o)}" data-k="${k}"><span>${sec.letters === false ? "" : String.fromCharCode(65 + x) + ". "}${E(o)}</span></label>`).join("")}</div>${fb(ans)}</div>`;
-        }).join("");
+        }).join("") + tr;
       },
       tfng(sec, sid) {
         const o = sec.kind === "ynng" ? ["YES", "NO", "NOT GIVEN"] : ["TRUE", "FALSE", "NOT GIVEN"];
