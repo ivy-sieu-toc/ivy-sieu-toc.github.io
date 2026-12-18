@@ -27,6 +27,12 @@ window.ST_LESSONS = [
   { id: "tuan-04/nghe", skill: "Tuần 4 · Technology & Social media", ic: "🎧", title: "Tuần 4 · Listening", sub: "Gap-filling: Technology in education · Risks of social media" },
   { id: "tuan-04/doc", skill: "Tuần 4 · Technology & Social media", ic: "📖", title: "Tuần 4 · Reading", sub: "Social media: Is it all good? · Matching headings, TFNG, Sentence completion" },
   { id: "tuan-04/noi", skill: "Tuần 4 · Technology & Social media", ic: "🗣️", title: "Tuần 4 · Speaking", sub: "Part 1: Technology · Part 2: A piece of technology you use often" },
-  { id: "tuan-04/viet", skill: "Tuần 4 · Technology & Social media", ic: "✍️", title: "Tuần 4 · Writing", sub: "Writing Task 2 – Advantages & Disadvantages: Video games" }
+  { id: "tuan-04/viet", skill: "Tuần 4 · Technology & Social media", ic: "✍️", title: "Tuần 4 · Writing", sub: "Writing Task 2 – Advantages & Disadvantages: Video games" },
+  { id: "tuan-05/vocab", skill: "Tuần 5 · Jobs", ic: "📚", title: "Tuần 5 · Vocabulary", sub: "Jobs & personality types · 30 từ" },
+  { id: "tuan-05/grammar", skill: "Tuần 5 · Jobs", ic: "🧩", title: "Tuần 5 · Grammar", sub: "Comparatives & superlatives · Articles a/an/the · Wh-questions" },
+  { id: "tuan-05/nghe", skill: "Tuần 5 · Jobs", ic: "🎧", title: "Tuần 5 · Listening", sub: "Table completion: Summer jobs · Gap-filling: The Right Job for Your Personality" },
+  { id: "tuan-05/doc", skill: "Tuần 5 · Jobs", ic: "📖", title: "Tuần 5 · Reading", sub: "The Right Job for Your Personality · Getting a summer job · TFNG, Matching information, MCQ" },
+  { id: "tuan-05/noi", skill: "Tuần 5 · Jobs", ic: "🗣️", title: "Tuần 5 · Speaking", sub: "Part 1: Study, Teamwork · Part 2: Your plan for the future · Part 3: Jobs" },
+  { id: "tuan-05/viet", skill: "Tuần 5 · Jobs", ic: "✍️", title: "Tuần 5 · Writing", sub: "Writing Task 1 – Line graph (biểu đồ có thời gian): full task" }
   /* <<< Luyện tập theo tuần */
 ];
