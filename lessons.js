@@ -75,6 +75,12 @@ window.ST_LESSONS = [
   { id: "tuan-14/nghe", skill: "Tuần 14 · Environment", ic: "🎧", title: "Tuần 14 · Listening", sub: "Gap-filling: Pollution and Its Consequences · Global Warming" },
   { id: "tuan-14/doc", skill: "Tuần 14 · Environment", ic: "📖", title: "Tuần 14 · Reading", sub: "Pollution and Its Consequences · Global Warming · TFNG, Summary completion" },
   { id: "tuan-14/noi", skill: "Tuần 14 · Environment", ic: "🗣️", title: "Tuần 14 · Speaking", sub: "Part 1: Environment · Part 2: Something you do to protect the environment" },
-  { id: "tuan-14/viet", skill: "Tuần 14 · Environment", ic: "✍️", title: "Tuần 14 · Writing", sub: "Writing Task 2 – Causes & Solutions: Pollution" }
+  { id: "tuan-14/viet", skill: "Tuần 14 · Environment", ic: "✍️", title: "Tuần 14 · Writing", sub: "Writing Task 2 – Causes & Solutions: Pollution" },
+  { id: "tuan-15/vocab", skill: "Tuần 15 · City & Town", ic: "📚", title: "Tuần 15 · Vocabulary", sub: "Cities, hometowns, city vs countryside · 30 từ" },
+  { id: "tuan-15/grammar", skill: "Tuần 15 · City & Town", ic: "🧩", title: "Tuần 15 · Grammar", sub: "Reported speech (say/tell, lùi thì, đổi đại từ & trạng từ) · Comparatives & superlatives of adjectives and adverbs" },
+  { id: "tuan-15/nghe", skill: "Tuần 15 · City & Town", ic: "🎧", title: "Tuần 15 · Listening", sub: "Gap-filling: New York City · My Hometown" },
+  { id: "tuan-15/doc", skill: "Tuần 15 · City & Town", ic: "📖", title: "Tuần 15 · Reading", sub: "New York City · My Hometown · Matching headings, Matching information, Yes/No/Not Given" },
+  { id: "tuan-15/noi", skill: "Tuần 15 · City & Town", ic: "🗣️", title: "Tuần 15 · Speaking", sub: "Part 1: Hometown & cities · Part 2: Describe your hometown · Part 3: City vs countryside" },
+  { id: "tuan-15/viet", skill: "Tuần 15 · City & Town", ic: "✍️", title: "Tuần 15 · Writing", sub: "Writing Task 2 – Problems & Opinion: Life in big cities" }
   /* <<< Luyện tập theo tuần */
 ];

@@ -14,6 +14,6 @@ window.LT_WEEKS = [
   { n: 12, ready: true, ic: "🎓", color: "#283593", topic: "Education", grammar: "Future: will · be going to" },
   { n: 13, ready: true, ic: "🍜", color: "#e65100", topic: "Food & Drink", grammar: "Articles · Quantifiers · too / enough" },
   { n: 14, ready: true, ic: "🌍", color: "#2e7d32", topic: "Environment", grammar: "Prepositions · Concession (although, despite)" },
-  { n: 15, ic: "🏙️", color: "#37474f", topic: "City & Town", grammar: "Comparatives & superlatives · Reported speech" },
+  { n: 15, ready: true, ic: "🏙️", color: "#37474f", topic: "City & Town", grammar: "Comparatives & superlatives · Reported speech" },
   { n: 16, review: true, topic: "Ôn tập End-of-course test", sub: "Ôn toàn khoá" }
 ];
