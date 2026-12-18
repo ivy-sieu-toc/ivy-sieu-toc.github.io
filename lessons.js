@@ -33,6 +33,12 @@ window.ST_LESSONS = [
   { id: "tuan-05/nghe", skill: "Tuần 5 · Jobs", ic: "🎧", title: "Tuần 5 · Listening", sub: "Table completion: Summer jobs · Gap-filling: The Right Job for Your Personality" },
   { id: "tuan-05/doc", skill: "Tuần 5 · Jobs", ic: "📖", title: "Tuần 5 · Reading", sub: "The Right Job for Your Personality · Getting a summer job · TFNG, Matching information, MCQ" },
   { id: "tuan-05/noi", skill: "Tuần 5 · Jobs", ic: "🗣️", title: "Tuần 5 · Speaking", sub: "Part 1: Study, Teamwork · Part 2: Your plan for the future · Part 3: Jobs" },
-  { id: "tuan-05/viet", skill: "Tuần 5 · Jobs", ic: "✍️", title: "Tuần 5 · Writing", sub: "Writing Task 1 – Line graph (biểu đồ có thời gian): full task" }
+  { id: "tuan-05/viet", skill: "Tuần 5 · Jobs", ic: "✍️", title: "Tuần 5 · Writing", sub: "Writing Task 1 – Line graph (biểu đồ có thời gian): full task" },
+  { id: "tuan-06/vocab", skill: "Tuần 6 · Festivals", ic: "📚", title: "Tuần 6 · Vocabulary", sub: "Tet, Christmas & festivals around the world · 30 từ" },
+  { id: "tuan-06/grammar", skill: "Tuần 6 · Festivals", ic: "🧩", title: "Tuần 6 · Grammar", sub: "Relative clauses (who, which, that, whose, when, where) · Reduced relative clauses (V-ing / V3)" },
+  { id: "tuan-06/nghe", skill: "Tuần 6 · Festivals", ic: "🎧", title: "Tuần 6 · Listening", sub: "Gap-filling: Christmas Magic · Tet holiday" },
+  { id: "tuan-06/doc", skill: "Tuần 6 · Festivals", ic: "📖", title: "Tuần 6 · Reading", sub: "The Diversity in Global Traditions · Christmas Magic · Matching names, TFNG, YNNG, Gap-filling" },
+  { id: "tuan-06/noi", skill: "Tuần 6 · Festivals", ic: "🗣️", title: "Tuần 6 · Speaking", sub: "Part 1: Festivals & celebrations · Part 2: An important festival in your country" },
+  { id: "tuan-06/viet", skill: "Tuần 6 · Festivals", ic: "✍️", title: "Tuần 6 · Writing", sub: "Writing Task 2 – Problem & Solution: Traditional celebrations" }
   /* <<< Luyện tập theo tuần */
 ];

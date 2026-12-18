@@ -5,7 +5,7 @@ window.LT_WEEKS = [
   { n: 3, ready: true, ic: "🐼", color: "#6d4c41", topic: "Endangered animals", grammar: "Present perfect vs Past simple · Cause & effect · Time clauses" },
   { n: 4, ready: true, ic: "📱", color: "#4527a0", topic: "Technology & Social media", grammar: "Gerund & infinitive · Passive voice" },
   { n: 5, ready: true, ic: "💼", color: "#00695c", topic: "Jobs", grammar: "Wh-questions · Comparison" },
-  { n: 6, ic: "🏮", color: "#c62828", topic: "Festivals", grammar: "Relative clauses · Reduced relative clauses" },
+  { n: 6, ready: true, ic: "🏮", color: "#c62828", topic: "Festivals", grammar: "Relative clauses · Reduced relative clauses" },
   { n: 7, review: true, topic: "Ôn tập Progress test 1", sub: "Ôn tuần 1–6 (làm lại các bài đã học)" },
   { n: 8, review: true, topic: "Progress test 1", sub: "Thi đánh giá định kỳ 1" },
   { n: 9, ic: "✈️", color: "#0277bd", topic: "Travel & Transport", grammar: "Future forms · To V / V-ing / bare V" },
