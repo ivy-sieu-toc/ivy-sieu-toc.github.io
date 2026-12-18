@@ -45,6 +45,12 @@ window.ST_LESSONS = [
   { id: "tuan-09/nghe", skill: "Tuần 9 · Travel & Transport", ic: "🎧", title: "Tuần 9 · Listening", sub: "Part 2 MCQ: A city day trip · Gap-filling: Straphanger · Traffic Jams" },
   { id: "tuan-09/doc", skill: "Tuần 9 · Travel & Transport", ic: "📖", title: "Tuần 9 · Reading", sub: "Straphanger · Traffic Jams – No End in Sight · MCQ, TFNG, Matching information" },
   { id: "tuan-09/noi", skill: "Tuần 9 · Travel & Transport", ic: "🗣️", title: "Tuần 9 · Speaking", sub: "Part 1: Transport · Part 2: A trip you plan to go on in the near future" },
-  { id: "tuan-09/viet", skill: "Tuần 9 · Travel & Transport", ic: "✍️", title: "Tuần 9 · Writing", sub: "Writing Task 2 – Opinion (Agree/Disagree): Public transport vs private vehicles" }
+  { id: "tuan-09/viet", skill: "Tuần 9 · Travel & Transport", ic: "✍️", title: "Tuần 9 · Writing", sub: "Writing Task 2 – Opinion (Agree/Disagree): Public transport vs private vehicles" },
+  { id: "tuan-10/vocab", skill: "Tuần 10 · Health", ic: "📚", title: "Tuần 10 · Vocabulary", sub: "Diet, exercise, sleep & children's fitness · 30 từ" },
+  { id: "tuan-10/grammar", skill: "Tuần 10 · Health", ic: "🧩", title: "Tuần 10 · Grammar", sub: "Conditionals (type 0, 1, 2, 3, mixed) · Modal verbs: should, may, might, must, have to" },
+  { id: "tuan-10/nghe", skill: "Tuần 10 · Health", ic: "🎧", title: "Tuần 10 · Listening", sub: "Gap-filling: How to stay fit, happy and healthy · Kids are running more slowly" },
+  { id: "tuan-10/doc", skill: "Tuần 10 · Health", ic: "📖", title: "Tuần 10 · Reading", sub: "How to stay fit · Kids' fitness levels · Matching headings, Summary completion" },
+  { id: "tuan-10/noi", skill: "Tuần 10 · Health", ic: "🗣️", title: "Tuần 10 · Speaking", sub: "Part 1: Health & fitness · Part 2: A time when you were ill" },
+  { id: "tuan-10/viet", skill: "Tuần 10 · Health", ic: "✍️", title: "Tuần 10 · Writing", sub: "Writing Task 2 – Causes & Solutions: Children's fitness" }
   /* <<< Luyện tập theo tuần */
 ];

@@ -9,7 +9,7 @@ window.LT_WEEKS = [
   { n: 7, review: true, topic: "Ôn tập Progress test 1", sub: "Ôn tuần 1–6 (làm lại các bài đã học)" },
   { n: 8, review: true, topic: "Progress test 1", sub: "Thi đánh giá định kỳ 1" },
   { n: 9, ready: true, ic: "✈️", color: "#0277bd", topic: "Travel & Transport", grammar: "Future forms · To V / V-ing / bare V" },
-  { n: 10, ic: "🍎", color: "#558b2f", topic: "Health", grammar: "Modal verbs · Conditionals" },
+  { n: 10, ready: true, ic: "🍎", color: "#558b2f", topic: "Health", grammar: "Modal verbs · Conditionals" },
   { n: 11, ic: "🧠", color: "#ad1457", topic: "Skills & Abilities", grammar: "Modal verbs (ability, obligation, advice)" },
   { n: 12, ic: "🎓", color: "#283593", topic: "Education", grammar: "Future: will · be going to" },
   { n: 13, ic: "🍜", color: "#e65100", topic: "Food & Drink", grammar: "Articles · Quantifiers · too / enough" },
