@@ -178,11 +178,12 @@
       },
       select(sec, sid) {
         const o = sec.opts;
-        return (sec.optsBox ? `<div class="rule">${sec.optsBox}</div>` : "") + (sec.items || []).map((it, j) => {
+        const tr = (sec.script || sec.tts) ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${(sec.script || sec.tts).map((p) => `<p>${E(p.replace(/^[a-z]{2}_[a-z]+\|/, ""))}</p>`).join("")}</div>` : "";
+        return (sec.audio ? player(sec.audio) : "") + (sec.optsBox ? `<div class="rule">${sec.optsBox}</div>` : "") + (sec.items || []).map((it, j) => {
           const n = ++N, k = sid + "-" + j, ans = it.a;
           items.push({ n, empty: () => !m.querySelector(`#${k}`).value, check() { const u = m.querySelector(`#${k}`).value; return { ok: norm(u) === norm(ans), user: u, key: ans }; }, mark(r) { mark(k, r, ans, it.ex); } });
           return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div style="flex:1">${it.q}<div style="margin-top:6px"><select class="sel" id="${k}" data-k="${k}"><option value="">– chọn –</option>${o.map((x) => `<option value="${E(x)}">${E(x)}</option>`).join("")}</select></div></div></div>${fb(ans)}</div>`;
-        }).join("");
+        }).join("") + tr;
       },
       gap(sec, sid) {
         let j = 0;

@@ -51,6 +51,12 @@ window.ST_LESSONS = [
   { id: "tuan-10/nghe", skill: "Tuần 10 · Health", ic: "🎧", title: "Tuần 10 · Listening", sub: "Gap-filling: How to stay fit, happy and healthy · Kids are running more slowly" },
   { id: "tuan-10/doc", skill: "Tuần 10 · Health", ic: "📖", title: "Tuần 10 · Reading", sub: "How to stay fit · Kids' fitness levels · Matching headings, Summary completion" },
   { id: "tuan-10/noi", skill: "Tuần 10 · Health", ic: "🗣️", title: "Tuần 10 · Speaking", sub: "Part 1: Health & fitness · Part 2: A time when you were ill" },
-  { id: "tuan-10/viet", skill: "Tuần 10 · Health", ic: "✍️", title: "Tuần 10 · Writing", sub: "Writing Task 2 – Causes & Solutions: Children's fitness" }
+  { id: "tuan-10/viet", skill: "Tuần 10 · Health", ic: "✍️", title: "Tuần 10 · Writing", sub: "Writing Task 2 – Causes & Solutions: Children's fitness" },
+  { id: "tuan-11/vocab", skill: "Tuần 11 · Skills & Abilities", ic: "📚", title: "Tuần 11 · Vocabulary", sub: "Abilities, learning new skills & teamwork · 30 từ" },
+  { id: "tuan-11/grammar", skill: "Tuần 11 · Skills & Abilities", ic: "🧩", title: "Tuần 11 · Grammar", sub: "Modal verbs: can/could (ability), should (advice), might/may/could (possibility), must/have to (obligation), modal perfect" },
+  { id: "tuan-11/nghe", skill: "Tuần 11 · Skills & Abilities", ic: "🎧", title: "Tuần 11 · Listening", sub: "Part 2 Matching: Summer skills courses · Gap-filling: Jack Riley · Do we need teamwork?" },
+  { id: "tuan-11/doc", skill: "Tuần 11 · Skills & Abilities", ic: "📖", title: "Tuần 11 · Reading", sub: "Jack Riley · Do we need teamwork? · TFNG, Matching features" },
+  { id: "tuan-11/noi", skill: "Tuần 11 · Skills & Abilities", ic: "🗣️", title: "Tuần 11 · Speaking", sub: "Part 1: Skills · Part 2: A new skill you learnt" },
+  { id: "tuan-11/viet", skill: "Tuần 11 · Skills & Abilities", ic: "✍️", title: "Tuần 11 · Writing", sub: "Writing Task 2 – Opinion: Teamwork in modern society" }
   /* <<< Luyện tập theo tuần */
 ];
