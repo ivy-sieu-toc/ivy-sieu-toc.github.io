@@ -57,6 +57,12 @@ window.ST_LESSONS = [
   { id: "tuan-11/nghe", skill: "Tuần 11 · Skills & Abilities", ic: "🎧", title: "Tuần 11 · Listening", sub: "Part 2 Matching: Summer skills courses · Gap-filling: Jack Riley · Do we need teamwork?" },
   { id: "tuan-11/doc", skill: "Tuần 11 · Skills & Abilities", ic: "📖", title: "Tuần 11 · Reading", sub: "Jack Riley · Do we need teamwork? · TFNG, Matching features" },
   { id: "tuan-11/noi", skill: "Tuần 11 · Skills & Abilities", ic: "🗣️", title: "Tuần 11 · Speaking", sub: "Part 1: Skills · Part 2: A new skill you learnt" },
-  { id: "tuan-11/viet", skill: "Tuần 11 · Skills & Abilities", ic: "✍️", title: "Tuần 11 · Writing", sub: "Writing Task 2 – Opinion: Teamwork in modern society" }
+  { id: "tuan-11/viet", skill: "Tuần 11 · Skills & Abilities", ic: "✍️", title: "Tuần 11 · Writing", sub: "Writing Task 2 – Opinion: Teamwork in modern society" },
+  { id: "tuan-12/vocab", skill: "Tuần 12 · Education", ic: "📚", title: "Tuần 12 · Vocabulary", sub: "Future classrooms, robot teachers & studying abroad · 30 từ" },
+  { id: "tuan-12/grammar", skill: "Tuần 12 · Education", ic: "🧩", title: "Tuần 12 · Grammar", sub: "will / won't · be going to · future continuous (will be V-ing) · future passive (will be V3)" },
+  { id: "tuan-12/nghe", skill: "Tuần 12 · Education", ic: "🎧", title: "Tuần 12 · Listening", sub: "Matching features: Study abroad fair · Gap-filling: Where's the classroom gone? · Robot teachers" },
+  { id: "tuan-12/doc", skill: "Tuần 12 · Education", ic: "📖", title: "Tuần 12 · Reading", sub: "Where's the classroom gone? · Robot teachers · Matching headings, Summary completion" },
+  { id: "tuan-12/noi", skill: "Tuần 12 · Education", ic: "🗣️", title: "Tuần 12 · Speaking", sub: "Part 1: Studies · Part 2: Your favourite subject at school" },
+  { id: "tuan-12/viet", skill: "Tuần 12 · Education", ic: "✍️", title: "Tuần 12 · Writing", sub: "Writing Task 2 – Opinion: Online courses vs real-life courses" }
   /* <<< Luyện tập theo tuần */
 ];

@@ -11,7 +11,7 @@ window.LT_WEEKS = [
   { n: 9, ready: true, ic: "✈️", color: "#0277bd", topic: "Travel & Transport", grammar: "Future forms · To V / V-ing / bare V" },
   { n: 10, ready: true, ic: "🍎", color: "#558b2f", topic: "Health", grammar: "Modal verbs · Conditionals" },
   { n: 11, ready: true, ic: "🧠", color: "#ad1457", topic: "Skills & Abilities", grammar: "Modal verbs (ability, obligation, advice)" },
-  { n: 12, ic: "🎓", color: "#283593", topic: "Education", grammar: "Future: will · be going to" },
+  { n: 12, ready: true, ic: "🎓", color: "#283593", topic: "Education", grammar: "Future: will · be going to" },
   { n: 13, ic: "🍜", color: "#e65100", topic: "Food & Drink", grammar: "Articles · Quantifiers · too / enough" },
   { n: 14, ic: "🌍", color: "#2e7d32", topic: "Environment", grammar: "Prepositions · Concession (although, despite)" },
   { n: 15, ic: "🏙️", color: "#37474f", topic: "City & Town", grammar: "Comparatives & superlatives · Reported speech" },
