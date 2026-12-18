@@ -185,7 +185,7 @@
       },
       gap(sec, sid) {
         let j = 0;
-        const paraHtml = (p) => E(p).replace(/\[\[(.+?)\]\]/g, (_, raw) => {
+        const paraHtml = (p) => p.replace(/\[\[(.+?)\]\]/g, (_, raw) => {
           const keyRaw = raw.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
           const n = ++N, k = sid + "-" + (j++), ans = first(keyRaw), words = ans.split(" ").length;
           items.push({ n, empty: () => !m.querySelector(`#${k}`).value.trim(), check() { const u = m.querySelector(`#${k}`).value; return { ok: alts(keyRaw).some((a) => norm(a) === norm(u)), user: u.trim(), key: ans }; }, mark(r) { const el = m.querySelector(`#${k}`); el.classList.add("g", r.ok ? "right" : "wrong"); el.nextElementSibling.textContent = r.ok ? "✓" : "→ " + ans; el.nextElementSibling.classList.toggle("x", !r.ok); } });
@@ -193,7 +193,7 @@
         });
         return (sec.audio ? player(sec.audio) : "") + (sec.bank ? `<div class="bank">${sec.bank.map((b) => `<span>${E(b)}</span>`).join("")}</div>` : "") +
           `<div class="txt">${(sec.paras || []).map((p) => `<p>${paraHtml(p.replace(/^\d+\.\s+/, "").replace(/\((\d+)\.\s*([^)]*)\)/g, "($2)"))}</p>`).join("")}</div>` +
-          (sec.script ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${sec.script.map((p) => `<p>${E(p)}</p>`).join("")}</div>` : "");
+          ((sec.script || sec.tts) ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${(sec.script || sec.tts).map((p) => `<p>${E(p.replace(/^[a-z]{2}_[a-z]+\|/, ""))}</p>`).join("")}</div>` : "");
       },
       write(sec, sid) {
         return (sec.items || []).map((it, j) => {

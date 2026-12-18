@@ -9,6 +9,12 @@ window.ST_LESSONS = [
   { id: "tuan-01/nghe", skill: "Tuần 1 · Daily routine, Hobbies & Leisure", ic: "🎧", title: "Tuần 1 · Listening", sub: "Nghe điền từ (Text 3, Text 1) + nghe số, giờ, ngày tháng" },
   { id: "tuan-01/doc", skill: "Tuần 1 · Daily routine, Hobbies & Leisure", ic: "📖", title: "Tuần 1 · Reading", sub: "Text 1 + Text 2 · MCQ, True/False/Not Given, Gap-filling" },
   { id: "tuan-01/noi", skill: "Tuần 1 · Daily routine, Hobbies & Leisure", ic: "🗣️", title: "Tuần 1 · Speaking", sub: "Part 1: Hobbies, Daily routine · Part 2: Describe a typical day" },
-  { id: "tuan-01/viet", skill: "Tuần 1 · Daily routine, Hobbies & Leisure", ic: "✍️", title: "Tuần 1 · Writing", sub: "Viết đoạn văn 120–150 từ về một ngày của em" }
+  { id: "tuan-01/viet", skill: "Tuần 1 · Daily routine, Hobbies & Leisure", ic: "✍️", title: "Tuần 1 · Writing", sub: "Viết đoạn văn 120–150 từ về một ngày của em" },
+  { id: "tuan-02/vocab", skill: "Tuần 2 · Sport", ic: "📚", title: "Tuần 2 · Vocabulary", sub: "Sports, fitness, competition · 30 từ" },
+  { id: "tuan-02/grammar", skill: "Tuần 2 · Sport", ic: "🧩", title: "Tuần 2 · Grammar", sub: "Past simple · Past continuous · Past perfect · Cách đọc đuôi -ed" },
+  { id: "tuan-02/nghe", skill: "Tuần 2 · Sport", ic: "🎧", title: "Tuần 2 · Listening", sub: "Form completion (nghe đánh vần, số) + nghe điền từ Passage 1" },
+  { id: "tuan-02/doc", skill: "Tuần 2 · Sport", ic: "📖", title: "Tuần 2 · Reading", sub: "Passage 1–2 · Multiple choice, True/False/Not Given" },
+  { id: "tuan-02/noi", skill: "Tuần 2 · Sport", ic: "🗣️", title: "Tuần 2 · Speaking", sub: "Part 1: Keeping fit · Part 2: Describe a sport you enjoy" },
+  { id: "tuan-02/viet", skill: "Tuần 2 · Sport", ic: "✍️", title: "Tuần 2 · Writing", sub: "Writing Task 1 – biểu đồ có thời gian: Introduction + Overview" }
   /* <<< Luyện tập theo tuần */
 ];

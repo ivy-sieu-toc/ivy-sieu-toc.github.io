@@ -1,7 +1,7 @@
 /* Danh sách tuần của khoá Siêu tốc 4 tháng (theo "[IVY-ST] curriculum" – bản revise tháng 5) */
 window.LT_WEEKS = [
   { n: 1, ready: true, ic: "🌅", color: "#1f5f8b", topic: "Daily routine, Hobbies & Leisure", grammar: "Present tenses · Pronouns" },
-  { n: 2, ic: "⚽", color: "#2e7d32", topic: "Sport", grammar: "Past simple · Past continuous · Past perfect" },
+  { n: 2, ready: true, ic: "⚽", color: "#2e7d32", topic: "Sport", grammar: "Past simple · Past continuous · Past perfect" },
   { n: 3, ic: "🐼", color: "#6d4c41", topic: "Endangered animals", grammar: "Present perfect vs Past simple · Cause & effect · Time clauses" },
   { n: 4, ic: "📱", color: "#4527a0", topic: "Technology & Social media", grammar: "Gerund & infinitive · Passive voice" },
   { n: 5, ic: "💼", color: "#00695c", topic: "Jobs", grammar: "Wh-questions · Comparison" },
