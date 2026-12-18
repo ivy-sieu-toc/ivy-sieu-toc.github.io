@@ -15,6 +15,12 @@ window.ST_LESSONS = [
   { id: "tuan-02/nghe", skill: "Tuần 2 · Sport", ic: "🎧", title: "Tuần 2 · Listening", sub: "Form completion (nghe đánh vần, số) + nghe điền từ Passage 1" },
   { id: "tuan-02/doc", skill: "Tuần 2 · Sport", ic: "📖", title: "Tuần 2 · Reading", sub: "Passage 1–2 · Multiple choice, True/False/Not Given" },
   { id: "tuan-02/noi", skill: "Tuần 2 · Sport", ic: "🗣️", title: "Tuần 2 · Speaking", sub: "Part 1: Keeping fit · Part 2: Describe a sport you enjoy" },
-  { id: "tuan-02/viet", skill: "Tuần 2 · Sport", ic: "✍️", title: "Tuần 2 · Writing", sub: "Writing Task 1 – biểu đồ có thời gian: Introduction + Overview" }
+  { id: "tuan-02/viet", skill: "Tuần 2 · Sport", ic: "✍️", title: "Tuần 2 · Writing", sub: "Writing Task 1 – biểu đồ có thời gian: Introduction + Overview" },
+  { id: "tuan-03/vocab", skill: "Tuần 3 · Endangered animals", ic: "📚", title: "Tuần 3 · Vocabulary", sub: "Endangered species, threats, conservation · 30 từ" },
+  { id: "tuan-03/grammar", skill: "Tuần 3 · Endangered animals", ic: "🧩", title: "Tuần 3 · Grammar", sub: "Present perfect vs Past simple · Mệnh đề nguyên nhân – kết quả · Mệnh đề thời gian" },
+  { id: "tuan-03/nghe", skill: "Tuần 3 · Endangered animals", ic: "🎧", title: "Tuần 3 · Listening", sub: "Form completion: Wildlife volunteer programme · Bài nói: Endangered animals" },
+  { id: "tuan-03/doc", skill: "Tuần 3 · Endangered animals", ic: "📖", title: "Tuần 3 · Reading", sub: "Text 1 + The role of the modern zoo · MCQ, TFNG, YNNG, Summary completion" },
+  { id: "tuan-03/noi", skill: "Tuần 3 · Endangered animals", ic: "🗣️", title: "Tuần 3 · Speaking", sub: "Part 1: Wild animals · Part 2: A time you were close to a wild animal" },
+  { id: "tuan-03/viet", skill: "Tuần 3 · Endangered animals", ic: "✍️", title: "Tuần 3 · Writing", sub: "Writing Task 2 – Causes & Solutions: Animal extinction" }
   /* <<< Luyện tập theo tuần */
 ];
