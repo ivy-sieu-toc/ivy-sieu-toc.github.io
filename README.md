@@ -22,3 +22,8 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 ## Speaking Mock Test (`noi-work-study/`)
 - Đề + bài mẫu: `noi-work-study/data.js`; audio giám khảo `noi-work-study/a/` (Kokoro bf_emma). Luồng thi `app.js`, ước tính điểm khi chưa có AI `score.js`, mã hoá mp3 `lame.min.js` (lamejs 1.2.1).
 - Chấm AI: thao tác `grade` trong `server/Code.gs` gọi Gemini (khoá `GEMINI_KEY` trong Thuộc tính tập lệnh). Hướng dẫn bật: `server/HUONG-DAN.md`, mục "Bật chấm Speaking bằng AI".
+
+## Đề Writing cuối khóa (`de-viet/`)
+- Bộ đề lấy từ tab "Bộ đề test lên lớp" (Sheet curriculum): Task 1 = Doc "Đề WT1 Graphs with trends" (29 đề, ảnh ở `de-viet/i/`), Task 2 = Doc "Đặt hàng đề lên lớp Siêu tốc Writing Task 2" (10 đề). Đề luyện thêm (`x1-*`, `x2-*`) làm sau bộ đề.
+- Sửa đề ở `de-viet/src.js` rồi chạy `node de-viet/build.js` (tạo `data.js`, thư mục từng đề, khối "Đề cuối khóa Writing" trong `lessons.js`). Bài mẫu Task 2 lấy từ bài Writing của tuần tương ứng nếu cùng đề.
+- Trang đề: đồng hồ 20/40 phút, đếm từ, không cho dán, lưu nháp, nộp → gửi cả bài viết cho cô (xem ở Bảng điểm). Có AI thì thao tác `gradeW` trong `server/Code.gs` chấm 4 tiêu chí (điểm gửi cô = band/9); chưa có AI thì điểm = số từ đạt / số từ tối thiểu.

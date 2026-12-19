@@ -39,8 +39,8 @@ function doGet() { return json_({ ok: true, app: 'IVY Siêu tốc' }); }
 function doPost(e) {
   let req = {};
   try { req = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return json_({ ok: false, error: 'Dữ liệu gửi lên không hợp lệ.' }); }
-  if (req.action === 'grade' || req.action === 'aiStatus') { /* chấm Nói bằng AI: chạy lâu, không giữ khoá Sheet */
-    try { const o = (req.action === 'grade' ? grade_ : aiStatus_)(req) || {}; o.ok = true; return json_(o); }
+  if (req.action === 'grade' || req.action === 'gradeW' || req.action === 'aiStatus') { /* chấm AI: chạy lâu, không giữ khoá Sheet */
+    try { const o = (req.action === 'grade' ? grade_ : req.action === 'gradeW' ? gradeW_ : aiStatus_)(req) || {}; o.ok = true; return json_(o); }
     catch (x) { return json_({ ok: false, error: String(x && x.message || x) }); }
   }
   const fn = API[req.action];
@@ -306,6 +306,69 @@ function grade_(r) {
   const j = JSON.parse(body), txt = (((j.candidates || [])[0] || {}).content || {}).parts;
   const out = JSON.parse((txt || []).map((x) => x.text || '').join(''));
   ['fc', 'lr', 'gra', 'p'].forEach((k) => (out[k] = Math.max(0, Math.min(9, Math.round(+out[k] || 0)))));
+  out.model = model;
+  return { kq: out };
+}
+
+
+/* ---------- chấm Writing bằng AI (Gemini) – trang de-viet/ ---------- */
+const WBANDS_ = 'IELTS Writing band descriptors (public version), summarised:\n' +
+  'TASK ACHIEVEMENT (Task 1) (ta): 9 fully satisfies all requirements, clearly presents a fully developed response. 8 covers all requirements sufficiently, clearly presents and highlights key features with appropriate data. 7 covers the requirements, presents a clear overview of main trends, differences or stages, clearly highlights and illustrates key features but could be more fully extended. 6 addresses the requirements, presents an overview with information appropriately selected, adequately highlights key features but details may be irrelevant, inappropriate or inaccurate. 5 generally addresses the task, recounts detail mechanically with no clear overview, may focus on details without referring to the bigger picture, inadequately covers key features, may include inaccurate data. 4 attempts to address the task but does not cover all key features, may confuse key features with detail, parts may be unclear or repetitive. 3 does not answer the task, limited ideas which may be irrelevant. Under 150 words is penalised.\n' +
+  'TASK RESPONSE (Task 2) (ta): 9 fully addresses all parts with a fully developed position and well-supported ideas. 8 sufficiently addresses all parts, well-developed response with relevant, extended and supported ideas. 7 addresses all parts, presents a clear position throughout, main ideas extended and supported but may over-generalise or lack focus. 6 addresses all parts though some more fully than others, relevant position though conclusions may be unclear or repetitive, main ideas relevant but some insufficiently developed or unclear. 5 addresses the task only partially, format may be inappropriate, position expressed but development not always clear, limited main ideas not sufficiently developed, may be irrelevant detail. 4 responds only minimally or tangentially, position unclear, main ideas difficult to identify, may be repetitive or irrelevant. 3 does not adequately address any part, no clear position, few ideas largely undeveloped or irrelevant. Under 250 words is penalised.\n' +
+  'COHERENCE AND COHESION (cc): 9 cohesion attracts no attention, skilful paragraphing. 8 sequences information logically, manages all aspects of cohesion well, paragraphs sufficiently and appropriately. 7 logically organises information, clear progression throughout, uses a range of cohesive devices appropriately with some under-/over-use, (Task 2) clear central topic in each paragraph. 6 arranges information coherently with clear overall progression, uses cohesive devices effectively but cohesion within/between sentences may be faulty or mechanical, may not always use referencing clearly, paragraphing not always logical. 5 some organisation but lack of overall progression, inadequate, inaccurate or over-use of cohesive devices, may be repetitive because of lack of referencing, paragraphing may be inadequate. 4 information not arranged coherently, no clear progression, basic cohesive devices inaccurate or repetitive, may not write in paragraphs. 3 does not organise ideas logically, very limited cohesive devices.\n' +
+  'LEXICAL RESOURCE (lr): 9 wide range with very natural, sophisticated control, rare minor slips. 8 wide range used fluently and flexibly, skilful use of uncommon items, occasional inaccuracies in word choice and collocation, rare errors in spelling/word formation. 7 sufficient range for flexibility and precision, uses less common items with awareness of style and collocation, occasional errors in word choice, spelling or word formation. 6 adequate range for the task, attempts less common vocabulary with some inaccuracy, some errors in spelling/word formation that do not impede communication. 5 limited range, minimally adequate, noticeable errors in spelling/word formation that may cause some difficulty. 4 only basic vocabulary used repetitively or inappropriately, limited control of word formation/spelling, errors may cause strain. 3 very limited range, errors may severely distort the message.\n' +
+  'GRAMMATICAL RANGE AND ACCURACY (gra): 9 wide range with full flexibility and accuracy, rare minor slips. 8 wide range, majority of sentences error-free, only very occasional errors. 7 variety of complex structures, frequent error-free sentences, good control though a few errors persist. 6 mix of simple and complex sentence forms, some errors in grammar and punctuation but they rarely reduce communication. 5 limited range of structures, attempts complex sentences but these tend to be less accurate than simple sentences, frequent grammatical errors, punctuation may be faulty, errors can cause some difficulty. 4 very limited range, rare subordinate clauses, some accurate structures but errors predominate, punctuation often faulty. 3 attempts sentence forms but errors predominate and distort meaning.\n';
+
+function gradeW_(r) {
+  let who;
+  const t = verify_(r.token);
+  if (t && t.r === 'gv') who = 'gv-' + t.id; else who = 'hv-' + hv_(r).hv.id;
+  const P = PropertiesService.getScriptProperties(), key = P.getProperty('GEMINI_KEY');
+  if (!key) throw new Error('Cô chưa bật chấm AI (thiếu GEMINI_KEY).');
+  const lim = +(P.getProperty('AI_LIMIT') || 30), cache = CacheService.getScriptCache(), ck = 'ai-' + who + '-' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
+  const used = +(cache.get(ck) || 0); if (used >= lim) throw new Error('Hôm nay em đã chấm AI ' + used + ' lần (tối đa ' + lim + '). Mai thử lại nhé.');
+  cache.put(ck, String(used + 1), 21600);
+
+  const task = +r.task === 1 ? 1 : 2, essay = String(r.essay || '').slice(0, 8000);
+  if (!essay.trim()) throw new Error('Chưa có bài viết.');
+  const head = 'You are a strict, experienced IELTS Writing examiner. Grade this Academic Writing Task ' + task + ' answer exactly as in a real IELTS test: do NOT be generous and never round up. ' +
+    'The candidate is a Vietnamese teenager at about band 4-5.5. ' + WBANDS_ +
+    'Rules: give each criterion a WHOLE band 0-9 (ta = ' + (task === 1 ? 'Task Achievement' : 'Task Response') + '). A criterion reaches a band only if ALL its descriptors are met. ' +
+    (task === 1 ? 'Check the data in the chart image (or the chart data given) carefully: wrong figures, no overview, or opinions/reasons not in the chart lower TA. ' :
+      'Check that every part of the question is answered and the position is clear and consistent. ') +
+    'Under ' + (task === 1 ? 150 : 250) + ' words lowers TA; a memorised or off-topic answer is heavily penalised. ' +
+    'Write all feedback in VIETNAMESE (keep English words/examples in English), short and concrete. ' +
+    'errors: up to 12 real mistakes in grammar, vocabulary, spelling or punctuation, quoting the exact wrong phrase (sai), the corrected phrase (dung) and a short Vietnamese reason (vi). ' +
+    'better: an improved version of THE CANDIDATE\'S OWN essay (keep their ideas and paragraphs, fix all errors, improve the overview/topic sentences and linking, about band 6.5-7, similar length). ' +
+    'Return JSON only.';
+  const parts = [{ text: head }, { text: 'QUESTION: ' + String(r.prompt || '').slice(0, 1500) }];
+  const img = String(r.img || '');
+  if (task === 1 && /^https:\/\/ivy-sieu-toc\.github\.io\/de-viet\/i\/[\w-]+\.(jpg|png)$/.test(img)) {
+    const ir = UrlFetchApp.fetch(img, { muteHttpExceptions: true });
+    if (ir.getResponseCode() === 200) parts.push({ inline_data: { mime_type: /png$/.test(img) ? 'image/png' : 'image/jpeg', data: Utilities.base64Encode(ir.getBlob().getBytes()) } });
+  }
+  if (r.data) parts.push({ text: String(r.data).slice(0, 2000) });
+  parts.push({ text: '--- CANDIDATE ANSWER (' + (+r.words || 0) + ' words) ---\n' + essay });
+  const S = (t, o) => Object.assign({ type: t }, o || {});
+  const crit = S('INTEGER'), note = S('STRING');
+  const schema = S('OBJECT', { properties: {
+    ta: crit, cc: crit, lr: crit, gra: crit, ta_note: note, cc_note: note, lr_note: note, gra_note: note,
+    errors: S('ARRAY', { items: S('OBJECT', { properties: { sai: S('STRING'), dung: S('STRING'), vi: S('STRING') }, required: ['sai', 'dung', 'vi'] }) }),
+    better: S('STRING'), tom_tat: S('STRING') }, required: ['ta', 'cc', 'lr', 'gra', 'ta_note', 'cc_note', 'lr_note', 'gra_note', 'errors', 'better', 'tom_tat'] });
+  const model = P.getProperty('GEMINI_MODEL') || 'gemini-flash-latest';
+  const call = (gc) => UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
+    payload: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: gc })
+  });
+  const gc = { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema };
+  let res = call(Object.assign({ thinkingConfig: { thinkingLevel: 'low' } }, gc));
+  if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = call(gc);
+  const code = res.getResponseCode(), body = res.getContentText();
+  if (code !== 200) { cache.put(ck, String(used), 21600); throw new Error('AI chưa chấm được (' + code + '): ' + body.slice(0, 200)); }
+  const j = JSON.parse(body), txt = (((j.candidates || [])[0] || {}).content || {}).parts;
+  const out = JSON.parse((txt || []).map((x) => x.text || '').join(''));
+  ['ta', 'cc', 'lr', 'gra'].forEach((k) => (out[k] = Math.max(0, Math.min(9, Math.round(+out[k] || 0)))));
+  out.errors = (out.errors || []).slice(0, 12);
   out.model = model;
   return { kq: out };
 }
