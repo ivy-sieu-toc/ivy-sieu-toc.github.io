@@ -53,6 +53,22 @@
     if (W.color2) document.documentElement.style.setProperty("--acc2", W.color2);
     if (W.soft) document.documentElement.style.setProperty("--soft", W.soft);
     document.title = (s ? s.en + " · " : "") + "Tuần " + W.n + " – " + W.topic + " | IVY Siêu tốc";
+    if (W.exam) {
+      const X = W.exam;
+      document.title = X.title + " | IVY Siêu tốc";
+      document.body.innerHTML = `
+<header class="top"><div class="wrap"><a class="logo" href="${ROOT()}${gv}"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><span class="sp"></span><a class="wk" style="color:#fff" href="${ROOT()}${X.back}${gv}">${E(X.backLabel)}</a></div></header>
+<section class="hero"><div class="wrap">
+ <p class="kick">${E(X.kick)}</p>
+ <h1>${E(X.h1)}</h1>
+ <p>${E(X.sub || "")}</p>
+</div></section>
+<main class="wrap" id="main"></main>
+${X.min ? `<div class="timer" id="timer" role="timer" aria-live="off"></div>` : ""}
+<a class="home" href="${ROOT()}${gv}">⚡ IVY Siêu tốc</a>`;
+      if (GV()) document.body.classList.add("gvm");
+      return document.getElementById("main");
+    }
     const tabs = ORDER.filter((k) => W[k]).map((k) => `<a href="${base}${k}/${gv}" class="${k === skill ? "on" : ""}">${SK[k].ic} ${SK[k].vi}</a>`).join("");
     document.body.innerHTML = `
 <header class="top"><div class="wrap"><a class="logo" href="${ROOT()}${gv}"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><span class="sp"></span><a class="wk" style="color:#fff" href="${ROOT()}luyen-tap/${gv}">Luyện tập 14 tuần</a></div></header>
@@ -79,19 +95,19 @@
 ${extraHtml(W, null, "../")}
 <p class="msg" style="margin-top:16px">Gợi ý thứ tự: Từ vựng → Ngữ pháp → Nghe → Đọc → Nói → Viết. Mỗi bài nộp 1 lần, điểm tự gửi cho cô.</p>`;
   }
-  const key = (W, skill) => "ivyst-lt-w" + pad(W.n) + "-" + skill + who();
+  const key = (W, skill) => (W.exam ? "ivyst-" + W.exam.id.replace(/\//g, "-") : "ivyst-lt-w" + pad(W.n) + "-" + skill) + who();
 
   /* ---------- trang kỹ năng ---------- */
   function page(skill) {
     const W = window.LT_WEEK, S = W[skill], m = shell(W, skill);
-    const id = "tuan-" + pad(W.n) + "/" + skill, KEY = key(W, skill);
+    const id = W.exam ? W.exam.id : "tuan-" + pad(W.n) + "/" + skill, KEY = key(W, skill);
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
     saved.v = saved.v || {};
     const items = []; let N = 0; const secs = S.sections || [];
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
 
     function build() {
-    let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>${extraHtml(W, skill, "../../")}
+    let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>${W.exam ? "" : extraHtml(W, skill, "../../")}
 <div class="card who"><label for="name">Họ và tên</label><input class="name" id="name" type="text" autocomplete="name" placeholder="Nhập họ tên"><span class="msg">Làm xong bấm <b>Nộp bài</b> ở cuối trang (nộp 1 lần).</span></div>
 <div class="score" id="score"></div>`;
     const body = secs.map((sec, i) => renderSec(sec, "s" + i)).join("");
@@ -147,13 +163,25 @@ ${extraHtml(W, null, "../")}
       saved.done = true; saved.res = { dung: g.dung, tong: g.tong, marks: g.marks }; save();
       lock(saved.res, true);
       document.getElementById("score").scrollIntoView({ behavior: "smooth" });
-      if (window.ST) ST.report(id, { dung: g.dung, tong: g.tong, chi_tiet: `${saved.name} – Tuần ${W.n} ${SK[skill].en} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
+      if (window.ST) ST.report(id, { dung: g.dung, tong: g.tong, chi_tiet: `${saved.name} – ${W.exam ? W.exam.title : "Tuần " + W.n + " " + SK[skill].en} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
     };
     document.getElementById("redo").onclick = () => {
       if (!confirm("Làm lại để luyện thêm? Điểm đã gửi cho cô vẫn giữ nguyên, bài làm trên trang sẽ được xoá.")) return;
       try { localStorage.setItem(KEY + "-lan1", JSON.stringify(saved)); } catch (e) {}
-      saved = { name: saved.name, v: {}, redo: true }; save(); location.reload();
+      saved = { name: saved.name, v: {}, redo: true, t0: Date.now() }; save(); location.reload();
     };
+    if (W.exam && W.exam.min) {
+      const T = document.getElementById("timer");
+      if (!saved.t0) { saved.t0 = Date.now(); save(); }
+      const tick = () => {
+        if (saved.done) { T.hidden = true; return; }
+        const left = W.exam.min * 60 - Math.floor((Date.now() - saved.t0) / 1000);
+        if (left <= 0) { T.textContent = "⏰ Hết giờ – em nộp bài nhé"; T.classList.add("over"); return; }
+        T.textContent = "⏱ " + Math.floor(left / 60) + ":" + pad(left % 60); T.classList.toggle("low", left < 300);
+        setTimeout(tick, 1000);
+      };
+      tick();
+    }
     if (saved.done) { grade(); lock(saved.res, false); }
     else if (saved.redo) {
       const b = document.getElementById("submit");
@@ -213,7 +241,7 @@ ${extraHtml(W, null, "../")}
           return `<span class="gn">${n}</span><input class="gap ${words > 2 || ans.length > 14 ? "w3" : words > 1 || ans.length > 9 ? "w2" : ""}" id="${k}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${n}"><span class="gfb ${GV() ? "k" : ""}">${GV() ? "(" + E(ans) + ")" : ""}</span>`;
         });
         return (sec.audio ? player(sec.audio) : "") + (sec.bank ? `<div class="bank">${sec.bank.map((b) => `<span>${E(b)}</span>`).join("")}</div>` : "") +
-          `<div class="txt">${(sec.paras || []).map((p) => `<p>${paraHtml(p.replace(/^\d+\.\s+/, "").replace(/\((\d+)\.\s*([^)]*)\)/g, "($2)"))}</p>`).join("")}</div>` +
+          `<div class="txt">${(sec.paras || []).map((p) => /^<(table|h\d|div|ul)/.test(p) ? paraHtml(p) : `<p>${paraHtml(p.replace(/^\d+\.\s+/, "").replace(/\((\d+)\.\s*([^)]*)\)/g, "($2)"))}</p>`).join("")}</div>` +
           ((sec.script || sec.tts) ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${(sec.script || sec.tts).map((p) => `<p>${E(p.replace(/^[a-z]{2}_[a-z]+\|/, ""))}</p>`).join("")}</div>` : "");
       },
       write(sec, sid) {

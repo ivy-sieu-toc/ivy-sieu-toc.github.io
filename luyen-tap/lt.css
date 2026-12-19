@@ -168,3 +168,12 @@ textarea.essay{display:block;width:100%;min-height:300px;font:16px/1.7 "Source S
 body:not(.done):not(.gvm) .mdl{display:none}
 body:not(.done):not(.gvm) .mdl-lock::after{content:" – nộp bài rồi mới mở được";font-weight:400;color:var(--muted)}
 .rule table.mini,.rules table.mini,table.mini{border-collapse:collapse;margin:6px 0}table.mini th,table.mini td{border:1px solid #ddd;padding:4px 10px;text-align:left}
+
+/* đề luyện thi */
+.txt table.tbl{border-collapse:collapse;width:100%;margin:0 0 14px;line-height:1.7;font-size:15.5px}
+.txt table.tbl th,.txt table.tbl td{border:1px solid #ddd;padding:6px 9px;text-align:left;vertical-align:top}
+.txt table.tbl th{background:var(--soft)}
+.txt h4{margin:6px 0 4px;font-size:16px;color:var(--acc)}
+.txt ul.notes{margin:0 0 12px;padding-left:20px}
+.timer{position:fixed;right:14px;top:60px;z-index:20;background:#26262e;color:#fff;font:700 16px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.timer.low{background:#c0392b}.timer.over{background:#c0392b}

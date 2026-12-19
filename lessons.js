@@ -4,6 +4,21 @@ window.ST_LESSONS = [
   { id: "nghe-job-details", skill: "Listening", ic: "💼", title: "Job Details", sub: "Cambridge 18 · Test 4 · Part 1 · Notes + chép chính tả" },
   { id: "doc-here-today", skill: "Reading", ic: "🧊", title: "Here today, gone tomorrow", sub: "Complete IELTS 4–5 · Unit 8 · TFNG + Matching" },
   { id: "noi-work-study", skill: "Speaking", ic: "🎙️", title: "Speaking Mock Test · Work & Study", sub: "Thi thử Part 1–2–3 · ghi âm, bấm giờ, chấm 4 tiêu chí" },
+  /* >>> Luyện thi Reading (tạo bởi doc-cuoi-khoa/build.js) */
+  { id: "doc-cuoi-khoa/d01", skill: "Luyện thi cuối khóa · Reading · Tuần 1", ic: "📖", title: "Reading Đề 1 · Drawing the City", sub: "Hobbies & Leisure · 13 câu · 20 phút · Matching headings, True / False / Not Given, Summary completion" },
+  { id: "doc-cuoi-khoa/d02", skill: "Luyện thi cuối khóa · Reading · Tuần 2", ic: "📖", title: "Reading Đề 2 · Football at Walking Pace", sub: "Sports · 13 câu · 20 phút · Multiple choice, Matching information, Sentence completion" },
+  { id: "doc-cuoi-khoa/d03", skill: "Luyện thi cuối khóa · Reading · Tuần 3", ic: "📖", title: "Reading Đề 3 · The Asian Unicorn", sub: "Endangered Species · 13 câu · 20 phút · True / False / Not Given, Note completion" },
+  { id: "doc-cuoi-khoa/d04", skill: "Luyện thi cuối khóa · Reading · Tuần 4", ic: "📖", title: "Reading Đề 4 · Are Smartphones Really to Blame?", sub: "Technology & Social Media · 13 câu · 20 phút · Yes / No / Not Given, Multiple choice, Matching features" },
+  { id: "doc-cuoi-khoa/d05", skill: "Luyện thi cuối khóa · Reading · Tuần 5", ic: "📖", title: "Reading Đề 5 · Working Less, Achieving More?", sub: "Job / Career · 13 câu · 20 phút · Matching information, True / False / Not Given, Summary completion" },
+  { id: "doc-cuoi-khoa/d06", skill: "Luyện thi cuối khóa · Reading · Tuần 6", ic: "📖", title: "Reading Đề 6 · One Moon, Many Celebrations", sub: "Traditional Festivals · 13 câu · 20 phút · Matching headings, Note completion, Multiple choice" },
+  { id: "doc-cuoi-khoa/d07", skill: "Luyện thi cuối khóa · Reading · Tuần 9", ic: "📖", title: "Reading Đề 7 · The Comeback of the Sleeper Train", sub: "Travel & Transport · 13 câu · 20 phút · True / False / Not Given, Sentence completion, Multiple choice" },
+  { id: "doc-cuoi-khoa/d08", skill: "Luyện thi cuối khóa · Reading · Tuần 10", ic: "📖", title: "Reading Đề 8 · Why Teenagers Can't Get Up in the Morning", sub: "Health · 13 câu · 20 phút · True / False / Not Given, Matching features, Summary completion (word list)" },
+  { id: "doc-cuoi-khoa/d09", skill: "Luyện thi cuối khóa · Reading · Tuần 11", ic: "📖", title: "Reading Đề 9 · Talent: Born or Made?", sub: "Skills & Abilities · 13 câu · 20 phút · Matching headings, Multiple choice, True / False / Not Given" },
+  { id: "doc-cuoi-khoa/d10", skill: "Luyện thi cuối khóa · Reading · Tuần 12", ic: "📖", title: "Reading Đề 10 · Classrooms Without Walls", sub: "Education · 13 câu · 20 phút · Matching information, Table completion, Yes / No / Not Given" },
+  { id: "doc-cuoi-khoa/d11", skill: "Luyện thi cuối khóa · Reading · Tuần 13", ic: "📖", title: "Reading Đề 11 · A Meal in Three Minutes", sub: "Food & Drink · 13 câu · 20 phút · True / False / Not Given, Flow-chart completion, Matching information" },
+  { id: "doc-cuoi-khoa/d12", skill: "Luyện thi cuối khóa · Reading · Tuần 14", ic: "📖", title: "Reading Đề 12 · Gardens in the Sky", sub: "Environment · 13 câu · 20 phút · Matching information, Multiple choice, Summary completion (word list)" },
+  { id: "doc-cuoi-khoa/d13", skill: "Luyện thi cuối khóa · Reading · Tuần 15", ic: "📖", title: "Reading Đề 13 · The Fifteen-Minute City", sub: "City & Towns · 13 câu · 20 phút · Matching headings, True / False / Not Given, Note completion" },
+  /* <<< Luyện thi Reading */
   /* >>> Luyện thi Speaking (tạo bởi noi-cuoi-khoa/build.js) */
   { id: "noi-cuoi-khoa/d01", skill: "Luyện thi cuối khóa · Speaking", ic: "🎙️", title: "Speaking Đề 1 · Your favourite part of the day", sub: "Part 1: Work and study, Weekends · Part 2 cue card · ghi âm, bấm giờ, chấm 4 tiêu chí" },
   { id: "noi-cuoi-khoa/d02", skill: "Luyện thi cuối khóa · Speaking", ic: "🎙️", title: "Speaking Đề 2 · Your best friend", sub: "Part 1: House and home, Friends · Part 2 cue card · ghi âm, bấm giờ, chấm 4 tiêu chí" },
