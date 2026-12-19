@@ -39,6 +39,10 @@ function doGet() { return json_({ ok: true, app: 'IVY Siêu tốc' }); }
 function doPost(e) {
   let req = {};
   try { req = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return json_({ ok: false, error: 'Dữ liệu gửi lên không hợp lệ.' }); }
+  if (req.action === 'grade' || req.action === 'aiStatus') { /* chấm Nói bằng AI: chạy lâu, không giữ khoá Sheet */
+    try { const o = (req.action === 'grade' ? grade_ : aiStatus_)(req) || {}; o.ok = true; return json_(o); }
+    catch (x) { return json_({ ok: false, error: String(x && x.message || x) }); }
+  }
   const fn = API[req.action];
   if (!fn) return json_({ ok: false, error: 'Không có thao tác ' + req.action });
   const lock = LockService.getScriptLock();
@@ -235,4 +239,73 @@ function slug_(name) {
   const last = parts[parts.length - 1] || 'hv';
   const ini = parts.slice(0, -1).map((p) => p[0]).join('');
   return (last + ini).slice(0, 12) || 'hv';
+}
+
+
+/* ---------- chấm Speaking bằng AI (Gemini) ----------
+ * Bật: Apps Script → ⚙️ Cài đặt dự án → Thuộc tính tập lệnh → thêm GEMINI_KEY = khoá lấy ở https://aistudio.google.com/apikey
+ * (tuỳ chọn) GEMINI_MODEL, mặc định gemini-flash-latest; AI_LIMIT = số lần chấm mỗi tài khoản mỗi ngày, mặc định 30. */
+function aiStatus_() { return { ai: !!PropertiesService.getScriptProperties().getProperty('GEMINI_KEY') }; }
+
+const BANDS_ = 'IELTS Speaking band descriptors (public version), summarised:\n' +
+  'FLUENCY AND COHERENCE (fc): 9 fluent, rare self-correction, fully coherent, topics fully developed. 8 fluent, occasional repetition/self-correction, develops topics coherently. 7 speaks at length without noticeable effort or loss of coherence; some language-related hesitation, repetition and/or self-correction; uses a range of connectives and discourse markers with some flexibility. 6 willing to speak at length, but may lose coherence at times due to occasional repetition, self-correction or hesitation; uses a range of connectives but not always appropriately. 5 usually maintains flow of speech but uses repetition, self-correction and/or slow speech to keep going; may over-use certain connectives; simple speech fluent but more complex communication causes fluency problems. 4 cannot respond without noticeable pauses, may speak slowly with frequent repetition and self-correction; links basic sentences with repetitious simple connectives; some breakdowns in coherence. 3 long pauses, limited ability to link sentences, gives only simple responses, frequently unable to convey basic message. 2 pauses lengthily before most words, little communication possible.\n' +
+  'LEXICAL RESOURCE (lr): 9 full flexibility and precision, idiomatic language naturally and accurately. 8 wide resource used readily and flexibly, skilful use of less common and idiomatic vocabulary with occasional inaccuracies, paraphrases effectively. 7 uses vocabulary flexibly on a variety of topics, uses some less common and idiomatic vocabulary, shows awareness of style and collocation with some inappropriate choices, paraphrases effectively. 6 wide enough vocabulary to discuss topics at length and make meaning clear despite inappropriacies, generally paraphrases successfully. 5 manages to talk about familiar and unfamiliar topics but limited flexibility, attempts paraphrase with mixed success. 4 able to talk about familiar topics but only basic meaning on unfamiliar topics, frequent errors in word choice, rarely attempts paraphrase. 3 simple vocabulary for personal information, insufficient for less familiar topics. 2 only isolated words or memorised utterances.\n' +
+  'GRAMMATICAL RANGE AND ACCURACY (gra): 9 full range of structures naturally and appropriately, consistently accurate apart from native-speaker-like slips. 8 wide range of structures flexibly, majority of sentences error-free, occasional inappropriacies or basic/non-systematic errors. 7 range of complex structures with some flexibility, frequently produces error-free sentences though some grammatical mistakes persist. 6 mix of simple and complex structures but limited flexibility, may make frequent mistakes with complex structures though these rarely cause comprehension problems. 5 basic sentence forms with reasonable accuracy, limited range of more complex structures which usually contain errors and may cause some comprehension problems. 4 basic sentence forms and some correct simple sentences but subordinate structures are rare, errors are frequent and may lead to misunderstanding. 3 attempts basic sentence forms with limited success or relies on memorised utterances, numerous errors except memorised expressions. 2 cannot produce basic sentence forms.\n' +
+  'PRONUNCIATION (p): 9 full range of features with precision and subtlety, effortless to understand. 8 wide range of features, sustains flexible use with only occasional lapses, easy to understand throughout, L1 accent has minimal effect. 7 all positive features of 6 and some (not all) of the positive features of 8. 6 range of features with mixed control, some effective use of features but not sustained, can generally be understood throughout though mispronunciation of individual words or sounds reduces clarity at times. 5 all positive features of 4 and some (not all) of 6. 4 limited range of features, attempts to control features but lapses are frequent, mispronunciations are frequent and cause some difficulty for the listener. 3 some features of 2 and some of 4. 2 speech is often unintelligible.\n';
+
+function grade_(r) {
+  let who;
+  const t = verify_(r.token);
+  if (t && t.r === 'gv') who = 'gv-' + t.id; else who = 'hv-' + hv_(r).hv.id;
+  const P = PropertiesService.getScriptProperties(), key = P.getProperty('GEMINI_KEY');
+  if (!key) throw new Error('Cô chưa bật chấm AI (thiếu GEMINI_KEY).');
+  const lim = +(P.getProperty('AI_LIMIT') || 30), cache = CacheService.getScriptCache(), ck = 'ai-' + who + '-' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
+  const used = +(cache.get(ck) || 0); if (used >= lim) throw new Error('Hôm nay em đã chấm AI ' + used + ' lần (tối đa ' + lim + '). Mai thử lại nhé.');
+  cache.put(ck, String(used + 1), 21600);
+
+  const part = +r.part, items = (r.items || []).slice(0, 12);
+  if (!items.length) throw new Error('Chưa có bài nói.');
+  const head = 'You are a strict, experienced IELTS Speaking examiner. Grade this candidate exactly as in a real IELTS test: do NOT be generous, never round up, and judge only what you actually hear in the audio. ' +
+    'The candidate is a Vietnamese teenager. ' + BANDS_ +
+    'Rules: give each criterion a WHOLE band 0-9 for this Part only. A criterion can reach a band only if ALL its descriptors are met. ' +
+    'Very short answers (much shorter than the time allowed), long silences, memorised-sounding speech or answers off the question lower FC and limit the evidence for LR/GRA (cap at 4 when there is almost no speech). Silence or no English = 0-1. ' +
+    (part === 2 ? 'This is PART 2: the candidate had 1 minute to prepare and should speak for up to 2 minutes (under 1 minute is a serious fluency/coherence problem; check that all cue-card points are covered). ' :
+      part === 1 ? 'This is PART 1: short answers of about 20 seconds each are expected; a good answer gives the answer + reason/example, not one word. ' :
+      'This is PART 3: answers of about 40 seconds with opinions, reasons and examples are expected. ') +
+    'Transcribe each recording yourself, word for word, including hesitations like "uh", "um" and repetitions (the browser transcript given is often wrong; use it only as a hint). ' +
+    'Write all feedback in VIETNAMESE (keep English words/examples in English), short and concrete, quoting the candidate. ' +
+    'For each answer: list real grammar/vocabulary mistakes (wrong -> correct, short Vietnamese reason), list words that were clearly mispronounced (word + what was wrong, e.g. missing final sound /s/, wrong stress), and write "better": an improved version of THE CANDIDATE\'S OWN answer (keep their ideas, fix errors, add a reason/example and 1-2 less common words or collocations; about band 6.5-7, natural spoken English, same length as the time allows). ' +
+    'Return JSON only.';
+  const parts = [{ text: head }];
+  if (part === 2 && r.card) parts.push({ text: 'CUE CARD: ' + String(r.card).slice(0, 600) });
+  items.forEach((it, i) => {
+    parts.push({ text: '--- Answer ' + (i + 1) + ' --- Question: ' + String(it.q || '').slice(0, 400) + ' | recorded ' + (+it.dur || 0) + ' s of ' + (+it.max || 0) + ' s allowed | browser transcript (hint): ' + String(it.tr || '(none)').slice(0, 3000) });
+    if (it.audio) parts.push({ inline_data: { mime_type: it.mime || 'audio/mp3', data: String(it.audio) } });
+    else parts.push({ text: '(no recording – candidate said nothing)' });
+  });
+  const S = (t, o) => Object.assign({ type: t }, o || {});
+  const crit = S('INTEGER'), note = S('STRING');
+  const schema = S('OBJECT', { properties: {
+    fc: crit, lr: crit, gra: crit, p: crit, fc_note: note, lr_note: note, gra_note: note, p_note: note,
+    items: S('ARRAY', { items: S('OBJECT', { properties: {
+      transcript: S('STRING'),
+      errors: S('ARRAY', { items: S('OBJECT', { properties: { sai: S('STRING'), dung: S('STRING'), vi: S('STRING') }, required: ['sai', 'dung', 'vi'] }) }),
+      pron: S('ARRAY', { items: S('OBJECT', { properties: { tu: S('STRING'), loi: S('STRING') }, required: ['tu', 'loi'] }) }),
+      better: S('STRING') }, required: ['transcript', 'errors', 'pron', 'better'] }) }),
+    tom_tat: S('STRING') }, required: ['fc', 'lr', 'gra', 'p', 'fc_note', 'lr_note', 'gra_note', 'p_note', 'items', 'tom_tat'] });
+  const model = P.getProperty('GEMINI_MODEL') || 'gemini-flash-latest';
+  const call = (gc) => UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
+    payload: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: gc })
+  });
+  const gc = { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema };
+  let res = call(Object.assign({ thinkingConfig: { thinkingLevel: 'low' } }, gc)); /* nghĩ ít cho nhanh (Apps Script chờ tối đa ~60 giây) */
+  if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = call(gc);
+  const code = res.getResponseCode(), body = res.getContentText();
+  if (code !== 200) { cache.put(ck, String(used), 21600); throw new Error('AI chưa chấm được (' + code + '): ' + body.slice(0, 200)); }
+  const j = JSON.parse(body), txt = (((j.candidates || [])[0] || {}).content || {}).parts;
+  const out = JSON.parse((txt || []).map((x) => x.text || '').join(''));
+  ['fc', 'lr', 'gra', 'p'].forEach((k) => (out[k] = Math.max(0, Math.min(9, Math.round(+out[k] || 0)))));
+  out.model = model;
+  return { kq: out };
 }

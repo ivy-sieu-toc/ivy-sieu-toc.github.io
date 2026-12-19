@@ -3,6 +3,7 @@ window.ST_LESSONS = [
   { id: "nghe-transport", skill: "Listening", ic: "🚌", title: "Transport Survey", sub: "Part 1 · Từ vựng + chép chính tả" },
   { id: "nghe-job-details", skill: "Listening", ic: "💼", title: "Job Details", sub: "Cambridge 18 · Test 4 · Part 1 · Notes + chép chính tả" },
   { id: "doc-here-today", skill: "Reading", ic: "🧊", title: "Here today, gone tomorrow", sub: "Complete IELTS 4–5 · Unit 8 · TFNG + Matching" },
+  { id: "noi-work-study", skill: "Speaking", ic: "🎙️", title: "Speaking Mock Test · Work & Study", sub: "Thi thử Part 1–2–3 · ghi âm, bấm giờ, chấm 4 tiêu chí" },
   /* >>> Luyện tập theo tuần (tạo tự động) */
   { id: "tuan-01/vocab", skill: "Tuần 1 · Daily routine, Hobbies & Leisure", ic: "📚", title: "Tuần 1 · Vocabulary", sub: "Daily routines, free time, hobbies · 30 từ" },
   { id: "tuan-01/grammar", skill: "Tuần 1 · Daily routine, Hobbies & Leisure", ic: "🧩", title: "Tuần 1 · Grammar", sub: "Present simple · Present continuous · Present perfect · Pronouns" },

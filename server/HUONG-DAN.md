@@ -40,3 +40,14 @@ Gửi URL đó cho Claude để dán vào `config.js`. Hoặc tự làm: mở [`
 
 ## Sửa mã máy chủ về sau
 Khi `Code.gs` có bản mới: dán lại vào Apps Script → Lưu → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai**. URL giữ nguyên.
+
+## Bật chấm Speaking bằng AI (bài Speaking Mock Test)
+Chưa bật thì bài vẫn chạy, nhưng điểm chỉ là ước tính tự động. Bật để AI nghe giọng học viên và chấm 4 tiêu chí theo band descriptors (miễn phí trong hạn mức của Google).
+1. Vào <https://aistudio.google.com/apikey> bằng Gmail của trung tâm → **Create API key** → copy khoá.
+2. Apps Script: dán lại `Code.gs` bản mới nhất (như mục "Sửa mã máy chủ về sau") và **Lưu**.
+3. Apps Script → ⚙️ **Cài đặt dự án** → kéo xuống **Thuộc tính tập lệnh** → **Thêm thuộc tính**: tên `GEMINI_KEY`, giá trị = khoá vừa copy → **Lưu**.
+4. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.** (Ai có quyền truy cập phải là **Bất kỳ ai**.)
+5. Chạy thử: lần đầu Apps Script có thể hỏi thêm quyền "kết nối dịch vụ bên ngoài" → Cho phép.
+
+Tuỳ chọn: `AI_LIMIT` (số lần chấm mỗi tài khoản mỗi ngày, mặc định 30, mỗi bài thi dùng 3 lần), `GEMINI_MODEL` (mặc định `gemini-flash-latest`).
+Lưu ý: ghi âm của học viên được gửi tới Google để chấm. Với khoá miễn phí, Google có thể dùng dữ liệu để cải thiện sản phẩm; muốn tránh thì bật thanh toán cho dự án Google Cloud của khoá.
