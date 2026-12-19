@@ -26,4 +26,6 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 ## Đề Writing cuối khóa (`de-viet/`)
 - Bộ đề lấy từ tab "Bộ đề test lên lớp" (Sheet curriculum): Task 1 = Doc "Đề WT1 Graphs with trends" (29 đề, ảnh ở `de-viet/i/`), Task 2 = Doc "Đặt hàng đề lên lớp Siêu tốc Writing Task 2" (10 đề). Đề luyện thêm (`x1-*`, `x2-*`) làm sau bộ đề.
 - Sửa đề ở `de-viet/src.js` rồi chạy `node de-viet/build.js` (tạo `data.js`, thư mục từng đề, khối "Đề cuối khóa Writing" trong `lessons.js`). Bài mẫu Task 2 lấy từ bài Writing của tuần tương ứng nếu cùng đề.
+- Lịch giao: bộ đề dải đều 13 tuần chủ đề (Task 2 theo tuần của đề; Task 1 lần lượt 2–3 đề/tuần), sinh vào `lessons.js` (nhóm "Luyện thi cuối khóa · Writing · Tuần N") và khối `DV_PLAN` trong `luyen-tap/lt.js` (hiện ở trang tuần + trang Viết của tuần).
+- Mục chung: `luyen-thi/` (Luyện thi cuối khóa: Writing, Speaking, Reading, Listening).
 - Trang đề: đồng hồ 20/40 phút, đếm từ, không cho dán, lưu nháp, nộp → gửi cả bài viết cho cô (xem ở Bảng điểm). Có AI thì thao tác `gradeW` trong `server/Code.gs` chấm 4 tiêu chí (điểm gửi cô = band/9); chưa có AI thì điểm = số từ đạt / số từ tối thiểu.

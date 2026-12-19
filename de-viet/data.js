@@ -13,7 +13,8 @@ window.DV = {
     "Intro: The line graph illustrates the amount of CO2 released per person in four countries, namely the UK, Sweden, Italy and Portugal, from 1967 to 2007, measured in metric tonnes.",
     "Động từ thay cho “produce”: release / emit / discharge (bị động: CO2 emissions were released…)."
    ],
-   "model": ""
+   "model": "",
+   "week": 1
   },
   {
    "id": "t1-02",
@@ -24,7 +25,8 @@ window.DV = {
    "prompt": "The graph below shows the number of overseas visitors to three different areas in a European country between 1987 and 2007. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-02.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 1
   },
   {
    "id": "t1-03",
@@ -35,7 +37,8 @@ window.DV = {
    "prompt": "The graph below shows the quantities of goods transported in the UK from 1974 to 2002 by four different modes of transport. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-03.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 2
   },
   {
    "id": "t1-04",
@@ -50,7 +53,8 @@ window.DV = {
     "Overview: the percentage visiting the Castle and the Zoo saw an upward trend, while the opposite was true for the Aquarium and the Festival; the Zoo remained the least popular destination for most of the period.",
     "Cao nhất / thấp nhất: remain the highest · become the most popular · attract the largest number of… · account for the largest / lowest share of visitors."
    ],
-   "model": ""
+   "model": "",
+   "week": 2
   },
   {
    "id": "t1-05",
@@ -61,7 +65,8 @@ window.DV = {
    "prompt": "The line graph below shows exports of rubber ducks from the USA, the EU and the UK from 2013 to 2017. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-05.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 2
   },
   {
    "id": "t1-06",
@@ -72,7 +77,8 @@ window.DV = {
    "prompt": "The graph below shows the unemployment rates in the UK, the rest of Europe and Japan from 1993 to 2007. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-06.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 3
   },
   {
    "id": "t1-07",
@@ -83,7 +89,8 @@ window.DV = {
    "prompt": "The graph below shows consumers' average annual expenditure on cell phones, national and international fixed-line services in America between 2001 and 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-07.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 3
   },
   {
    "id": "t1-08",
@@ -94,7 +101,8 @@ window.DV = {
    "prompt": "The graph gives information about coffee production in four different countries from 1990 to 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-08.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 4
   },
   {
    "id": "t1-09",
@@ -105,7 +113,8 @@ window.DV = {
    "prompt": "The graph shows the percentage of single men in America, Vietnam and China from 2000 to 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-09.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 4
   },
   {
    "id": "t1-10",
@@ -116,7 +125,8 @@ window.DV = {
    "prompt": "The graph shows the number of people taking part in four kinds of sports in a particular region between 1985 and 2005. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-10.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 5
   },
   {
    "id": "t1-11",
@@ -127,7 +137,8 @@ window.DV = {
    "prompt": "The graph below shows the percentage of Australian exports to four countries from 1990 to 2012. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-11.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 5
   },
   {
    "id": "t1-12",
@@ -138,7 +149,8 @@ window.DV = {
    "prompt": "The graph below shows the percentage of people in different age groups in one city who attended music concerts between 2010 and 2015. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-12.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 5
   },
   {
    "id": "t1-13",
@@ -149,7 +161,8 @@ window.DV = {
    "prompt": "The chart below shows the percentage of government spending on roads and transport in four countries from 1990 to 2005. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-13.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 6
   },
   {
    "id": "t1-14",
@@ -164,7 +177,8 @@ window.DV = {
     "Overview 2: visitors staying on cruise ships were fewer than those staying on the island for most of the time.",
     "Lưu ý: Total = tổng khách ở trên tàu + trên đảo, không phải nhóm thứ 3."
    ],
-   "model": ""
+   "model": "",
+   "week": 6
   },
   {
    "id": "t1-15",
@@ -175,7 +189,8 @@ window.DV = {
    "prompt": "The charts below show the changes in ownership of electrical appliances and the amount of time spent doing housework in households in one country between 1920 and 2019. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-15.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 9
   },
   {
    "id": "t1-16",
@@ -186,7 +201,8 @@ window.DV = {
    "prompt": "The charts show what Australian school leavers did immediately after leaving secondary school in 1980, 1990 and 2000. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-16.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 9
   },
   {
    "id": "t1-17",
@@ -197,7 +213,8 @@ window.DV = {
    "prompt": "The bar chart shows the percentage of the total world population in four countries in 1950 and 2003, and projections for 2050. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-17.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 10
   },
   {
    "id": "t1-18",
@@ -214,7 +231,8 @@ window.DV = {
     "Body 2 – 2006→2010: 3 chức năng đầu ít thay đổi; Internet search 41% (2008) → 73% (2010); play games 41%, record video 35% năm 2010.",
     "Cấu trúc: S + V + adv (increased considerably) · There was + adj + N (relatively little change) · S + saw/experienced + a/an + adj + N (saw a significant rise)."
    ],
-   "model": ""
+   "model": "",
+   "week": 10
   },
   {
    "id": "t1-19",
@@ -230,7 +248,8 @@ window.DV = {
     "Body 2 – 55-64 và 65+: 55-64 từ ≈ 30% lên ≈ 50%; 65+ gần như 0 lúc đầu, lên ≈ 20% năm 2006.",
     "Paraphrase: individuals aged 16-24 · the 16-24 age group · the youngest demographic / cohort."
    ],
-   "model": ""
+   "model": "",
+   "week": 11
   },
   {
    "id": "t1-20",
@@ -246,7 +265,8 @@ window.DV = {
     "Body 2 – còn lại: food 35% (cao nhất 1968) giảm mạnh còn khoảng 17%; household goods không đổi; các mục khác giảm nhẹ.",
     "Paraphrase: the spending on → the expenditure on / the proportion of income allocated to · Leisure emerged as the largest spending category."
    ],
-   "model": ""
+   "model": "",
+   "week": 11
   },
   {
    "id": "t1-21",
@@ -262,7 +282,8 @@ window.DV = {
     "Body 2 – nhóm 30 trở lên: 30-34 tăng mạnh lên gần 50%, 35-39 tăng chậm hơn (≈ 30%), 40+ luôn dưới 5%.",
     "Paraphrase: first-time mothers · women who had their firstborn in their late 20s · the age profile of women giving birth for the first time."
    ],
-   "model": ""
+   "model": "",
+   "week": 12
   },
   {
    "id": "t1-22",
@@ -278,7 +299,8 @@ window.DV = {
     "Body 2 – dưới 15 (2% → 9%) và 50+ (4% → 10%).",
     "Paraphrase: the 16-30 age group / age bracket · 16-to-30-year-olds."
    ],
-   "model": ""
+   "model": "",
+   "week": 12
   },
   {
    "id": "t1-23",
@@ -294,7 +316,8 @@ window.DV = {
     "Body 2 – Japan và Russia: tự mô tả số liệu đầu – cuối.",
     "Paraphrase: apply to a university = make an application to a university."
    ],
-   "model": ""
+   "model": "",
+   "week": 13
   },
   {
    "id": "t1-24",
@@ -310,7 +333,8 @@ window.DV = {
     "Body 2 – nhóm lớn tuổi (45-54, 55-64, 65-74, 75+): đỉnh 55-64 (≈ 33% nam, 35% nữ), rồi giảm còn ≈ 25% ở 75+.",
     "Paraphrase: age group · age bracket · those aged… · the 55-64 demographic."
    ],
-   "model": ""
+   "model": "",
+   "week": 13
   },
   {
    "id": "t1-25",
@@ -326,7 +350,8 @@ window.DV = {
     "Body 2 – Environment (8 → 5 → 7), Wildlife (3 → 4 → 5), Arts (≈ 3 → 3 → 4).",
     "Paraphrase: the amounts of money donated · charity funding · donations."
    ],
-   "model": ""
+   "model": "",
+   "week": 13
   },
   {
    "id": "t1-26",
@@ -337,7 +362,8 @@ window.DV = {
    "prompt": "The chart below gives information on the amount of time taken to manufacture a vehicle by four US-based car producers between 1998 and 2002. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-26.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 14
   },
   {
    "id": "t1-27",
@@ -348,7 +374,8 @@ window.DV = {
    "prompt": "The graph below shows the average number of people attending top-level football matches in three European countries from 1980 to 2004. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "img": "i/t1-27.jpg",
    "tips": [],
-   "model": ""
+   "model": "",
+   "week": 14
   },
   {
    "id": "t1-28",
@@ -364,7 +391,8 @@ window.DV = {
     "Body 2 – MP3 & Tablet: MP3 15% (cao nhất năm 1995) chỉ tăng nhẹ lên 30%; tablet ≈ 2% năm 2000 rồi tăng vọt lên 80%.",
     "Paraphrase: the proportion of households owning… · mobile phone ownership · were the most commonly owned."
    ],
-   "model": ""
+   "model": "",
+   "week": 15
   },
   {
    "id": "t1-29",
@@ -380,7 +408,8 @@ window.DV = {
     "Body 2 – Fashion: 35 → đáy 20 (tuần 3) → 40 → 60 (gấp ba so với đáy).",
     "Paraphrase: sales → revenue / sales figures."
    ],
-   "model": ""
+   "model": "",
+   "week": 15
   },
   {
    "id": "t2-01",

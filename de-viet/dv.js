@@ -34,7 +34,7 @@
       if (!ls.length) continue;
       h += `<h2 class="gh">${E(name)} <small>${E(note)}</small></h2><div class="list">` + ls.map((t) => {
         const st = load(t.id) || {};
-        return `<a class="item ${st.done ? "done" : ""}" href="${t.id}/${location.hash}"><span class="num">${t.task === 1 ? "📈" : "📝"}</span><span class="t"><b>${E(label(t))} · ${E(t.title)}</b><small>${t.task === 1 ? "Writing Task 1" : E(t.type) + " · Tuần " + t.week}</small></span><span class="st">${st.done ? "✓ " + (st.ai ? "Band " + st.ai.overall : st.words + " từ") : st.text ? "Đang làm" : ""}</span></a>`;
+        return `<a class="item ${st.done ? "done" : ""}" href="${t.id}/${location.hash}"><span class="num">${t.task === 1 ? "📈" : "📝"}</span><span class="t"><b>${E(label(t))} · ${E(t.title)}</b><small>${t.task === 1 ? "Writing Task 1" : E(t.type)}${t.group === "set" ? " · giao tuần " + t.week : ""}</small></span><span class="st">${st.done ? "✓ " + (st.ai ? "Band " + st.ai.overall : st.words + " từ") : st.text ? "Đang làm" : ""}</span></a>`;
       }).join("") + "</div>";
     }
     app.innerHTML = h;

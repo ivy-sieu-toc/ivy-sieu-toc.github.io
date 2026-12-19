@@ -1,7 +1,7 @@
 /* Tạo de-viet/data.js, de-viet/<mã đề>/index.html, biểu đồ SVG đề luyện thêm và khối "Đề cuối khóa Writing" trong lessons.js.
  * Chạy từ gốc repo: node de-viet/build.js */
 const fs = require("fs"), path = require("path");
-const ROOT = path.join(__dirname, ".."), D = __dirname, V = "2";
+const ROOT = path.join(__dirname, ".."), D = __dirname, V = "3";
 const S = require("./src.js");
 
 const models = {};
@@ -47,6 +47,19 @@ S.extra1.forEach((t, i) => {
 S.extra2.forEach((t, i) => tests.push({ id: "x2-" + pad(i + 1), task: 2, n: i + 1, group: "extra", week: t.week, title: t.title, type: t.type, prompt: t.prompt, tips: [], model: t.model || "" }));
 tests.forEach((t) => { if (t.task === 2 && !t.model) throw new Error("Thiếu bài mẫu " + t.id); });
 
+/* Lịch giao bộ đề dải đều 13 tuần chủ đề: Task 2 theo tuần của đề; Task 1 lần lượt 2 đề/tuần, 3 đề ở tuần không có Task 2 */
+const WEEKS = [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15];
+const t2w = {}; tests.filter((t) => t.group === "set" && t.task === 2).forEach((t) => (t2w[t.week] = (t2w[t.week] || 0) + 1));
+const t1 = tests.filter((t) => t.group === "set" && t.task === 1);
+let spare = t1.length - WEEKS.length * 2, k = 0;
+const plan = {};
+for (const w of WEEKS) {
+  let n = 2; if (spare > 0 && !t2w[w] && w !== 1) { n = 3; spare--; }
+  plan[w] = t1.slice(k, k + n).map((t) => (t.week = w, t.id)); k += n;
+}
+if (k !== t1.length) throw new Error("Lịch Task 1 lệch: " + k);
+tests.filter((t) => t.group === "set" && t.task === 2).forEach((t) => plan[t.week].push(t.id));
+
 fs.writeFileSync(path.join(D, "data.js"), "/* Tạo bởi de-viet/build.js – sửa đề ở de-viet/src.js rồi chạy lại. */\nwindow.DV = " + JSON.stringify({ tests }, null, 1) + ";\n");
 
 const HEAD = (title, up) => `<!doctype html>
@@ -70,9 +83,10 @@ fs.writeFileSync(path.join(D, "index.html"), HEAD("Đề Writing cuối khóa", 
 
 /* lessons.js */
 const name = (t) => (t.group === "set" ? "Đề " + t.n : "Đề thêm " + t.n) + " · " + t.title;
-const sub = (t) => t.task === 1 ? "Writing Task 1 · 20 phút · ít nhất 150 từ" : `Writing Task 2 · ${t.type} · 40 phút · ít nhất 250 từ`;
-const skill = (t) => t.group === "set" ? "Luyện thi cuối khóa · Writing Task " + t.task : "Luyện thi cuối khóa · Writing luyện thêm (sau bộ đề)";
-const lines = tests.map((t) => `  { id: "de-viet/${t.id}", skill: "${skill(t)}", ic: "${t.task === 1 ? "📈" : "📝"}", title: ${JSON.stringify(name(t))}, sub: ${JSON.stringify(sub(t))} },`);
+const sub = (t) => (t.task === 1 ? "Writing Task 1 · 20 phút · ít nhất 150 từ" : `Writing Task 2 · ${t.type} · 40 phút · ít nhất 250 từ`);
+const skill = (t) => t.group === "set" ? "Luyện thi cuối khóa · Writing · Tuần " + t.week : "Luyện thi cuối khóa · Writing luyện thêm (sau bộ đề)";
+const ordered = [].concat(...WEEKS.map((w) => plan[w].map((id) => tests.find((t) => t.id === id))), tests.filter((t) => t.group === "extra"));
+const lines = ordered.map((t) => `  { id: "de-viet/${t.id}", skill: "${skill(t)}", ic: "${t.task === 1 ? "📈" : "📝"}", title: ${JSON.stringify(name(t))}, sub: ${JSON.stringify(sub(t))} },`);
 const LF = path.join(ROOT, "lessons.js");
 let L = fs.readFileSync(LF, "utf8");
 const A = "  /* >>> Đề cuối khóa Writing (tạo bởi de-viet/build.js) */", Z = "  /* <<< Đề cuối khóa Writing */";
@@ -80,4 +94,12 @@ const block = [A, ...lines, Z].join("\n");
 if (L.includes(A)) L = L.replace(new RegExp(A.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "[\\s\\S]*?" + Z.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")), block);
 else L = L.replace("  /* >>> Luyện tập theo tuần", block + "\n  /* >>> Luyện tập theo tuần");
 fs.writeFileSync(LF, L);
+const LTF = path.join(ROOT, "luyen-tap", "lt.js");
+let LT = fs.readFileSync(LTF, "utf8");
+const PA = "  /* >>> DV_PLAN (tạo bởi de-viet/build.js) */", PZ = "  /* <<< DV_PLAN */";
+const pblock = PA + "\n  const DV_PLAN = " + JSON.stringify(Object.fromEntries(WEEKS.map((w) => [w, plan[w].map((id) => { const t = tests.find((x) => x.id === id); return { id, t: (t.task === 1 ? "Task 1 · " : "Task 2 · ") + "Đề " + t.n + " · " + t.title }; })]))) + ";\n" + PZ;
+if (!LT.includes(PA)) throw new Error("lt.js chưa có chỗ DV_PLAN");
+LT = LT.replace(new RegExp(PA.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + "[\\s\\S]*?" + PZ.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")), pblock);
+fs.writeFileSync(LTF, LT);
+console.log(WEEKS.map((w) => "T" + w + ":" + plan[w].join(",")).join("  "));
 console.log(tests.length + " đề:", tests.map((t) => t.id).join(" "));
