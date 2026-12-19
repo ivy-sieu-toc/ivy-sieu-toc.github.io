@@ -99,7 +99,7 @@ function view(){const s=ST.get('hv'),api=!!ST.api(),gv=GV();
 addEventListener('hashchange',view);
 function renderAcc(){const s=ST.get('hv'),g=ST.get('gv');
  $('acc').innerHTML=!ST.api()?'':s?`<span class="hi">👋 ${E(s.ho_ten)}</span><span class="small" style="opacity:.85">${E(s.lop||'')}</span><button class="btn white sm" id="lo">Đăng xuất</button>`
-  :g?`<span class="hi">👩‍🏫 ${E(g.ho_ten||'Giáo viên')}</span><a class="btn white sm" href="giao-vien/">Trang giáo viên</a>`
+  :g?''
   :`<button class="btn white sm" id="li">🔑 Đăng nhập / Vào lớp</button>`;
  if($('li'))$('li').onclick=openLogin;
  if($('lo'))$('lo').onclick=()=>{ST.set('hv',null);view()};}
