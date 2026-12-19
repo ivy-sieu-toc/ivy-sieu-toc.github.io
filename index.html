@@ -79,6 +79,10 @@ a.item:hover{background:#fff6f6}
 /* luyện thi */
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .skc{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(38,38,46,.06);padding:16px 18px;display:flex;flex-direction:column}
+button.skc{font:inherit;color:inherit;text-align:left;border:2px solid transparent;cursor:pointer;width:100%}
+button.skc:hover{border-color:#e8b4b4}
+button.skc.on{border-color:var(--red,#BB0000);background:#fff8f8}
+button.skc:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
 .skc h3{display:flex;gap:10px;align-items:center;font-size:18px;margin:0 0 4px}
 .skc h3 .ic{width:38px;height:38px;font-size:19px}
 .skc ul{padding-left:18px;margin:6px 0 10px;font-size:14px;color:var(--muted)}
@@ -160,7 +164,7 @@ footer a{color:var(--muted)}
  </form>
 </div></div>
 
-<script src="config.js?v=20261218b"></script><script src="lessons.js?v=20261219z"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261219b"></script>
+<script src="config.js?v=20261218b"></script><script src="lessons.js?v=20261219z2"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261219b"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),W=window.LT_WEEKS||[];
 /* bài lẻ gắn theo tuần (giống luyen-tap/lt.js) */
@@ -219,12 +223,14 @@ const SKS=[{k:'Writing',ic:'✍️',d:['Task 1: Chart with time (biểu đồ c�
  {k:'Reading',ic:'📖',d:['Gap-fill (table / chart / note / summary)','Multiple choice · Y/N/NG · T/F/NG','Matching headings · features · information']},
  {k:'Listening',ic:'🎧',d:['Form / table / note completion','Matching (names)','Multiple choice']}];
 const EXP='Luyện thi cuối khóa · ';
+let EXK=localStorage.getItem('ivyst-exk')||'Writing';
 function renderExam(){const m=mode(),ex=L.filter(l=>l.skill.startsWith(EXP));
  $('sk').innerHTML=SKS.map(s=>{const ls=ex.filter(l=>l.skill.slice(EXP.length).startsWith(s.k)),g=ls.filter(l=>asgOf(l.id)).length;
-  return`<div class="skc"><h3><span class="ic">${s.ic}</span>${s.k}</h3><ul>${s.d.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${ls.length?`<span class="meta">${ls.length} đề${m==='hv'?` · ${g} đề cô đã giao`:''}</span>`:'<span class="soon">Đang soạn</span>'}</div>`}).join('');
- const groups=[...new Set(ex.map(l=>l.skill))],op=[...document.querySelectorAll('#grp details[open]')].map(d=>d.dataset.g);
- $('grp').innerHTML=groups.length?'<h2>Danh sách đề</h2>'+groups.map(g=>{const ls=ex.filter(l=>l.skill===g),n=ls.filter(l=>asgOf(l.id)).length;
-  return`<details data-g="${E(g)}"${op.includes(g)?' open':''}><summary>${E(g.slice(EXP.length))}<small>${ls.length} đề${m==='hv'&&n?` · ${n} đã giao`:''}</small></summary>${ls.map(row).join('')}</details>`}).join(''):''}
+  return`<button type="button" class="skc${EXK===s.k?' on':''}" data-k="${s.k}" aria-pressed="${EXK===s.k}"><h3><span class="ic">${s.ic}</span>${s.k}</h3><ul>${s.d.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${ls.length?`<span class="meta">${ls.length} đề${m==='hv'?` · ${g} đề cô đã giao`:''} · Xem danh sách →</span>`:'<span class="soon">Đang soạn</span>'}</button>`}).join('');
+ $('sk').querySelectorAll('.skc').forEach(b=>b.onclick=()=>{EXK=b.dataset.k;localStorage.setItem('ivyst-exk',EXK);renderExam();$('grp').scrollIntoView({behavior:'smooth',block:'start'})});
+ const sx=ex.filter(l=>l.skill.slice(EXP.length).startsWith(EXK)),groups=[...new Set(sx.map(l=>l.skill))],op=[...document.querySelectorAll('#grp details[open]')].map(d=>d.dataset.g);
+ $('grp').innerHTML=!groups.length?`<h2>Danh sách đề ${E(EXK)}</h2><p class="muted">Đề ${E(EXK)} đang soạn.</p>`:`<h2>Danh sách đề ${E(EXK)}</h2>`+groups.map((g,i)=>{const ls=ex.filter(l=>l.skill===g),n=ls.filter(l=>asgOf(l.id)).length;
+  return`<details data-g="${E(g)}"${op.includes(g)||(groups.length===1)?' open':''}><summary>${E((t=>t?t[0].toUpperCase()+t.slice(1):EXK)(g.slice(EXP.length+EXK.length).replace(/^ · /,'').trim()))}<small>${ls.length} đề${m==='hv'&&n?` · ${n} đã giao`:''}</small></summary>${ls.map(row).join('')}</details>`}).join('')}
 
 /* ---- Chuông thông báo ---- */
 const seenKey=()=>'ivyst-seen-'+((ST.get('hv')||{}).id||'');

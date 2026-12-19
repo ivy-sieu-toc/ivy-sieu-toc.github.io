@@ -82,7 +82,7 @@ if(s&&ST.api()&&!gv)ST.call("hvData",{token:s.token}).then(draw,draw);else draw(
 const LF = path.join(ROOT, "lessons.js");
 let L = fs.readFileSync(LF, "utf8");
 const A = "  /* >>> Luyện thi Speaking (tạo bởi noi-cuoi-khoa/build.js) */", Z = "  /* <<< Luyện thi Speaking */";
-const lines = cards.map((c) => `  { id: "noi-cuoi-khoa/d${pad(c.n)}", skill: "Luyện thi cuối khóa · Speaking", ic: "🎙️", title: ${JSON.stringify("Speaking Đề " + c.n + " · " + c.topic.replace(/^Describe |^Talk about /, "").replace(/\.$/, ""))}, sub: ${JSON.stringify("Part 1: " + c.p1.map((k) => topics[k].name).join(", ") + " · Part 2 cue card · ghi âm, bấm giờ, chấm 4 tiêu chí")} },`);
+const lines = cards.map((c) => `  { id: "noi-cuoi-khoa/d${pad(c.n)}", skill: "Luyện thi cuối khóa · Speaking", ic: "🎙️", title: ${JSON.stringify("Speaking Đề " + c.n + " · " + ((t) => t[0].toUpperCase() + t.slice(1))(c.topic.replace(/^Describe |^Talk about /, "").replace(/\.$/, "")))}, sub: ${JSON.stringify("Part 1: " + c.p1.map((k) => topics[k].name).join(", ") + " · Part 2 cue card · ghi âm, bấm giờ, chấm 4 tiêu chí")} },`);
 const block = [A, ...lines, Z].join("\n");
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 if (L.includes(A)) L = L.replace(new RegExp(esc(A) + "[\\s\\S]*?" + esc(Z)), block);
