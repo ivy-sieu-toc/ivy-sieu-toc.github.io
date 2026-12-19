@@ -28,6 +28,14 @@ td.c,th.c{text-align:center}
 .lrow .t{flex:1;min-width:200px}.lrow .t b{display:block}.lrow .t small{color:var(--muted)}
 .lrow .st{font-size:13px;font-weight:700;color:#0d7a44}
 .print{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 14px}
+.kpi{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(38,38,46,.06);padding:14px 16px}
+.kpi small{display:block;color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kpi b{display:block;font-size:28px;line-height:1.2;color:var(--red)}.kpi span{font-size:12.5px;color:var(--muted)}
+.pbar{height:7px;border-radius:9px;background:#eee;overflow:hidden;margin-top:4px}.pbar i{display:block;height:100%;background:var(--red);border-radius:9px}
+.pbar i.g{background:#13a35a}.pbar i.y{background:#e8a200}.pbar i.r{background:#e5484d}
+.dist{display:flex;height:20px;border-radius:6px;overflow:hidden;font-size:11.5px;font-weight:800;color:#fff}.dist i{display:grid;place-items:center;font-style:normal}
+.dist .g{background:#13a35a}.dist .y{background:#e8a200}.dist .r{background:#e5484d}
 details.tlg summary{cursor:pointer;padding:14px 18px;list-style:none;font-size:16px}
 details.tlg summary::-webkit-details-marker{display:none}
 details.tlg summary::before{content:"▸ ";color:var(--red)}details.tlg[open] summary::before{content:"▾ "}
@@ -61,7 +69,7 @@ details.tlg .lrow:first-of-type{border-top:1px solid var(--line)}
    <span class="sp"></span>
    <button class="btn ghost" id="newcls">＋ Lớp mới</button>
   </div>
-  <div class="tabs"><button data-t="hv" class="on">👩‍🎓 Học viên</button><button data-t="bg">📌 Giao bài</button><button data-t="kq">🏆 Bảng điểm</button><button data-t="tl">📚 Tài liệu</button><button data-t="gv" id="tabgv" hidden>🗝️ Giáo viên</button></div>
+  <div class="tabs"><button data-t="hv" class="on">👩‍🎓 Học viên</button><button data-t="bg">📌 Giao bài</button><button data-t="kq">🏆 Bảng điểm</button><button data-t="bc">📊 Báo cáo</button><button data-t="tl">📚 Tài liệu</button><button data-t="gv" id="tabgv" hidden>🗝️ Giáo viên</button></div>
 
   <div id="t-hv">
    <div class="card">
@@ -85,6 +93,14 @@ details.tlg .lrow:first-of-type{border-top:1px solid var(--line)}
   <div id="t-kq" hidden>
    <div class="card" id="kqlist"></div>
    <p class="muted small">Bấm vào ô điểm để xem bài làm chi tiết.</p>
+  </div>
+  <div id="t-bc" hidden>
+   <div class="row gap" style="margin:0 0 12px"><label class="small" style="margin:0">Thời gian <select id="bcr"><option value="0">Toàn khoá</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label><span class="sp"></span><button class="btn ghost sm" id="bccsv">⬇ Tải Excel (CSV)</button></div>
+   <div class="kpis" id="bckpi"></div>
+   <div class="card"><h3>Khối lượng &amp; chất lượng theo học viên</h3><div id="bchv"></div></div>
+   <div class="card"><h3>Theo bài được giao</h3><div id="bcbai"></div></div>
+   <div class="card"><h3>Theo kỹ năng</h3><div id="bcsk"></div></div>
+   <p class="muted small">Khối lượng = số bài đã nộp / số bài được giao. Chất lượng = điểm trung bình các bài đã nộp. Xếp loại: ≥80% Tốt · 50–79% Khá · &lt;50% Cần cố gắng.</p>
   </div>
   <div id="t-tl" hidden>
    <div class="card">
@@ -136,11 +152,11 @@ function render(){
  const c=D.classes.find(x=>x.id===cur);
  $('clsinfo').innerHTML=c?`Mã lớp <span class="code">${E(c.ma_lop)}</span>`:'';
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
- ['hv','bg','kq','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
+ ['hv','bg','kq','bc','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
  $('delcls').hidden=!c;
  if(S.admin)renderGv();
  if(tab==='tl')renderTl();
- if(!c){$('t-hv').hidden=$('t-bg').hidden=$('t-kq').hidden=true;if(tab==='tl')return;$('clsinfo').innerHTML='<span class="muted">Bấm “＋ Lớp mới” để bắt đầu.</span>';return}
+ if(!c){$('t-hv').hidden=$('t-bg').hidden=$('t-kq').hidden=$('t-bc').hidden=true;if(tab==='tl')return;$('clsinfo').innerHTML='<span class="muted">Bấm “＋ Lớp mới” để bắt đầu.</span>';return}
  const hv=D.students.filter(h=>h.lop===cur),asg=D.asg.filter(a=>a.lop===cur);
  // học viên
  $('hvlist').innerHTML=hv.length?`<table><tr><th>#</th><th>Họ tên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th></th></tr>${hv.map((h,i)=>`<tr><td>${i+1}</td><td>${E(h.ho_ten)}</td><td class="mono">${E(h.ten_dn)}</td><td class="mono">${E(h.mat_khau)}</td><td class="c" style="white-space:nowrap"><button class="link" data-rp="${h.id}">Đặt lại MK</button> · <button class="link" data-dh="${h.id}">Xoá</button></td></tr>`).join('')}</table>`:'<p class="muted">Lớp chưa có học viên.</p>';
@@ -151,12 +167,44 @@ function render(){
   <label class="small">Hạn nộp <input type="date" data-han="${l.id}" value="${a?E(a.han):today}"></label>
   <button class="btn sm" data-as="${l.id}">${a?'Cập nhật':'Giao bài'}</button>${a?`<button class="btn ghost sm" data-ua="${a.id}">Bỏ giao</button>`:''}
   <button class="link small" data-cp="${l.id}">Copy link</button></div>`}).join('');
+ if(tab==='bc')renderBc(c,hv,asg);
  // kết quả
  const cols=L.filter(l=>asg.some(a=>a.bai===l.id));
  $('kqlist').innerHTML=!hv.length?'<p class="muted">Lớp chưa có học viên.</p>':!cols.length?'<p class="muted">Chưa giao bài nào. Vào tab Giao bài nhé.</p>':
   `<div style="overflow-x:auto"><table><tr><th>Học viên</th>${cols.map(l=>`<th class="c">${l.ic} ${E(l.title)}</th>`).join('')}<th class="c">TB</th></tr>${hv.map(h=>{const rs=cols.map(l=>D.results.find(r=>r.hv===h.id&&r.bai===l.id));const got=rs.filter(Boolean);
    return `<tr><td>${E(h.ho_ten)}</td>${rs.map((r,i)=>`<td class="c">${r?`<button class="pct ${cl(+r.phan_tram)}" data-dt="${h.id}|${cols[i].id}" title="${E(r.lan_cuoi)}${+r.so_lan>1?' · nộp '+r.so_lan+' lần':''}">${E(r.dung)}/${E(r.tong)}</button>`:'<span class="pct n">–</span>'}</td>`).join('')}<td class="c"><b>${got.length?Math.round(got.reduce((s,r)=>s+ +r.phan_tram,0)/got.length)+'%':'–'}</b></td></tr>`}).join('')}</table></div>`;
 }
+const SKN={vocab:'Vocabulary',grammar:'Grammar',nghe:'Listening',doc:'Reading',noi:'Speaking',viet:'Writing'};
+const skillOf=l=>{const m=/\/(\w+)$/.exec(l.id);if(m&&SKN[m[1]])return SKN[m[1]];if(/^nghe-/.test(l.id))return 'Listening';if(/^doc-/.test(l.id))return 'Reading';if(/^noi-/.test(l.id))return 'Speaking';if(/^viet-/.test(l.id))return 'Writing';return l.skill||'Khác'};
+const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null;
+const bar=(p,cls)=>`<div class="pbar"><i class="${cls||''}" style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+const rank=p=>p==null?'<span class="muted">–</span>':p>=80?'<span class="pct g">Tốt</span>':p>=50?'<span class="pct y">Khá</span>':'<span class="pct r">Cần cố gắng</span>';
+let BC=null;
+function renderBc(c,hv,asgAll){const days=+$('bcr').value,since=days?new Date(Date.now()-days*864e5).toISOString().slice(0,10):'';
+ const today=new Date().toISOString().slice(0,10);
+ const asg=asgAll.filter(a=>!since||(a.ngay_giao||'').slice(0,10)>=since||(a.han&&a.han>=since));
+ const R=D.results.filter(r=>r.lop===cur&&asg.some(a=>a.bai===r.bai));
+ const get=(h,b)=>R.find(r=>r.hv===h&&r.bai===b);
+ const exp=hv.length*asg.length,done=R.length,pcts=R.map(r=>+r.phan_tram);
+ const late=[];hv.forEach(h=>asg.forEach(a=>{if(a.han&&a.han<today&&!get(h.id,a.bai))late.push([h,a])}));
+ $('bckpi').innerHTML=[['Bài đã giao',asg.length,''],['Khối lượng hoàn thành',exp?Math.round(done/exp*100)+'%':'–',`${done}/${exp} lượt nộp`],['Điểm trung bình',pcts.length?avg(pcts)+'%':'–',pcts.length?`${pcts.filter(p=>p>=80).length} bài ≥80% · ${pcts.filter(p=>p<50).length} bài <50%`:''],['Quá hạn chưa nộp',late.length,late.length?`${new Set(late.map(x=>x[0].id)).size} học viên`:'']]
+  .map(([k,v,s])=>`<div class="kpi"><small>${k}</small><b>${v}</b><span>${s}</span></div>`).join('');
+ const rows=hv.map(h=>{const rs=asg.map(a=>get(h.id,a.bai)).filter(Boolean),p=avg(rs.map(r=>+r.phan_tram)),lt=late.filter(x=>x[0].id===h.id).length,last=rs.map(r=>r.lan_cuoi).sort().pop()||'',tries=rs.reduce((s,r)=>s+(+r.so_lan||1),0);
+  return {h,n:rs.length,p,lt,last,tries}}).sort((a,b)=>(b.n-a.n)||((b.p||0)-(a.p||0)));
+ BC={c,asg,rows,get};
+ $('bchv').innerHTML=!hv.length?'<p class="muted">Lớp chưa có học viên.</p>':!asg.length?'<p class="muted">Chưa giao bài trong khoảng thời gian này.</p>':`<div style="overflow-x:auto"><table><tr><th>Học viên</th><th>Khối lượng</th><th class="c">Quá hạn</th><th class="c">Điểm TB</th><th class="c">Xếp loại</th><th>Nộp gần nhất</th></tr>${rows.map(r=>`<tr><td>${E(r.h.ho_ten)}</td><td style="min-width:150px"><b>${r.n}/${asg.length}</b>${bar(asg.length?r.n/asg.length*100:0)}</td><td class="c">${r.lt?`<span class="pct r">${r.lt}</span>`:'–'}</td><td class="c"><b>${r.p==null?'–':r.p+'%'}</b></td><td class="c">${rank(r.p)}</td><td class="small muted">${E(r.last)}</td></tr>`).join('')}</table></div>`;
+ $('bcbai').innerHTML=!asg.length?'<p class="muted">Chưa có bài.</p>':`<div style="overflow-x:auto"><table><tr><th>Bài</th><th class="c">Hạn</th><th>Đã nộp</th><th class="c">Điểm TB</th><th class="c">Thấp–cao</th><th>Phân bố</th></tr>${asg.map(a=>{const l=LB[a.bai]||{ic:'📄',title:a.bai};const rs=hv.map(h=>get(h.id,a.bai)).filter(Boolean),ps=rs.map(r=>+r.phan_tram);const g=ps.filter(p=>p>=80).length,y=ps.filter(p=>p>=50&&p<80).length,rr=ps.filter(p=>p<50).length;
+  return `<tr><td>${l.ic} ${E(l.title)}</td><td class="c small">${a.han?fmt(a.han):'–'}${a.han&&a.han<today&&rs.length<hv.length?' <span class="pct r">trễ</span>':''}</td><td style="min-width:120px"><b>${rs.length}/${hv.length}</b>${bar(hv.length?rs.length/hv.length*100:0)}</td><td class="c"><b>${ps.length?avg(ps)+'%':'–'}</b></td><td class="c small">${ps.length?Math.min(...ps)+'–'+Math.max(...ps)+'%':'–'}</td><td style="min-width:120px">${ps.length?`<div class="dist">${g?`<i class="g" style="flex:${g}" title="${g} em ≥80%">${g}</i>`:''}${y?`<i class="y" style="flex:${y}" title="${y} em 50–79%">${y}</i>`:''}${rr?`<i class="r" style="flex:${rr}" title="${rr} em <50%">${rr}</i>`:''}</div>`:'<span class="muted small">chưa có bài nộp</span>'}</td></tr>`}).join('')}</table></div>`;
+ const sk={};asg.forEach(a=>{const l=LB[a.bai]||{id:a.bai};const k=skillOf(l);sk[k]=sk[k]||{n:0,ps:[]};sk[k].n++;hv.forEach(h=>{const r=get(h.id,a.bai);if(r)sk[k].ps.push(+r.phan_tram)})});
+ const ks=Object.keys(sk);
+ $('bcsk').innerHTML=!ks.length?'<p class="muted">Chưa có dữ liệu.</p>':`<table><tr><th>Kỹ năng</th><th class="c">Số bài giao</th><th class="c">Lượt nộp</th><th>Điểm TB</th></tr>${ks.map(k=>{const p=avg(sk[k].ps);return `<tr><td><b>${E(k)}</b></td><td class="c">${sk[k].n}</td><td class="c">${sk[k].ps.length}/${sk[k].n*hv.length}</td><td style="min-width:160px">${p==null?'<span class="muted">–</span>':`<b>${p}%</b>${bar(p,p>=80?'g':p>=50?'y':'r')}`}</td></tr>`}).join('')}</table>`;
+}
+$('bcr').onchange=()=>render();
+$('bccsv').onclick=()=>{if(!BC)return;const{c,asg,rows,get}=BC;const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const head=['Học viên','Tên đăng nhập','Đã nộp','Số bài giao','Điểm TB (%)',...asg.map(a=>(LB[a.bai]||{title:a.bai}).title+' (%)')];
+ const lines=rows.map(r=>[r.h.ho_ten,r.h.ten_dn,r.n,asg.length,r.p==null?'':r.p,...asg.map(a=>{const x=get(r.h.id,a.bai);return x?x.phan_tram:''})]);
+ const csv='\ufeff'+[head,...lines].map(l=>l.map(q).join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=u;a.download=`Bao-cao-${c.ten.replace(/[^\w\u00C0-\u1EF9-]+/g,'-')}.csv`;document.body.appendChild(a);a.click();a.remove();};
 function renderTl(){const q=($('tlq').value||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
  const nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
  const list=L.filter(l=>!q||nm(l.skill+' '+l.title+' '+l.sub+' '+l.id).includes(q));
