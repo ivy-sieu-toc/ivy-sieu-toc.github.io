@@ -26,7 +26,7 @@
       catch (e) { box.fail("Chưa gửi được điểm: " + e.message + " Em chụp 📷 Ảnh kết quả gửi cô nhé."); return null; }
     },
     /* Hậu tố lưu bài theo từng học viên (2 em dùng chung máy không bị lẫn bài) */
-    who() { const s = ST.get("hv"); return s && s.id ? "-" + s.id : ""; },
+    who() { const s = ST.get("hv"); return s && s.id ? "-" + s.id : ST.get("gv") ? "-gv" : ""; },
     /* Khoá trang bài: chỉ học viên đã đăng nhập (hoặc giáo viên) mới làm được */
     guard() {
       if (!ST.api() || ST.get("hv") || ST.get("gv") || location.hash === "#ivy-gv-check") return;
