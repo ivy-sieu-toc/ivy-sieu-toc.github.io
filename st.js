@@ -6,7 +6,7 @@
     ROOT,
     api: () => window.ST_API || "",
     get(role) { try { const s = JSON.parse(localStorage.getItem(KEY + (role || "")) || "null"); return s; } catch (e) { return null; } },
-    set(role, s) { try { s ? localStorage.setItem(KEY + (role || ""), JSON.stringify(s)) : localStorage.removeItem(KEY + (role || "")); } catch (e) {} },
+    set(role, s) { try { s ? localStorage.setItem(KEY + (role || ""), JSON.stringify(s)) : localStorage.removeItem(KEY + (role || "")); if (!s && role === "hv") localStorage.removeItem(KEY + "asg"); } catch (e) {} },
     async call(action, data) {
       const url = ST.api();
       if (!url) throw new Error("Web chưa nối máy chủ (config.js chưa có URL).");
@@ -15,6 +15,7 @@
       catch (e) { throw new Error("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."); }
       let j; try { j = await r.json(); } catch (e) { throw new Error("Máy chủ trả lời lạ (" + r.status + ")."); }
       if (!j.ok) throw new Error(j.error || "Lỗi máy chủ");
+      if (action === "hvData" && j.asg) ST.set("asg", { ids: j.asg.map((a) => a.bai), t: Date.now() });
       return j;
     },
     esc: (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
@@ -27,13 +28,37 @@
     },
     /* Hậu tố lưu bài theo từng học viên (2 em dùng chung máy không bị lẫn bài) */
     who() { const s = ST.get("hv"); return s && s.id ? "-" + s.id : ST.get("gv") ? "-gv" : ""; },
-    /* Khoá trang bài: chỉ học viên đã đăng nhập (hoặc giáo viên) mới làm được */
+    /* Mã bài của trang hiện tại, tính từ thư mục gốc web: "tuan-01/vocab", "nghe-transport"… */
+    pageId() {
+      let base = ""; try { base = new URL(ROOT).pathname; } catch (e) {}
+      let p = location.pathname; if (base && p.indexOf(base) === 0) p = p.slice(base.length);
+      return p.replace(/index\.html$/, "").replace(/^\/+|\/+$/g, "");
+    },
+    /* Học viên chỉ vào được bài cô đã giao (trang tuần/khoá mở khi có bài bên trong được giao) */
+    allowed(id, ids) {
+      ids = ids || [];
+      return ids.indexOf(id) >= 0 || ids.some((x) => x.indexOf(id + "/") === 0) || (id === "luyen-tap" && ids.some((x) => /^tuan-/.test(x)));
+    },
+    /* Khoá trang bài: chỉ giáo viên, hoặc học viên được giao bài này, mới mở được */
     guard() {
-      if (!ST.api() || ST.get("hv") || ST.get("gv") || location.hash === "#ivy-gv-check") return;
+      if (ST._guarded) return; ST._guarded = true;
+      if (!ST.api() || ST.get("gv")) return;
+      const id = ST.pageId(); if (!id || /^giao-vien/.test(id)) return;
+      const s = ST.get("hv");
       const d = document.createElement("div");
-      d.style.cssText = "position:fixed;inset:0;z-index:99998;background:rgba(244,243,241,.97);display:grid;place-items:center;padding:20px;font:16px/1.6 system-ui,sans-serif;color:#26262E";
-      d.innerHTML = '<div style="background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:28px;max-width:420px;text-align:center"><div style="font-size:40px">🔒</div><h2 style="margin:6px 0">Bài dành cho học viên IVY Siêu tốc</h2><p style="color:#6A6C78">Em đăng nhập bằng mã lớp, tên đăng nhập và mật khẩu trên phiếu cô phát.</p><a href="' + ROOT + '" style="display:inline-block;background:#BB0000;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 22px">🔑 Đăng nhập</a></div>';
-      document.body.appendChild(d);
+      d.style.cssText = "position:fixed;inset:0;z-index:99998;background:rgba(244,243,241,.98);display:grid;place-items:center;padding:20px;font:16px/1.6 system-ui,sans-serif;color:#26262E";
+      const box = (ic, h, t, btn) => '<div style="background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:28px;max-width:420px;text-align:center"><div style="font-size:40px">' + ic + '</div><h2 style="margin:6px 0">' + h + '</h2><p style="color:#6A6C78">' + t + '</p>' + (btn ? '<a href="' + ROOT + '" style="display:inline-block;background:#BB0000;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 22px">' + btn + '</a>' : '') + '</div>';
+      const lock = (h, t, btn) => { d.innerHTML = box("🔒", h, t, btn); if (!d.parentNode) document.body.appendChild(d); };
+      if (!s) return lock("Bài dành cho học viên IVY Siêu tốc", "Em đăng nhập bằng mã lớp, tên đăng nhập và mật khẩu trên phiếu cô phát.", "🔑 Đăng nhập");
+      const cached = (ST.get("asg") || {}).ids;
+      if (!(cached && ST.allowed(id, cached))) { d.innerHTML = box("⏳", "Đang kiểm tra bài được giao…", "", ""); document.body.appendChild(d); }
+      ST.call("hvData", { token: s.token }).then((j) => {
+        if (ST.allowed(id, j.asg.map((a) => a.bai))) { d.remove(); }
+        else lock("Bài này chưa được giao cho em", "Em chỉ làm được các bài cô đã giao. Xem danh sách bài của em ở trang chủ nhé.", "← Bài cô giao");
+      }).catch((e) => {
+        if (/đăng nhập lại|không còn/.test(e.message)) { ST.set("hv", null); lock("Em đăng nhập lại nhé", "Phiên đăng nhập đã hết hạn.", "🔑 Đăng nhập"); }
+        else if (!(cached && ST.allowed(id, cached))) lock("Chưa kiểm tra được bài", e.message, "← Về trang chủ");
+      });
     },
     /* Điền sẵn tên học viên vào ô tên của trang bài */
     fillName(sel) {
@@ -57,4 +82,9 @@
     };
   }
   window.ST = ST;
+  /* Đáp án (#ivy-gv-check) chỉ dành cho tài khoản giáo viên */
+  if (location.hash === "#ivy-gv-check" && ST.api() && !ST.get("gv")) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  /* Mọi trang bài đều được khoá, kể cả trang chưa gọi ST.guard() */
+  const auto = () => { if (ST.pageId() && !/^giao-vien/.test(ST.pageId())) ST.guard(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else setTimeout(auto, 0);
 })();
