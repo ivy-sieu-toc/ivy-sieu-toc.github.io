@@ -29,3 +29,8 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 - Lịch giao: bộ đề dải đều 13 tuần chủ đề (Task 2 theo tuần của đề; Task 1 lần lượt 2–3 đề/tuần), sinh vào `lessons.js` (nhóm "Luyện thi cuối khóa · Writing · Tuần N") và khối `DV_PLAN` trong `luyen-tap/lt.js` (hiện ở trang tuần + trang Viết của tuần).
 - Mục chung: `luyen-thi/` (Luyện thi cuối khóa: Writing, Speaking, Reading, Listening).
 - Trang đề: đồng hồ 20/40 phút, đếm từ, không cho dán, lưu nháp, nộp → gửi cả bài viết cho cô (xem ở Bảng điểm). Có AI thì thao tác `gradeW` trong `server/Code.gs` chấm 4 tiêu chí (điểm gửi cô = band/9); chưa có AI thì điểm = số từ đạt / số từ tối thiểu.
+
+## Speaking thi thử cuối khóa (`noi-cuoi-khoa/`)
+- Nguồn: Doc "[ST] Bộ test Speaking cuối khoá" (12 topic Part 1, 18 cue card Part 2). Mỗi đề `dNN` = Part 1 (topic mở đầu Work and study / House and home + 1 topic gần cue card, 8 câu) + Part 2 (cue card NN). Không có Part 3 (thi cuối khóa chỉ Part 1 & 2); điểm gộp Part 1 40% + Part 2 60%.
+- Sửa đề / bài mẫu ở `noi-cuoi-khoa/src.js`, chạy `node noi-cuoi-khoa/build.js` (tạo `data.js`, các `dNN/`, `audio.json`, khối "Luyện thi Speaking" trong `lessons.js`). Audio giám khảo `noi-cuoi-khoa/a/` (Kokoro bf_emma) – đổi câu hỏi thì tạo lại file tương ứng trong `audio.json`.
+- Bộ máy `app.js`/`score.js` là bản tổng quát của `noi-work-study/` (đọc tên topic, đường dẫn audio, Part 3 tuỳ chọn từ `MOCK`). Chấm AI dùng chung thao tác `grade`.
