@@ -1,7 +1,7 @@
 /* Tạo de-viet/data.js, de-viet/<mã đề>/index.html, biểu đồ SVG đề luyện thêm và khối "Đề cuối khóa Writing" trong lessons.js.
  * Chạy từ gốc repo: node de-viet/build.js */
 const fs = require("fs"), path = require("path");
-const ROOT = path.join(__dirname, ".."), D = __dirname, V = "1";
+const ROOT = path.join(__dirname, ".."), D = __dirname, V = "2";
 const S = require("./src.js");
 
 const models = {};
@@ -57,7 +57,7 @@ const HEAD = (title, up) => `<!doctype html>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23BB0000%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22Arial%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>IVY</text></svg>">
 <link rel="stylesheet" href="${up}dv.css?v=${V}">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="${up}../"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><a class="tag" href="${up}">✍️ Đề Writing cuối khóa</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="${up}../"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><a class="tag" href="${up}../luyen-thi/">🎯 Luyện thi cuối khóa</a></div></header>
 <main id="app" class="wrap"><p class="msg">Đang tải…</p></main>
 <script src="${up}../config.js?v=20261219b"></script><script src="${up}../st.js?v=20261219b"></script>
 <script src="${up}data.js?v=${V}"></script><script src="${up}dv.js?v=${V}"></script>
@@ -71,7 +71,7 @@ fs.writeFileSync(path.join(D, "index.html"), HEAD("Đề Writing cuối khóa", 
 /* lessons.js */
 const name = (t) => (t.group === "set" ? "Đề " + t.n : "Đề thêm " + t.n) + " · " + t.title;
 const sub = (t) => t.task === 1 ? "Writing Task 1 · 20 phút · ít nhất 150 từ" : `Writing Task 2 · ${t.type} · 40 phút · ít nhất 250 từ`;
-const skill = (t) => t.group === "set" ? "Đề cuối khóa · Writing Task " + t.task : "Đề luyện thêm · Writing (sau bộ đề)";
+const skill = (t) => t.group === "set" ? "Luyện thi cuối khóa · Writing Task " + t.task : "Luyện thi cuối khóa · Writing luyện thêm (sau bộ đề)";
 const lines = tests.map((t) => `  { id: "de-viet/${t.id}", skill: "${skill(t)}", ic: "${t.task === 1 ? "📈" : "📝"}", title: ${JSON.stringify(name(t))}, sub: ${JSON.stringify(sub(t))} },`);
 const LF = path.join(ROOT, "lessons.js");
 let L = fs.readFileSync(LF, "utf8");

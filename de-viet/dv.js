@@ -27,7 +27,7 @@
     const vis = (t) => GV() || !ST.api() || !s || !asg || asg.indexOf("de-viet/" + t.id) >= 0;
     const groups = [["set", 1, "Bộ đề cuối khóa · Writing Task 1", "Biểu đồ có xu hướng · 20 phút · ≥ 150 từ"], ["set", 2, "Bộ đề cuối khóa · Writing Task 2", "Đề theo chủ đề từng tuần · 40 phút · ≥ 250 từ"], ["extra", 1, "Đề luyện thêm · Task 1", "Làm sau khi xong bộ đề"], ["extra", 2, "Đề luyện thêm · Task 2", "Làm sau khi xong bộ đề"]];
     const setAll = T.filter((t) => t.group === "set"), setDone = setAll.filter((t) => (load(t.id) || {}).done).length;
-    let h = `<section class="hero"><p class="kick">IVY Siêu tốc · Luyện đề</p><h1>Đề Writing cuối khóa</h1>
+    let h = `<section class="hero"><p class="kick"><a href="../luyen-thi/${location.hash}">Luyện thi cuối khóa</a> · Writing</p><h1>Luyện đề Writing</h1>
 <p class="msg">Làm hết bộ đề cuối khóa trước (${setDone}/${setAll.length} đề đã nộp), sau đó luyện thêm các đề ở cuối trang. Mỗi đề có đồng hồ đếm giờ như thi thật, đếm từ, tự kiểm tra và bài mẫu/gợi ý sau khi nộp.</p></section>`;
     for (const [g, task, name, note] of groups) {
       const ls = T.filter((t) => t.group === g && t.task === task && vis(t));
