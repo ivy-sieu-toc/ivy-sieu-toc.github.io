@@ -11,6 +11,16 @@
     viet: { ic: "✍️", vi: "Viết", en: "Writing" }
   };
   const ORDER = ["vocab", "grammar", "nghe", "doc", "noi", "viet"];
+  /* bài lẻ (thư mục riêng ở gốc site) gắn vào tuần có topic + dạng bài tương ứng */
+  const EXTRA = {
+    5: [{ id: "nghe-job-details", sk: "nghe", ic: "💼", t: "Job Details", s: "Cambridge 18 · Test 4 · Part 1 · Notes + chép chính tả" },
+        { id: "noi-work-study", sk: "noi", ic: "🎙️", t: "Speaking Mock Test · Work & Study", s: "Thi thử Part 1–2–3 · ghi âm, bấm giờ" }],
+    9: [{ id: "nghe-transport", sk: "nghe", ic: "🚌", t: "Transport Survey", s: "Part 1 · Form completion + chép chính tả" }],
+    14: [{ id: "doc-here-today", sk: "doc", ic: "🧊", t: "Here today, gone tomorrow", s: "Complete IELTS 4–5 · Unit 8 · TFNG + Matching" }]
+  };
+  const extraHtml = (W, sk, up) => { const L = (EXTRA[W.n] || []).filter((x) => !sk || x.sk === sk); if (!L.length) return "";
+    const gv = GV() ? "#ivy-gv-check" : "";
+    return `<div class="card goal"><h2>Bài luyện thêm cùng chủ đề</h2><ul>${L.map((x) => `<li>${x.ic} <a href="${up}${x.id}/${gv}"><b>${E(x.t)}</b></a>${sk ? "" : ` <span class="msg">(${SK[x.sk].vi})</span>`} – ${E(x.s)}</li>`).join("")}</ul></div>`; };
   const E = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
   const GV = () => location.hash === "#ivy-gv-check";
@@ -58,6 +68,7 @@
       let st = ""; try { const d = JSON.parse(localStorage.getItem(key(W, k)) || "null"); if (d && d.done) st = `✓ Đã nộp · ${d.res.dung}/${d.res.tong}`; } catch (e) {}
       return `<a class="sk" href="${k}/${gv}"><span class="ic">${SK[k].ic}</span><b>${SK[k].en} – ${SK[k].vi}</b><small>${E(W[k].sub || "")}</small>${st ? `<div class="st">${st}</div>` : ""}</a>`;
     }).join("")}</div>
+${extraHtml(W, null, "../")}
 <p class="msg" style="margin-top:16px">Gợi ý thứ tự: Từ vựng → Ngữ pháp → Nghe → Đọc → Nói → Viết. Mỗi bài nộp 1 lần, điểm tự gửi cho cô.</p>`;
   }
   const key = (W, skill) => "ivyst-lt-w" + pad(W.n) + "-" + skill + who();
@@ -72,7 +83,7 @@
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
 
     function build() {
-    let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>
+    let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>${extraHtml(W, skill, "../../")}
 <div class="card who"><label for="name">Họ và tên</label><input class="name" id="name" type="text" autocomplete="name" placeholder="Nhập họ tên"><span class="msg">Làm xong bấm <b>Nộp bài</b> ở cuối trang (nộp 1 lần).</span></div>
 <div class="score" id="score"></div>`;
     const body = secs.map((sec, i) => renderSec(sec, "s" + i)).join("");
