@@ -149,6 +149,15 @@ window.LT_WEEK = {
           "Sarah spends her day [[answering emails]], attending meetings, and completing tasks. Right now, she is typing an email to her colleague about a project [[deadline]].",
           "Tom works as a freelance [[graphic designer]]. He has created numerous [[designs]] for various clients over the years, and his creativity has been highly [[appreciated]].",
           "Both Sarah and Tom find joy and [[purpose]] in their daily activities."
+        ] },
+      { type: "gap", title: "D. Text 2: My daily life, Lucy and Jack", inst: "Nghe và điền <b>NO MORE THAN TWO WORDS</b>.", audio: "../a/text2.mp3", voice: "bf_emma",
+        paras: [
+          "Every day, people all over the world stick to routines to keep their lives organized. Let's take a glimpse into Lucy and Jack's [[daily routines|routines]].",
+          "Lucy's mornings kick off at 7:00 AM sharp. She wakes up to the sound of her alarm clock and quickly gets out of bed. After [[brushing]] her teeth and washing her face, she heads to the kitchen to prepare a [[hearty breakfast]]. Right now, she is frying eggs and toasting bread while waiting for her coffee. She loves starting her day with a [[nutritious meal]]. Lucy has maintained this routine for years, which has helped her stay energized throughout the day.",
+          "Meanwhile, Jack prefers a more leisurely start to his day. He usually wakes up around 8:00 AM and spends a few minutes scrolling through his [[phone]] in bed. Currently, he is checking his emails to see if there are any [[urgent messages]]. After that, he heads to the kitchen to make himself a cup of [[tea]]. He enjoys the tranquility of the morning before diving into his day. Jack has enjoyed these [[peaceful mornings]] since he started his job.",
+          "Lucy works as a teacher at a local school. Her workday starts at 9:00 AM and ends at 3:00 PM. She spends her days teaching classes, marking students' homework, and preparing [[lesson plans]]. Right now, she is teaching her students about the importance of [[recycling]]. Lucy has inspired many students to adopt eco-friendly [[habits]] through her lessons.",
+          "Jack works in an office as a [[marketing assistant]]. His work hours are from 9:00 AM to 5:00 PM. He spends his days attending meetings, analyzing data, and brainstorming marketing strategies. At the moment, he is busy working with the latest sales figures. Jack has [[contributed to]] several successful marketing campaigns during his tenure at the [[company]].",
+          "Despite their different routines, both Lucy and Jack find fulfillment in their daily activities. They discovered that sticking to routines has brought a sense of organization and [[satisfaction]] to their lives."
         ] }
     ]
   },
