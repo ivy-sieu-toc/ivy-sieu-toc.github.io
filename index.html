@@ -12,64 +12,140 @@
 <link rel="stylesheet" href="st.css?v=20261218b">
 <style>
 header.hero{background:var(--red);color:#fff}
-header.hero .wrap{padding-top:22px;padding-bottom:22px}
+header.hero .wrap{padding-top:18px;padding-bottom:20px}
+.hrow{display:flex;align-items:center;gap:12px}
 header.hero .logo .box{font-size:30px;padding:7px 8px 7px 14px}header.hero .logo .name{font-size:32px}
 .slogan{margin:12px 0 2px;font-weight:800;font-size:13px;letter-spacing:.18em}
 .sub{margin:0;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.acc{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.acc .hi{font-weight:700}
+.acc{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.acc .hi{font-weight:700;font-size:14px;line-height:1.25;text-align:right}
+.acc .hi small{display:block;font-weight:500;opacity:.85;font-size:12.5px}
+/* chuông */
+.bellw{position:relative}
+.bell{position:relative;border:0;background:rgba(255,255,255,.16);color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.bell:hover{background:rgba(255,255,255,.28)}
+.bell .n{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#FFD23F;color:#5a0000;font-size:11.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--red)}
+.bell.ring{animation:ring 1.2s ease 2}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}}
+.pop{position:absolute;right:0;top:50px;width:340px;max-width:calc(100vw - 30px);background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 14px 40px rgba(20,20,30,.22);z-index:40;overflow:hidden}
+.pop[hidden]{display:none}
+.pop h4{margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.pop .pl{max-height:60vh;overflow:auto}
+.pop a,.pop .e{display:flex;gap:10px;padding:11px 16px;text-decoration:none;color:inherit;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.pop a:first-child{border-top:0}.pop a:hover{background:#fff6f6}
+.pop a.new{background:#fffbe9}
+.pop a b{display:block}.pop a small{color:var(--muted);font-size:12.5px}
+.pop .dot{flex:none;width:8px;height:8px;border-radius:50%;background:transparent;margin-top:6px}.pop a.new .dot{background:var(--red)}
+.pop .e{color:var(--muted)}
+/* tab ngang */
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:0;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--muted);padding:14px 14px 12px;border-bottom:3px solid transparent;cursor:pointer;display:flex;gap:7px;align-items:center;white-space:nowrap}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.on{color:var(--red);border-bottom-color:var(--red)}
+nav.tabs .c{background:var(--red);color:#fff;border-radius:999px;font-size:11.5px;padding:1px 8px}
 .hint{margin:0 0 4px;color:var(--muted);font-size:14.5px}
-h2{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:24px 0 10px}
+h2{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:20px 0 10px}
+main section>h2:first-child{margin-top:0}
 .list{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(38,38,46,.06);overflow:hidden}
-.item{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:inherit;border-top:1px solid var(--line);transition:background .15s}
+.item{display:flex;align-items:center;gap:14px;padding:13px 18px;text-decoration:none;color:inherit;border-top:1px solid var(--line);transition:background .15s}
 .item:first-child{border-top:0}
-.item:hover{background:#fff6f6}
-.item b{display:block;font-size:16px;line-height:1.3}
+a.item:hover{background:#fff6f6}
+.item b{display:block;font-size:15.5px;line-height:1.3}
 .item small{color:var(--muted);font-size:13px}
-.item .go{margin-left:auto;flex:none;font-weight:700;font-size:14px;color:#fff;background:var(--red);border-radius:999px;padding:6px 14px}
-.item .tag{margin-left:auto;flex:none;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
-.tag.ok{background:#e2f7ea;color:#0d7a44}.tag.todo{background:#fff4d6;color:#8a5a00}.tag.late{background:#ffe4e4;color:#b40000}
+.item .go{margin-left:auto;flex:none;font-weight:700;font-size:13.5px;color:#fff;background:var(--red);border-radius:999px;padding:5px 14px}
+.item .tag{margin-left:auto;flex:none;font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.tag.ok{background:#e2f7ea;color:#0d7a44}.tag.todo{background:#fff4d6;color:#8a5a00}.tag.late{background:#ffe4e4;color:#b40000}.tag.lock{background:#f1efed;color:#8b8a90}
+.item.locked{opacity:.62}.item.locked .ic{filter:grayscale(1)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.stats div{background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 16px rgba(38,38,46,.05);font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:22px;color:var(--ink);line-height:1.2}
+/* tuần */
+.wk{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(38,38,46,.05);margin:0 0 10px;overflow:hidden}
+.wk summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer}
+.wk summary::-webkit-details-marker{display:none}
+.wk .num{flex:none;width:46px;height:46px;border-radius:13px;color:#fff;display:grid;place-items:center;font-size:22px;position:relative}
+.wk .num i{position:absolute;bottom:-5px;right:-5px;background:#fff;color:var(--ink);font-style:normal;font-weight:800;font-size:11px;border-radius:999px;padding:0 6px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.wk b{display:block;font-size:15.5px;line-height:1.3}.wk small{color:var(--muted);font-size:13px}
+.wk .cnt{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:var(--muted);text-align:right}
+.wk .cnt em{font-style:normal;color:#0d7a44}
+.wk summary:after{content:"▾";color:var(--muted);margin-left:6px;transition:transform .2s}
+.wk[open] summary:after{transform:rotate(180deg)}
+.wk .body{border-top:1px solid var(--line)}
+.wk .body .item{padding-left:22px}
+.wk.rev summary{cursor:default}.wk.rev summary:after{content:""}
+.wk.rev .num{background:#d9d4cf}
+/* luyện thi */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.skc{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(38,38,46,.06);padding:16px 18px;display:flex;flex-direction:column}
+.skc h3{display:flex;gap:10px;align-items:center;font-size:18px;margin:0 0 4px}
+.skc h3 .ic{width:38px;height:38px;font-size:19px}
+.skc ul{padding-left:18px;margin:6px 0 10px;font-size:14px;color:var(--muted)}
+.skc .soon{margin-top:auto;font-weight:700;font-size:13.5px;color:#8a5a00;background:#fff4d6;border-radius:999px;padding:4px 12px;align-self:flex-start}
+.skc .meta{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--ink)}
+.grp{margin-top:14px}
+.grp details{background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(38,38,46,.05);margin:0 0 8px;overflow:hidden}
+.grp summary{padding:11px 16px;font-weight:700;cursor:pointer;font-size:14.5px}
+.grp summary small{color:var(--muted);font-weight:500;margin-left:6px}
+.grp .item{border-top:1px solid var(--line)}
 .gv{display:none}body.gvm .gv{display:block}
 .note{font-size:13px;color:var(--muted);margin:8px 2px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 footer a{color:var(--muted)}
-@media(max-width:520px){.item .go{display:none}header.hero .logo .box{font-size:24px;padding:6px 6px 6px 11px}header.hero .logo .name{font-size:26px}}
+@media(max-width:560px){.item .go{display:none}header.hero .logo .box{font-size:22px;padding:6px 6px 6px 11px}header.hero .logo .name{font-size:23px}.acc .hi{display:none}nav.tabs button{font-size:13px;padding:13px 7px 11px;gap:4px}.wk .cnt{display:none}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
- <div class="logo"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></div>
+ <div class="hrow">
+  <div class="logo"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></div>
+  <div class="acc" id="acc"></div>
+ </div>
  <p class="slogan">FOLLOW LEADERS, LEAD THE FUTURE!</p>
  <p class="sub">Luyện IELTS 4 kỹ năng · Listening · Reading · Writing · Speaking</p>
- <div class="acc" id="acc"></div>
 </div></header>
+
+<nav class="tabs"><div class="wrap">
+ <button data-t="todo">📌 Bài cần làm <span class="c" id="tc" hidden></span></button>
+ <button data-t="week">📅 Luyện tập theo tuần</button>
+ <button data-t="exam">🎯 Luyện thi cuối khóa</button>
+</div></nav>
+
 <main class="wrap">
- <section id="lock" class="card narrow" style="text-align:center" hidden>
-  <div style="font-size:40px">🔒</div>
-  <h1>IVY Siêu tốc – dành riêng cho học viên IVY</h1>
-  <p class="muted">Bài học chỉ mở cho tài khoản cô giáo cấp. Em đăng nhập bằng <b>mã lớp</b>, <b>tên đăng nhập</b> và <b>mật khẩu</b> trên phiếu cô phát.</p>
-  <button class="btn" id="li2">🔑 Đăng nhập</button>
-  <p class="small muted">Chưa có tài khoản? Em liên hệ cô giáo IVY để được cấp.</p>
- </section>
-
- <section id="mine" hidden>
-  <h2>Bài cô giao</h2>
-  <div class="list" id="mylist"></div>
-  <p class="hint" style="margin-top:12px">Làm xong bấm <b>Nộp bài</b> (chỉ 1 lần), điểm tự gửi cho cô.</p>
- </section>
-
- <div id="all"></div>
-
- <section class="gv">
-  <h2>Giáo viên</h2>
-  <div class="list">
-   <a class="item" href="luyen-tap/#ivy-gv-check"><span class="ic">📅</span><div><b>Luyện tập 14 tuần</b><small>Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết theo từng tuần</small></div><span class="go">Mở</span></a>
-   <a class="item" href="luyen-thi/#ivy-gv-check"><span class="ic">🎯</span><div><b>Luyện thi cuối khóa</b><small>Bộ đề thi lên lớp: Writing (Task 1 + Task 2), Speaking, Reading, Listening</small></div><span class="go">Mở</span></a>
-   <a class="item" href="giao-vien/"><span class="ic">👩‍🏫</span><div><b>Trang giáo viên</b><small>Lớp, tài khoản học viên, giao bài, bảng điểm</small></div><span class="go">Mở</span></a>
-   <a class="item" href="https://claude.ai/artifact/FLGsAa1SkScPqtpygxdXVb" target="_blank" rel="noopener"><span class="ic">🐋</span><div><b>Manatees – slide</b><small>W3L2 Endangered animals</small></div><span class="go">Mở ↗</span></a>
-   <a class="item" href="https://claude.ai/artifact/UAhdRch7k1RmwuVThc3YWt" target="_blank" rel="noopener"><span class="ic">📝</span><div><b>Giáo án 90 phút – Manatees</b><small>W3L2</small></div><span class="go">Mở ↗</span></a>
+ <section id="p-todo" hidden>
+  <div id="lock" class="card narrow" style="text-align:center;margin-top:6px" hidden>
+   <div style="font-size:40px">🔒</div>
+   <h1>Dành riêng cho học viên IVY</h1>
+   <p class="muted">Em đăng nhập bằng <b>mã lớp</b>, <b>tên đăng nhập</b> và <b>mật khẩu</b> trên phiếu cô phát. Bài cô giao sẽ hiện ở đây.</p>
+   <button class="btn" id="li2">🔑 Đăng nhập</button>
+   <p class="small muted">Chưa có tài khoản? Em liên hệ cô giáo IVY để được cấp.</p>
   </div>
-  <p class="note">Xem đáp án: thêm <code>#ivy-gv-check</code> vào cuối link bài.</p>
+  <div id="mine" hidden>
+   <div class="stats" id="stats"></div>
+   <div class="list" id="mylist"></div>
+   <p class="hint" style="margin-top:12px">Làm xong bấm <b>Nộp bài</b> (chỉ 1 lần), điểm tự gửi cho cô.</p>
+  </div>
+  <div id="gvbox" hidden>
+   <p class="hint">Bạn đang xem bằng tài khoản giáo viên: mọi bài đều mở. Học viên chỉ thấy bài cô giao ở mục này.</p>
+   <div class="list">
+    <a class="item" href="giao-vien/"><span class="ic">👩‍🏫</span><div><b>Trang giáo viên</b><small>Lớp, tài khoản học viên, giao bài, bảng điểm, báo cáo</small></div><span class="go">Mở</span></a>
+    <a class="item" href="https://claude.ai/artifact/FLGsAa1SkScPqtpygxdXVb" target="_blank" rel="noopener"><span class="ic">🐋</span><div><b>Manatees – slide</b><small>W3L2 Endangered animals</small></div><span class="go">Mở ↗</span></a>
+    <a class="item" href="https://claude.ai/artifact/UAhdRch7k1RmwuVThc3YWt" target="_blank" rel="noopener"><span class="ic">📝</span><div><b>Giáo án 90 phút – Manatees</b><small>W3L2</small></div><span class="go">Mở ↗</span></a>
+   </div>
+   <p class="note">Xem đáp án: thêm <code>#ivy-gv-check</code> vào cuối link bài.</p>
+  </div>
+ </section>
+
+ <section id="p-week" hidden>
+  <p class="hint" id="wkhint" style="margin-bottom:12px"></p>
+  <div id="weeks"></div>
+ </section>
+
+ <section id="p-exam" hidden>
+  <p class="hint" style="margin-bottom:12px">Bộ đề thi lên lớp theo 13 chủ đề của khoá, đủ 4 kỹ năng.</p>
+  <div class="sk" id="sk"></div>
+  <div class="grp" id="grp"></div>
  </section>
 </main>
 <footer>IVY Siêu tốc · <a href="giao-vien/">Giáo viên</a></footer>
@@ -84,36 +160,108 @@ footer a{color:var(--muted)}
  </form>
 </div></div>
 
-<script src="config.js?v=20261218b"></script><script src="lessons.js?v=20261219y"></script><script src="st.js?v=20261219b"></script>
+<script src="config.js?v=20261218b"></script><script src="lessons.js?v=20261219y"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261219b"></script>
 <script>
-const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l]));
+const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),W=window.LT_WEEKS||[];
+/* bài lẻ gắn theo tuần (giống luyen-tap/lt.js) */
+const EXTRA={5:['nghe-job-details','noi-work-study'],9:['nghe-transport'],14:['doc-here-today']};
 const GV=()=>location.hash==='#ivy-gv-check'||!!ST.get('gv'),href=id=>id+'/'+(location.hash==='#ivy-gv-check'?'#ivy-gv-check':'');
-function renderAll(on){const sk=[...new Set(L.map(l=>l.skill))];
- $('all').innerHTML=!on?'':sk.map(s=>`<h2>${E(s)}</h2><div class="list">${L.filter(l=>l.skill===s).map(l=>`<a class="item" href="${href(l.id)}"><span class="ic">${l.ic}</span><div><b>${E(l.title)}</b><small>${E(l.sub)}</small></div><span class="go">${GV()?'Xem':'Làm bài'}</span></a>`).join('')}</div>`).join('');
- document.body.classList.toggle('gvm',GV())}
-function view(){const s=ST.get('hv'),api=!!ST.api(),gv=GV();
- $('lock').hidden=!(api&&!s&&!gv);
- $('mine').hidden=!(api&&s);
- renderAll(!api||gv);
- renderAcc();if(api&&s)loadMine();}
-addEventListener('hashchange',view);
+const today=()=>new Date().toISOString().slice(0,10),dmy=d=>String(d||'').slice(0,10).split('-').reverse().join('/');
+let ASG=null; /* danh sách bài cô giao (null = chưa tải) */
+const mode=()=>!ST.api()||GV()?'open':ST.get('hv')?'hv':'anon';
+const asgOf=id=>(ASG||[]).find(a=>a.bai===id);
+
+function status(a){if(a.kq)return`<span class="tag ok">✓ ${E(a.kq.dung)}/${E(a.kq.tong)}</span>`;
+ return a.han&&a.han<today()?'<span class="tag late">Quá hạn</span>':'<span class="tag todo">Chưa làm</span>'}
+/* 1 dòng bài: mở nếu là GV/không có máy chủ/đã được giao; còn lại khoá */
+function row(l){const m=mode(),a=asgOf(l.id);
+ const inner=`<span class="ic">${l.ic}</span><div><b>${E(l.title)}</b><small>${E(l.sub||'')}${a&&a.han?' · Hạn '+dmy(a.han):''}</small></div>`;
+ if(m==='open')return`<a class="item" href="${href(l.id)}">${inner}<span class="go">${GV()?'Xem':'Làm bài'}</span></a>`;
+ if(a)return`<a class="item" href="${href(l.id)}">${inner}${status(a)}</a>`;
+ return`<div class="item locked" title="Cô chưa giao bài này">${inner}<span class="tag lock">🔒 ${m==='anon'?'Đăng nhập':'Chưa giao'}</span></div>`}
+
+/* ---- Tab ---- */
+function setTab(t){localStorage.setItem('ivyst-tab',t);
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ ['todo','week','exam'].forEach(x=>$('p-'+x).hidden=x!==t)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+
+/* ---- Bài cần làm ---- */
+function renderTodo(){const m=mode();
+ $('lock').hidden=m!=='anon';$('mine').hidden=m!=='hv';$('gvbox').hidden=!GV();
+ document.body.classList.toggle('gvm',GV());
+ if(m!=='hv'){$('tc').hidden=true;return}
+ if(!ASG){$('mylist').innerHTML='<div class="item"><span class="muted">Đang tải…</span></div>';$('stats').innerHTML='';return}
+ const t=today(),done=ASG.filter(a=>a.kq),late=ASG.filter(a=>!a.kq&&a.han&&a.han<t),todo=ASG.filter(a=>!a.kq);
+ $('tc').hidden=!todo.length;$('tc').textContent=todo.length;
+ $('stats').innerHTML=ASG.length?`<div><b>${todo.length}</b>Cần làm</div><div><b>${done.length}</b>Đã nộp</div>${late.length?`<div><b style="color:#b40000">${late.length}</b>Quá hạn</div>`:''}`:'';
+ /* chưa làm lên trước (hạn gần trước), đã nộp xuống cuối */
+ const s=[...ASG].sort((a,b)=>(!!a.kq-!!b.kq)||String(a.han||'9').localeCompare(String(b.han||'9'))||String(b.ngay_giao||'').localeCompare(String(a.ngay_giao||'')));
+ $('mylist').innerHTML=s.length?s.map(a=>{const l=LB[a.bai]||{ic:'📄',title:a.bai,skill:''};
+  return`<a class="item" href="${href(a.bai)}"><span class="ic">${l.ic}</span><div><b>${E(l.title)}</b><small>${E(l.skill||'')}${a.han?' · Hạn '+dmy(a.han):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${status(a)}</a>`}).join('')
+  :'<div class="item"><span class="muted">Cô chưa giao bài nào. Khi cô giao, bài sẽ hiện ở đây và chuông 🔔 sẽ báo.</span></div>'}
+
+/* ---- Luyện tập theo tuần ---- */
+function renderWeeks(){const m=mode();
+ $('wkhint').innerHTML=m==='open'?'Khoá 16 tuần: mỗi tuần 1 chủ đề với Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết.'
+  :m==='hv'?'Khoá 16 tuần. Bài cô đã giao mở được ngay; bài có 🔒 cô sẽ mở khi giao.':'Khoá 16 tuần. Em đăng nhập để làm bài cô giao.';
+ const open=[...document.querySelectorAll('.wk[open]')].map(d=>d.dataset.n);
+ $('weeks').innerHTML=W.map(w=>{
+  if(w.review||!w.ready)return`<div class="wk rev"><summary><span class="num">📝<i>${w.n}</i></span><div><b>Tuần ${w.n} · ${E(w.topic)}</b><small>${E(w.sub||'')}</small></div></summary></div>`;
+  const p='tuan-'+String(w.n).padStart(2,'0')+'/',ls=L.filter(l=>l.id.startsWith(p)).concat((EXTRA[w.n]||[]).map(id=>LB[id]).filter(Boolean));
+  const g=ls.filter(l=>asgOf(l.id)).length,d=ls.filter(l=>(asgOf(l.id)||{}).kq).length;
+  const cnt=m==='hv'?(g?`${g}/${ls.length} bài đã giao${d?`<br><em>✓ ${d} đã nộp</em>`:''}`:'Chưa giao'):`${ls.length} bài`;
+  return`<details class="wk" data-n="${w.n}"${open.includes(String(w.n))?' open':''}><summary><span class="num" style="background:${w.color||'#888'}">${w.ic||'📘'}<i>${w.n}</i></span><div><b>Tuần ${w.n} · ${E(w.topic)}</b><small>${E(w.grammar||'')}</small></div><span class="cnt">${cnt}</span></summary><div class="body">${ls.map(row).join('')}</div></details>`}).join('')}
+
+/* ---- Luyện thi cuối khóa (4KN) ---- */
+const SKS=[{k:'Writing',ic:'✍️',d:['Task 1: Chart with time (biểu đồ có xu hướng)','Task 2: Opinion · Problem – Cause – Solution · Advantages – Disadvantages']},
+ {k:'Speaking',ic:'🗣️',d:['Part 1 & Part 2','Bộ test Speaking cuối khoá']},
+ {k:'Reading',ic:'📖',d:['Gap-fill (table / chart / note / summary)','Multiple choice · Y/N/NG · T/F/NG','Matching headings · features · information']},
+ {k:'Listening',ic:'🎧',d:['Form / table / note completion','Matching (names)','Multiple choice']}];
+const EXP='Luyện thi cuối khóa · ';
+function renderExam(){const m=mode(),ex=L.filter(l=>l.skill.startsWith(EXP));
+ $('sk').innerHTML=SKS.map(s=>{const ls=ex.filter(l=>l.skill.slice(EXP.length).startsWith(s.k)),g=ls.filter(l=>asgOf(l.id)).length;
+  return`<div class="skc"><h3><span class="ic">${s.ic}</span>${s.k}</h3><ul>${s.d.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${ls.length?`<span class="meta">${ls.length} đề${m==='hv'?` · ${g} đề cô đã giao`:''}</span>`:'<span class="soon">Đang soạn</span>'}</div>`}).join('');
+ const groups=[...new Set(ex.map(l=>l.skill))],op=[...document.querySelectorAll('#grp details[open]')].map(d=>d.dataset.g);
+ $('grp').innerHTML=groups.length?'<h2>Danh sách đề</h2>'+groups.map(g=>{const ls=ex.filter(l=>l.skill===g),n=ls.filter(l=>asgOf(l.id)).length;
+  return`<details data-g="${E(g)}"${op.includes(g)?' open':''}><summary>${E(g.slice(EXP.length))}<small>${ls.length} đề${m==='hv'&&n?` · ${n} đã giao`:''}</small></summary>${ls.map(row).join('')}</details>`}).join(''):''}
+
+/* ---- Chuông thông báo ---- */
+const seenKey=()=>'ivyst-seen-'+((ST.get('hv')||{}).id||'');
+const seen=()=>{try{return JSON.parse(localStorage.getItem(seenKey()))||[]}catch(e){return[]}};
+function renderBell(ring){const b=$('bell');if(!b)return;const sn=seen(),nw=(ASG||[]).filter(a=>!sn.includes(a.bai));
+ b.innerHTML='🔔'+(nw.length?`<span class="n">${nw.length}</span>`:'');b.title=nw.length?nw.length+' bài mới cô giao':'Thông báo';
+ if(ring&&nw.length){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
+ const s=[...(ASG||[])].sort((x,y)=>String(y.ngay_giao||'').localeCompare(String(x.ngay_giao||'')));
+ $('pl').innerHTML=s.length?s.map(a=>{const l=LB[a.bai]||{ic:'📄',title:a.bai};const n=!sn.includes(a.bai);
+  return`<a href="${href(a.bai)}" class="${n?'new':''}"><span class="dot"></span><span>${l.ic}</span><span><b>${E(l.title)}</b><small>${n?'Mới · ':''}Cô giao ${a.ngay_giao?dmy(a.ngay_giao):''}${a.han?' · Hạn '+dmy(a.han):''}${a.kq?' · ✓ Đã nộp':''}</small></span></a>`}).join('')
+  :'<div class="e">Chưa có thông báo. Khi cô giao bài, bài sẽ hiện ở đây.</div>'}
+function toggleBell(e){e.stopPropagation();const p=$('pop');p.hidden=!p.hidden;
+ if(!p.hidden&&ASG){localStorage.setItem(seenKey(),JSON.stringify(ASG.map(a=>a.bai)));$('bell').innerHTML='🔔'}
+ if(p.hidden)renderBell()}
+document.addEventListener('click',e=>{const p=$('pop');if(p&&!p.hidden&&!e.target.closest('.bellw')){p.hidden=true;renderBell()}});
+
+/* ---- Tài khoản ---- */
 function renderAcc(){const s=ST.get('hv'),g=ST.get('gv');
- $('acc').innerHTML=!ST.api()?'':s?`<span class="hi">👋 ${E(s.ho_ten)}</span><span class="small" style="opacity:.85">${E(s.lop||'')}</span><button class="btn white sm" id="lo">Đăng xuất</button>`
-  :g?''
-  :`<button class="btn white sm" id="li">🔑 Đăng nhập / Vào lớp</button>`;
+ $('acc').innerHTML=!ST.api()||g?'':s?`<span class="hi">👋 ${E(s.ho_ten)}<small>${E(s.lop||'')}</small></span><div class="bellw"><button class="bell" id="bell" aria-label="Thông báo">🔔</button><div class="pop" id="pop" hidden><h4>🔔 Bài cô giao<small class="muted" style="font-weight:500">mới nhất ở trên</small></h4><div class="pl" id="pl"></div></div></div><button class="btn white sm" id="lo">Thoát</button>`
+  :`<button class="btn white sm" id="li">🔑 Đăng nhập</button>`;
  if($('li'))$('li').onclick=openLogin;
- if($('lo'))$('lo').onclick=()=>{ST.set('hv',null);view()};}
+ if($('bell')){$('bell').onclick=toggleBell;renderBell()}
+ if($('lo'))$('lo').onclick=()=>{ST.set('hv',null);ASG=null;view()};}
+
+function renderAll(){renderTodo();renderWeeks();renderExam()}
+function view(){renderAcc();renderAll();
+ const saved=localStorage.getItem('ivyst-tab');setTab(['todo','week','exam'].includes(saved)?saved:(mode()==='open'?'week':'todo'));
+ if(mode()==='hv')loadMine()}
+addEventListener('hashchange',view);
 function openLogin(){$('mod').hidden=false;$('lc').focus()}
 $('li2').onclick=openLogin;
-async function loadMine(){const s=ST.get('hv');$('mylist').innerHTML='<div class="item"><span class="muted">Đang tải…</span></div>';
- try{const j=await ST.call('hvData',{token:s.token});
-  const today=new Date().toISOString().slice(0,10);
-  $('mylist').innerHTML=j.asg.length?j.asg.map(a=>{const l=LB[a.bai]||{ic:'📄',title:a.bai,sub:''};const late=!a.kq&&a.han&&a.han<today;
-   return `<a class="item" href="${href(a.bai)}"><span class="ic">${l.ic}</span><div><b>${E(l.title)}</b><small>${E(l.skill||'')}${a.han?' · Hạn '+a.han.split('-').reverse().join('/'):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${a.kq?`<span class="tag ok">✓ ${E(a.kq.dung)}/${E(a.kq.tong)}</span>`:late?'<span class="tag late">Quá hạn</span>':'<span class="tag todo">Chưa làm</span>'}</a>`}).join(''):'<div class="item"><span class="muted">Cô chưa giao bài nào. Khi cô giao, bài sẽ hiện ở đây.</span></div>';
- }catch(e){if(/đăng nhập lại|không còn/.test(e.message)){ST.set('hv',null);view();return}$('mylist').innerHTML=`<div class="item err">${E(e.message)}</div>`}}
+async function loadMine(){const s=ST.get('hv');
+ try{const j=await ST.call('hvData',{token:s.token});ASG=j.asg||[];renderAll();renderBell(true)}
+ catch(e){if(/đăng nhập lại|không còn/.test(e.message)){ST.set('hv',null);ASG=null;view();return}$('mylist').innerHTML=`<div class="item err">${E(e.message)}</div>`}}
 $('mx').onclick=()=>$('mod').hidden=true;$('mod').onclick=e=>{if(e.target.id==='mod')$('mod').hidden=true};
 $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';const b=e.target.querySelector('button');b.disabled=true;
- try{const j=await ST.call('hvLogin',{ma_lop:$('lc').value,ten_dn:$('lu').value,mat_khau:$('lp').value});ST.set('hv',{token:j.token,id:j.id,ho_ten:j.ho_ten,lop:j.lop});$('mod').hidden=true;view()}
+ try{const j=await ST.call('hvLogin',{ma_lop:$('lc').value,ten_dn:$('lu').value,mat_khau:$('lp').value});ST.set('hv',{token:j.token,id:j.id,ho_ten:j.ho_ten,lop:j.lop});$('mod').hidden=true;localStorage.setItem('ivyst-tab','todo');view()}
  catch(x){$('le').textContent=x.message}b.disabled=false};
 view();
 </script>
