@@ -229,7 +229,7 @@ function renderExam(){const m=mode(),ex=L.filter(l=>l.skill.startsWith(EXP));
 /* ---- Chuông thông báo ---- */
 const seenKey=()=>'ivyst-seen-'+((ST.get('hv')||{}).id||'');
 const seen=()=>{try{return JSON.parse(localStorage.getItem(seenKey()))||[]}catch(e){return[]}};
-function renderBell(ring){const b=$('bell');if(!b)return;const sn=seen(),nw=(ASG||[]).filter(a=>!sn.includes(a.bai));
+function renderBell(ring){const b=$('bell');if(!b||!$('pl')||!ST.get('hv'))return;const sn=seen(),nw=(ASG||[]).filter(a=>!sn.includes(a.bai));
  b.innerHTML='🔔'+(nw.length?`<span class="n">${nw.length}</span>`:'');b.title=nw.length?nw.length+' bài mới cô giao':'Thông báo';
  if(ring&&nw.length){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
  const s=[...(ASG||[])].sort((x,y)=>String(y.ngay_giao||'').localeCompare(String(x.ngay_giao||'')));
@@ -243,10 +243,10 @@ document.addEventListener('click',e=>{const p=$('pop');if(p&&!p.hidden&&!e.targe
 
 /* ---- Tài khoản ---- */
 function renderAcc(){const s=ST.get('hv'),g=ST.get('gv');
- $('acc').innerHTML=!ST.api()||g?'':s?`<span class="hi">👋 ${E(s.ho_ten)}<small>${E(s.lop||'')}</small></span><div class="bellw"><button class="bell" id="bell" aria-label="Thông báo">🔔</button><div class="pop" id="pop" hidden><h4>🔔 Bài cô giao<small class="muted" style="font-weight:500">mới nhất ở trên</small></h4><div class="pl" id="pl"></div></div></div><button class="btn white sm" id="lo">Thoát</button>`
+ $('acc').innerHTML=!ST.api()?'':g&&!s?`<div class="bellw"><button class="bell" id="bell" aria-label="Thông báo">🔔</button><div class="pop" id="pop" hidden><h4>🔔 Chuông thông báo</h4><div class="pl"><div class="e" style="display:block">Bạn đang đăng nhập tài khoản giáo viên. Chuông hiện số bài mới cô giao khi <b>học viên</b> đăng nhập; bấm vào sẽ thấy danh sách bài, ngày giao và hạn nộp.</div><a href="giao-vien/"><span class="dot"></span><span>👩‍🏫</span><span><b>Trang giáo viên</b><small>Giao bài cho lớp</small></span></a></div></div></div>`:s?`<span class="hi">👋 ${E(s.ho_ten)}<small>${E(s.lop||'')}</small></span><div class="bellw"><button class="bell" id="bell" aria-label="Thông báo">🔔</button><div class="pop" id="pop" hidden><h4>🔔 Bài cô giao<small class="muted" style="font-weight:500">mới nhất ở trên</small></h4><div class="pl" id="pl"></div></div></div><button class="btn white sm" id="lo">Thoát</button>`
   :`<button class="btn white sm" id="li">🔑 Đăng nhập</button>`;
  if($('li'))$('li').onclick=openLogin;
- if($('bell')){$('bell').onclick=toggleBell;renderBell()}
+ if($('bell')){$('bell').onclick=toggleBell;if(s)renderBell()}
  if($('lo'))$('lo').onclick=()=>{ST.set('hv',null);ASG=null;view()};}
 
 function renderAll(){renderTodo();renderWeeks();renderExam()}
