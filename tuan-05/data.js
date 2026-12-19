@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Jobs & personality types · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về nghề nghiệp, kiểu tính cách và sự hài lòng trong công việc để đọc bài Holland Code và nói về nghề mơ ước.",
+    goal: "30 từ về nghề nghiệp và tính cách.",
     words: [
       { w: "engineer", p: "n", m: "kỹ sư", ex: "My brother wants to be an engineer and design bridges." },
       { w: "athlete", p: "n", m: "vận động viên", ex: "Professional athletes train every day." },
@@ -77,7 +77,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Comparatives & superlatives · Articles a/an/the · Wh-questions",
-    goal: "So sánh hơn, so sánh nhất, so sánh bằng (as … as) và so sánh tăng tiến (busier and busier, more and more…) để so sánh nghề nghiệp và tính cách; dùng đúng mạo từ a/an/the với tên nghề; đặt câu hỏi Wh- về công việc.",
+    goal: "Các dạng so sánh; mạo từ với tên nghề.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "So sánh hơn / nhất", html: "<ul><li>Tính từ ngắn: <i>busy → busier → the busiest</i></li><li>Tính từ dài: <i>useful → more useful → the most useful</i>; ít hơn: <i>less stressful</i></li><li>Bất quy tắc: <i>good → better → the best · bad → worse → the worst</i></li><li>Danh từ: <i>more energy, less experience</i></li></ul><p class='ex'>Realistic people are <b>more interested</b> in machinery <b>than</b> other types.</p>" },
@@ -138,7 +138,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Table completion: Summer jobs · Gap-filling: The Right Job for Your Personality",
-    goal: "Nghe hội thoại và bài nói về nghề nghiệp; hoàn thành bảng (table completion) và điền từ (NO MORE THAN TWO WORDS), chú ý từ đồng nghĩa và chính tả tên nghề.",
+    goal: "Table completion; điền từ.",
     note: "Nghe tối đa 2 lần trước khi nộp. Đọc trước bảng để đoán loại từ cần điền.",
     sections: [
       { type: "gap", title: "A. Summer jobs for teenagers – Table completion", inst: "Complete the table. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.", audio: "../a/table.mp3",
@@ -181,7 +181,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "The Right Job for Your Personality · Getting a summer job · TFNG, Matching information, MCQ",
-    goal: "Làm True/False/Not Given (phân biệt FALSE và NOT GIVEN), Matching information (nối kiểu tính cách với mô tả bằng từ đồng nghĩa) và trắc nghiệm A/B/C.",
+    goal: "TFNG, Matching information, MCQ.",
     passages: [
       { title: "Text 1 · The Right Job for Your Personality", paras: [
         "Choosing a career is an important life decision, yet many people settle on one based on the opinions of friends and family. It's very difficult to find something you really enjoy doing, but scientists have devised a test to help people come closer to finding their dream job.",
@@ -231,7 +231,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Study, Teamwork · Part 2: Your plan for the future · Part 3: Jobs",
-    goal: "Trả lời Part 1 về việc học và làm việc nhóm; nói Part 2 về kế hoạch tương lai (be going to / plan to) theo template 3 phần; trả lời Part 3 về nghề phổ biến, dùng so sánh hơn/nhất.",
+    goal: "Part 2 kế hoạch tương lai; Part 3 nghề nghiệp.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Study & Teamwork", time: "Trả lời 2–4 câu: ý chính + lý do + ví dụ", items: [
@@ -255,7 +255,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 1 – Line graph (biểu đồ có thời gian): full task",
-    goal: "Viết Task 1 hoàn chỉnh cho biểu đồ đường có mốc thời gian: mở bài paraphrase, overview nêu 2 xu hướng chính, 2 đoạn thân bài mô tả và so sánh số liệu bằng từ chỉ xu hướng (rise, fall, overtake…) và so sánh hơn/nhất.",
+    goal: "Task 1 biểu đồ đường hoàn chỉnh.",
     sections: [
       { type: "rules", title: "Template: Task 1 – biểu đồ có thời gian", items: [
         { h: "Bố cục 4 đoạn (≥150 từ)", html: "<ul><li><b>Introduction:</b> <i>The line graph illustrates/shows + what + where + when</i> (paraphrase đề, không chép)</li><li><b>Overview:</b> <i>Overall, … increased, while … decreased. … became the most popular … by the end of the period.</i> (không có số liệu)</li><li><b>Body 1:</b> nhóm các đường giảm / điểm đầu: <i>In 2005, … was the most popular, at 25%, compared with…</i></li><li><b>Body 2:</b> nhóm các đường tăng: <i>In contrast, … rose dramatically, overtaking … and reaching… in 2025.</i></li></ul>" },

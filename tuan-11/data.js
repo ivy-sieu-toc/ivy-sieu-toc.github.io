@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Abilities, learning new skills & teamwork · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về kỹ năng, năng lực và làm việc nhóm để nói về một kỹ năng mới và viết bài Task 2 về teamwork.",
+    goal: "30 từ về kỹ năng và teamwork.",
     words: [
       { w: "skill", p: "n", m: "kỹ năng", ex: "Cooking is a useful life skill." },
       { w: "ability", p: "n", m: "khả năng, năng lực", ex: "Taking notes improves your ability to listen." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Modal verbs: can/could (ability), should (advice), might/may/could (possibility), must/have to (obligation), modal perfect",
-    goal: "Dùng đúng động từ khuyết thiếu để nói về khả năng ở hiện tại và quá khứ (can/could), lời khuyên (should), khả năng có thể xảy ra (might/may/could), bắt buộc (must); nhận biết might have/could have + V3; tránh lỗi 'can to', 'must to'.",
+    goal: "Động từ khuyết thiếu (can, could, should, might, must).",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Modal + V nguyên mẫu (không 'to')", html: "<ul><li><b>can / can't</b>: khả năng hiện tại – <i>Now I can cook over 100 dishes.</i></li><li><b>could / couldn't</b>: khả năng trong quá khứ – <i>I couldn't speak Italian.</i></li><li><b>should</b>: lời khuyên – <i>Students should set clear rules.</i></li><li><b>might / may / could</b>: khả năng (không chắc) – <i>A talkative person might dominate the group.</i></li><li><b>must</b>: bắt buộc, cần thiết – <i>You must meet the deadline.</i></li></ul><p class='ex'>❌ can to share · must to avoid → ✅ can share · must avoid</p>" },
@@ -121,7 +121,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Part 2 Matching: Summer skills courses · Gap-filling: Jack Riley · Do we need teamwork?",
-    goal: "Nghe độc thoại Part 2 dạng Matching (thông tin được nói bằng từ đồng nghĩa, có phương án nhiễu); nghe bài nói về tiểu sử và làm việc nhóm, điền đúng từ (ONE WORD).",
+    goal: "Part 2 Matching; điền từ.",
     note: "Nghe tối đa 2 lần trước khi nộp. Phần A: đọc kỹ các phương án A–F trước khi nghe.",
     sections: [
       { type: "select", title: "A. Summer skills courses – Part 2 Matching", inst: "What does the speaker say about each course? Choose <b>FIVE</b> answers from the box, <b>A–F</b>.", audio: "../a/courses.mp3", voice: "bm_george",
@@ -159,7 +159,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Jack Riley · Do we need teamwork? · TFNG, Matching features",
-    goal: "Làm True/False/Not Given (đặc biệt câu có 'never', 'always', 'most' – kiểm tra kỹ thông tin), Matching features với mốc thời gian và vai trò – kỹ năng.",
+    goal: "TFNG, Matching features.",
     passages: [
       { title: "Text 1 · Jack Riley – Before They Were Famous", paras: [
         "Good evening! Hello, my name's Jack Riley. I used to work in a restaurant when I was younger, but now I'm a famous chef. You can listen to my cooking show on Mondays at half past seven. This Wednesday, you should see me on the TV show <i>Before They Were Famous</i>. I will be telling you about my life before I became a TV chef. You can watch the programme on channel three; it will be shown at eight o'clock.",
@@ -214,7 +214,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Skills · Part 2: A new skill you learnt",
-    goal: "Trả lời Part 1 về kỹ năng và khả năng, dùng can/could/should; nói Part 2 về một kỹ năng mới đã học: học khi nào, như thế nào, khó khăn và vì sao quan trọng.",
+    goal: "Part 1 kỹ năng; Part 2 một kỹ năng mới.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Skills & abilities", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -233,7 +233,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Opinion: Teamwork in modern society",
-    goal: "Viết bài Task 2 dạng To what extent do you agree or disagree: nêu rõ mức độ đồng ý ngay mở bài, 2 đoạn thân bài có lý do – giải thích – ví dụ (học tập và công việc), có thể nêu 1 hạn chế, kết bài nhắc lại quan điểm; dùng modal verbs để lập luận.",
+    goal: "Task 2 Agree / Disagree.",
     sections: [
       { type: "rules", title: "Template: To what extent do you agree?", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase + <i>I strongly agree / I partly agree that… because…</i></li><li><b>Body 1:</b> lợi ích 1 (học tập: share ideas, find solutions, communication skills) + ví dụ</li><li><b>Body 2:</b> lợi ích 2 (công việc: collaborate with colleagues, workplace skills, share the workload) + ví dụ. Có thể thêm: <i>Admittedly, … might dominate…, but this can be avoided if…</i></li><li><b>Conclusion:</b> <i>In conclusion, I firmly believe that…</i></li></ul>" }

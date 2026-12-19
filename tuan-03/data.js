@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Endangered species, threats, conservation · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về loài bị đe doạ, nguyên nhân tuyệt chủng và giải pháp bảo tồn để nói và viết bài nguyên nhân – giải pháp.",
+    goal: "30 từ về loài bị đe doạ và bảo tồn.",
     words: [
       { w: "endangered species", p: "n", m: "loài bị đe doạ", ex: "The tiger is an endangered species." },
       { w: "become extinct", p: "v", m: "tuyệt chủng (= go extinct, die out)", ex: "Many animals could become extinct this century." },
@@ -75,7 +75,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Present perfect vs Past simple · Mệnh đề nguyên nhân – kết quả · Mệnh đề thời gian",
-    goal: "Phân biệt hiện tại hoàn thành (for/since, kết quả còn ở hiện tại) với quá khứ đơn (thời điểm xác định); nối ý bằng because/since/as, so/therefore và when/while/after/before/until/as soon as/as long as để giải thích nguyên nhân – hệ quả.",
+    goal: "Hiện tại hoàn thành vs quá khứ đơn; từ nối nguyên nhân – kết quả, thời gian.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Present perfect vs Past simple", html: "<ul><li><b>Present perfect</b> (have/has + V3): việc bắt đầu trong quá khứ và còn tiếp diễn (<i>for, since</i>) hoặc không rõ thời điểm, để lại kết quả hiện tại. <span class='ex'>The number of tigers <b>has fallen</b> since 1900.</span></li><li><b>Past simple</b> (V2/ed): thời điểm xác định đã qua (<i>in 2010, last year, ago</i>). <span class='ex'>The last Javan tiger <b>died</b> in the 1970s.</span></li></ul>" },
@@ -120,7 +120,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Form completion: Wildlife volunteer programme · Bài nói: Endangered animals",
-    goal: "Nghe điền form (Section 1) với tên, ngày tháng, số; nghe hiểu bài nói về nguyên nhân và giải pháp cho động vật bị đe doạ, điền đúng từ khoá chủ đề.",
+    goal: "Form completion; điền từ khoá chủ đề.",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
       { type: "gap", title: "A. Form completion – Green Hills Wildlife Centre", inst: "Complete the form. Write <b>ONE WORD AND/OR A NUMBER</b>.", audio: "../a/form.mp3",
@@ -167,7 +167,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Text 1 + The role of the modern zoo · MCQ, TFNG, YNNG, Summary completion",
-    goal: "Đọc hiểu bài về loài bị đe doạ và vai trò của sở thú; phân biệt True/False/Not Given (thông tin) với Yes/No/Not Given (quan điểm tác giả); làm Summary completion có danh sách từ.",
+    goal: "TFNG vs YNNG; Summary completion.",
     passages: [
       { tab: "Text 1", title: "Endangered Animals: Why They Need Our Help", paras: [
         "Good morning, everyone. Today, we're going to talk about endangered animals. These are species at risk of becoming extinct, meaning they could disappear from the Earth forever. There are several reasons why animals become endangered.",
@@ -228,7 +228,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Wild animals · Part 2: A time you were close to a wild animal",
-    goal: "Trả lời Part 1 về động vật hoang dã, sở thú; kể Part 2 về lần gần gũi một con vật hoang dã (thì quá khứ, mệnh đề thời gian), nêu cảm nhận và ý thức bảo vệ.",
+    goal: "Part 1 động vật; Part 2 lần gặp động vật hoang dã.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Wild animals", time: "Trả lời 2–4 câu: ý chính + lý do + ví dụ", items: [
@@ -247,7 +247,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Causes & Solutions: Animal extinction",
-    goal: "Viết bài Task 2 dạng Causes & Solutions theo template: mở bài (paraphrase + thesis), Body 1 nguyên nhân, Body 2 giải pháp, kết bài; dùng từ nối nguyên nhân – kết quả và từ vựng chủ đề.",
+    goal: "Task 2 Causes & Solutions.",
     sections: [
       { type: "rules", title: "Template: Causes & Solutions", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase đề + <i>This essay will outline several reasons for this problem and suggest some solutions.</i></li><li><b>Body 1 (causes):</b> <i>There are a number of factors contributing to this problem.</i> The first reason is… To be more specific,… As a result,… For example,… Another contributing factor is…</li><li><b>Body 2 (solutions):</b> <i>However, several measures could be implemented to tackle this issue.</i> Firstly,… Secondly, it is advisable that the government…</li><li><b>Conclusion:</b> <i>In conclusion, there are several reasons why…, and this problem can be tackled by…</i></li></ul>" }

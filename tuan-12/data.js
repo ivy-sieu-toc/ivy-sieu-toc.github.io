@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Future classrooms, robot teachers & studying abroad · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về giáo dục tương lai, công nghệ trong lớp học và du học để đọc hiểu, nói về môn học yêu thích và viết bài về học trực tuyến.",
+    goal: "30 từ về giáo dục.",
     words: [
       { w: "traditional education", p: "n", m: "giáo dục truyền thống", ex: "Traditional education consists of a classroom, a teacher and a book." },
       { w: "interactive", p: "adj", m: "có tính tương tác", ex: "Lessons will be more interactive in the future." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "will / won't · be going to · future continuous (will be V-ing) · future passive (will be V3)",
-    goal: "Dùng will cho dự đoán và sự thật tương lai, be going to cho dự định và dự đoán có căn cứ; nhận biết thì tương lai tiếp diễn (won't be using) và bị động tương lai (will be done) khi mô tả giáo dục trong tương lai.",
+    goal: "will vs be going to; tương lai tiếp diễn, bị động.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "will vs be going to", html: "<ul><li><b>will + V</b>: dự đoán theo ý kiến, sự thật tương lai, quyết định tức thì – <i>Technology <b>will change</b> how we learn.</i></li><li><b>be going to + V</b>: dự định có sẵn; dự đoán có căn cứ hiện tại – <i>Some students <b>are going to study</b> abroad.</i></li><li>Câu hỏi: <i>How <b>are</b> students <b>going to learn</b>?</i> · Phủ định: <i>won't = will not</i></li></ul>" },
@@ -113,7 +113,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Matching features: Study abroad fair · Gap-filling: Where's the classroom gone? · Robot teachers",
-    goal: "Nghe Matching features (phân biệt 3 trường được nhắc đến, chú ý từ chỉ sự thay đổi: but, actually, not any more); nghe bài nói học thuật về giáo dục tương lai và điền từ chính xác.",
+    goal: "Matching features; điền từ.",
     note: "Nghe tối đa 2 lần trước khi nộp. Phần A: đọc kỹ câu hỏi và các phương án trước.",
     sections: [
       { type: "select", title: "A. Study abroad fair – Matching features", inst: "Which university does each statement describe? Choose <b>A, B</b> or <b>C</b>. You may use any letter more than once.", audio: "../a/fair.mp3", voice: "bf_emma",
@@ -153,7 +153,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Where's the classroom gone? · Robot teachers · Matching headings, Summary completion",
-    goal: "Làm Matching headings (tìm ý chính cả đoạn, không chỉ câu đầu; cẩn thận các tiêu đề nhiễu dạng câu hỏi) và Summary completion có khung từ (từ đồng nghĩa, đúng loại từ).",
+    goal: "Matching headings, Summary completion.",
     passages: [
       { title: "Text 1 · Where's the classroom gone?", paras: [
         "<span class='pl'>A</span> What is traditional education? Today, it consists of a classroom, a teacher, and a book. But is this going to be the same in the future? The answer is almost certainly, \"No, it won't be.\" So, how are students going to learn in the future? Advances in technology will change where we learn and how we learn. Education will be available whenever and wherever it is needed, it will be more interactive, and it will be cheaper than it is now.",
@@ -196,7 +196,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Studies · Part 2: Your favourite subject at school",
-    goal: "Trả lời Part 1 về việc học và học trực tuyến; nói Part 2 về môn học yêu thích (là môn gì, ai dạy, học gì, vì sao thích), dùng will/be going to khi nói về kế hoạch học tập.",
+    goal: "Part 1 việc học; Part 2 môn học yêu thích.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Studies & learning", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -215,7 +215,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Opinion: Online courses vs real-life courses",
-    goal: "Viết bài Task 2 dạng To what extent do you agree or disagree: nêu rõ quan điểm, 2 đoạn thân bài với lý do – giải thích – ví dụ, có nhượng bộ (Admittedly…), dùng will/be going to để dự đoán tương lai giáo dục.",
+    goal: "Task 2 Agree / Disagree.",
     sections: [
       { type: "rules", title: "Template: Opinion (có nhượng bộ)", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase + quan điểm: <i>I largely agree that online courses will never fully replace…</i></li><li><b>Body 1 – Concession:</b> <i>Admittedly, distance learning has some advantages. … (flexible schedule, cheaper, a wealth of resources)</i></li><li><b>Body 2 – Main argument:</b> <i>However, real-life courses offer… (face-to-face interaction, practical skills, self-discipline, campus life)</i> + ví dụ</li><li><b>Conclusion:</b> <i>In conclusion, although…, I believe that…</i></li></ul>" }

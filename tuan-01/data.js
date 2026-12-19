@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Daily routines, free time, hobbies · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ chủ đề Daily routine – Hobbies – Leisure time để nói và viết về một ngày của mình.",
+    goal: "30 từ về Daily routine, Hobbies, Leisure.",
     words: [
       { w: "follow a routine", p: "v", m: "theo một thói quen/lịch sinh hoạt", ex: "I follow the same routine every school day." },
       { w: "brush my teeth", p: "v", m: "đánh răng", ex: "I brush my teeth twice a day." },
@@ -78,7 +78,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Present simple · Present continuous · Present perfect · Pronouns",
-    goal: "Phân biệt và dùng đúng hiện tại đơn (thói quen), hiện tại tiếp diễn (đang xảy ra), hiện tại hoàn thành (kinh nghiệm/kéo dài đến nay); dùng đúng đại từ nhân xưng, tân ngữ, sở hữu, phản thân; viết câu đủ S + V + O.",
+    goal: "3 thì hiện tại; đại từ; câu S + V + O.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Present simple – thói quen, sự thật", html: "<p><b>S + V(s/es)</b> · He/She/It + <b>V-s/es</b> · phủ định: don't/doesn't + V</p><p>Dấu hiệu: <i>every day, usually, always, often, sometimes</i></p><p class='ex'>She <b>wakes up</b> at 6:00 AM every day.</p>" },
@@ -118,7 +118,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Nghe điền từ (Text 3, Text 1) + nghe số, giờ, ngày tháng",
-    goal: "Nghe hiểu bài nói ngắn về một ngày thường nhật; nghe và viết đúng số, giờ, ngày tháng, giá tiền; điền từ NO MORE THAN TWO/THREE WORDS đúng chính tả.",
+    goal: "Nghe số, giờ, ngày, giá tiền; điền từ đúng chính tả.",
     note: "Nghe tối đa 2 lần trước khi nộp. Bấm 0.75× nếu cần nghe chậm.",
     sections: [
       { type: "gap", title: "A. Numbers & times – nghe số", inst: "Nghe 10 câu, viết <b>số, giờ hoặc ngày tháng</b> (viết bằng số, ví dụ 7:15, 3 May, £4.50).", audio: "../a/numbers.mp3", pause: 2.5,
@@ -155,7 +155,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Text 1 + Text 2 · MCQ, True/False/Not Given, Gap-filling",
-    goal: "Đọc hiểu chi tiết bài về thói quen hằng ngày; làm quen dạng MCQ, True/False/Not Given và điền từ (NO MORE THAN TWO WORDS) – tìm từ khoá và câu chứa đáp án trong bài.",
+    goal: "MCQ, True/False/Not Given, điền từ.",
     passages: [
       { tab: "Text 1", title: "A typical day of Sarah and Tom", paras: [
         "Every day, people around the world follow routines to organize their lives. Let's peek into the lives of two individuals, Sarah and Tom.",
@@ -214,7 +214,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Hobbies, Daily routine · Part 2: Describe a typical day",
-    goal: "Trả lời Part 1 về sở thích, thói quen bằng 2–4 câu có lý do/ví dụ; nói Part 2 'a typical day' 1–2 phút, dùng đúng thì hiện tại và từ vựng của tuần.",
+    goal: "Part 1 sở thích; Part 2 a typical day.",
     note: "Mỗi câu: bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại. Ghi lại đến khi hài lòng. Em có thể tải file về gửi cô.",
     sections: [
       { type: "speak", title: "Part 1 – Hobbies & Daily routine", time: "Trả lời 2–4 câu: ý chính + lý do + ví dụ", items: [
@@ -234,7 +234,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Viết đoạn văn 120–150 từ về một ngày của em",
-    goal: "Viết một đoạn văn có câu chủ đề, ý triển khai và câu kết; dùng đúng 3 thì hiện tại, đại từ và ít nhất 5 từ vựng của tuần. Làm quen bố cục chung của bài viết IELTS (mở – thân – kết).",
+    goal: "Viết đoạn văn: câu chủ đề, ý triển khai, câu kết.",
     sections: [
       { type: "rules", title: "Bố cục một đoạn văn (và bài IELTS)", items: [
         { h: "Topic sentence → Supporting ideas → Concluding sentence", html: "<p>IELTS Writing Task 1 và Task 2 đều cần bố cục rõ: <b>Introduction – Body – Conclusion</b>. Tuần này em luyện ở mức một đoạn văn: 1 câu chủ đề, 3–4 câu triển khai có ví dụ, 1 câu kết.</p><p>Nối ý bằng: <i>First, After that, Then, In the evening, Finally, However, Overall</i></p>" }

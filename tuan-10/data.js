@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Diet, exercise, sleep & children's fitness · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về chế độ ăn, luyện tập, giấc ngủ và thể lực để đọc hiểu, nói về sức khoẻ và viết bài nguyên nhân – giải pháp.",
+    goal: "30 từ về sức khoẻ.",
     words: [
       { w: "obesity", p: "n", m: "bệnh béo phì", ex: "Obesity levels are rising by the day." },
       { w: "fit and healthy", p: "adj", m: "cân đối và khoẻ mạnh", ex: "Exercise and sleep keep you fit and healthy." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Conditionals (type 0, 1, 2, 3, mixed) · Modal verbs: should, may, might, must, have to",
-    goal: "Nhận diện và dùng câu điều kiện loại 0, 1, 2, 3 và hỗn hợp để nói về thói quen sức khoẻ; dùng động từ khuyết thiếu should/shouldn't, may/might, must/have to để đưa lời khuyên, nói khả năng và sự bắt buộc.",
+    goal: "Câu điều kiện; should, might, must.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Câu điều kiện", html: "<ul><li><b>Loại 0</b> (sự thật): If + V(s), V(s) – <i>If you don't sleep, you feel tired.</i></li><li><b>Loại 1</b> (có thể xảy ra): If + hiện tại, will + V – <i>If you eat small meals, you <b>will avoid</b> overeating.</i></li><li><b>Loại 2</b> (không có thật ở hiện tại): If + quá khứ (were), would + V – <i>If children <b>were eating</b> healthier, they <b>wouldn't be facing</b> weight issues.</i></li><li><b>Loại 3</b> (không có thật ở quá khứ): If + had V3, would have V3 – <i>If you <b>had started</b> earlier, you <b>would have seen</b> improvements.</i></li><li><b>Hỗn hợp</b> (quá khứ → hiện tại): If + had V3, would + V – <i>If you <b>had made</b> this change earlier, you <b>would</b> already <b>be feeling</b> the benefits.</i></li></ul>" },
@@ -123,7 +123,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Gap-filling: How to stay fit, happy and healthy · Kids are running more slowly",
-    goal: "Nghe bài nói về lời khuyên sức khoẻ và một nghiên cứu khoa học; điền đúng từ (ONE WORD), chú ý đuôi -ing, -ed, so sánh hơn (slower, lower) và số liệu.",
+    goal: "Điền từ (ONE WORD).",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
       { type: "gap", title: "A. How to stay fit, happy and healthy", inst: "Nghe và điền <b>ONE WORD</b> vào mỗi chỗ trống.", audio: "../a/text1.mp3", voice: "bf_emma",
@@ -145,7 +145,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "How to stay fit · Kids' fitness levels · Matching headings, Summary completion",
-    goal: "Làm Matching headings (chọn tiêu đề tóm ý chính, loại bẫy từ khoá như 'money', 'fast food') và Summary completion có khung từ (xác định loại từ, đọc kỹ ngữ cảnh trước và sau chỗ trống).",
+    goal: "Matching headings, Summary completion.",
     passages: [
       { title: "Text 1 · How to stay fit, happy and healthy", paras: [
         "<span class='pl'>A</span> If you've been listening to the news, you already know that our national obesity levels are rising by the day. It has never been more important to watch what you are eating and to get an adequate amount of exercise and sleep to keep yourself fit and healthy. Though it may feel like hard work at first, if you adopt an exercise routine and start to adapt to a new situation, you'll forget you ever did things differently.",
@@ -189,7 +189,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Health & fitness · Part 2: A time when you were ill",
-    goal: "Trả lời Part 1 về thói quen sức khoẻ, dùng should/might và câu điều kiện; kể Part 2 về một lần bị ốm theo trình tự thời gian (quá khứ đơn/tiếp diễn), mô tả triệu chứng và bài học.",
+    goal: "Part 1 thói quen sức khoẻ; Part 2 một lần bị ốm.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Health & fitness", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -208,7 +208,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Causes & Solutions: Children's fitness",
-    goal: "Viết bài Task 2 dạng Causes – Solutions: mở bài paraphrase + nêu bố cục, đoạn nguyên nhân (2 ý), đoạn giải pháp (2 ý tương ứng), kết bài; dùng should/must và câu điều kiện để đưa giải pháp.",
+    goal: "Task 2 Causes – Solutions.",
     sections: [
       { type: "rules", title: "Template: Causes & Solutions", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase + <i>This essay will discuss the main causes of this problem and suggest some solutions.</i></li><li><b>Body 1 – Causes:</b> <i>There are several reasons for this. The first cause is… Another reason is…</i> (+ giải thích, ví dụ)</li><li><b>Body 2 – Solutions:</b> <i>However, there are some measures that can be taken. Firstly, parents should… Secondly, schools must… If…, children will…</i></li><li><b>Conclusion:</b> <i>In conclusion, … is mainly caused by… and…, but this can be solved if…</i></li></ul>" }

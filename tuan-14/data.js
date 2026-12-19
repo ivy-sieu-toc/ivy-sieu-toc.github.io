@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Pollution, waste, global warming & solutions · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về ô nhiễm, rác thải, biến đổi khí hậu và giải pháp để đọc hiểu, nói Part 1 và viết bài nguyên nhân – giải pháp về ô nhiễm.",
+    goal: "30 từ về môi trường.",
     words: [
       { w: "pollution", p: "n", m: "sự ô nhiễm", ex: "No part of our environment has escaped pollution." },
       { w: "contaminate", p: "v", m: "làm ô nhiễm, nhiễm bẩn", ex: "Our land, air and water have been contaminated." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Concession: although, even though, despite, in spite of · Prepositions: for, since, during, while, from…to, along, across, over",
-    goal: "Nối hai ý trái ngược bằng although/even though + mệnh đề và despite/in spite of + danh từ/V-ing; dùng đúng giới từ chỉ thời gian (for, since, during, while, from…to) và chuyển động (along, across, over, through).",
+    goal: "although / despite; giới từ thời gian, chuyển động.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Mệnh đề nhượng bộ", html: "<ul><li><b>Although / Even though / Though + S + V</b>: <i><b>Although</b> there are rules, they are not always followed.</i></li><li><b>Despite / In spite of + N / V-ing / the fact that + S + V</b>: <i><b>Despite</b> the industrial benefits, CO₂ traps heat.</i> · <i><b>In spite of</b> being tired, he drove home.</i></li><li>❌ although + N · ❌ despite of</li></ul>" },
@@ -120,7 +120,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Gap-filling: Pollution and Its Consequences · Global Warming",
-    goal: "Nghe bài nói học thuật về ô nhiễm và hiện tượng nóng lên toàn cầu; điền đúng từ (ONE WORD AND/OR A NUMBER), chú ý số lớn (24,000; 700 million), từ nối nhượng bộ và từ học thuật.",
+    goal: "Điền từ và số.",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
       { type: "gap", title: "A. Pollution and Its Consequences", inst: "Nghe và điền <b>ONE WORD AND/OR A NUMBER</b>.", audio: "../a/text1.mp3", voice: "bm_george",
@@ -144,7 +144,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Pollution and Its Consequences · Global Warming · TFNG, Summary completion",
-    goal: "Làm True/False/Not Given với các bẫy 'always', 'only', số liệu; Summary completion chọn từ trong khung (chú ý loại từ, số nhiều, cụm từ cố định).",
+    goal: "TFNG, Summary completion.",
     passages: [
       { title: "Text 1 · Pollution and Its Consequences", paras: [
         "No part of our environment has escaped the effects of pollution. All over the world, our land, air, and water have been contaminated by an increasing number of waste materials and substances. These pollutants not only ruin the beauty of our surroundings but also pose a serious threat to our health and can result in severe consequences. Industrial waste often contains toxic substances that can kill plants and animals. When there is no proper government control, factories let these substances flow into rivers, while their chimneys fill the air with poisonous fumes, sometimes in areas very close to crowded cities. Although there are rules, they are not always followed, leading to ongoing environmental harm.",
@@ -200,7 +200,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Environment · Part 2: Something you do to protect the environment",
-    goal: "Trả lời Part 1 về các vấn đề môi trường và cách bảo vệ môi trường; nói Part 2 về một việc làm bảo vệ môi trường, dùng although/despite để nêu khó khăn.",
+    goal: "Part 1 môi trường; Part 2 một việc bảo vệ môi trường.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Environment", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -219,7 +219,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Causes & Solutions: Pollution",
-    goal: "Viết bài Task 2 dạng nguyên nhân – giải pháp (cá nhân và toàn cầu): mở bài paraphrase, đoạn nguyên nhân (2 ý), đoạn giải pháp chia cấp độ cá nhân và chính phủ/quốc tế, kết bài; dùng although/despite để tăng độ đa dạng câu.",
+    goal: "Task 2 Causes – Solutions.",
     sections: [
       { type: "rules", title: "Template: Causes & Solutions (individually & globally)", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase + <i>This essay will examine the main causes of this problem and suggest what can be done at both individual and global levels.</i></li><li><b>Body 1 – Causes:</b> <i>The main cause is… In addition,…</i> (industrial waste, fossil fuels, packaging/plastic, deforestation)</li><li><b>Body 2 – Solutions:</b> <i>Individually, people can… Globally, governments should…; countries must work together to…</i></li><li><b>Conclusion:</b> <i>In conclusion, although…, if both individuals and governments…, …</i></li></ul>" }

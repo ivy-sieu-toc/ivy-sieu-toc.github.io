@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Technology in education, social media risks · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về công nghệ trong học tập và rủi ro của mạng xã hội để nói và viết bài ưu – nhược điểm.",
+    goal: "30 từ về công nghệ và mạng xã hội.",
     words: [
       { w: "technological device", p: "n", m: "thiết bị công nghệ (= gadget)", ex: "Smartphones are the most common technological devices." },
       { w: "technological advancement", p: "n", m: "tiến bộ công nghệ", ex: "Technological advancements have changed the way we learn." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Gerund & infinitive (V-ing / to V) · Câu bị động",
-    goal: "Dùng đúng V-ing/to V sau động từ, giới từ và để chỉ mục đích; chuyển và dùng câu bị động (hiện tại, quá khứ, tương lai, với động từ khuyết thiếu) và bị động khách quan 'It is believed that…'.",
+    goal: "V-ing / to V; câu bị động.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "V-ing (gerund)", html: "<ul><li>Làm chủ ngữ: <i>Investing in technology ensures…</i></li><li>Sau giới từ: <i>by applying, instead of talking, before going</i></li><li>Sau: enjoy, avoid, mind, finish, spend time, keep, suggest, can't stand</li></ul>" },
@@ -114,7 +114,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Gap-filling: Technology in education · Risks of social media",
-    goal: "Nghe bài nói học thuật ngắn về công nghệ và mạng xã hội; bắt từ khoá, điền đúng cụm danh từ/động từ (NO MORE THAN TWO WORDS) và chính tả.",
+    goal: "Điền từ (NO MORE THAN TWO WORDS).",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
       { type: "gap", title: "A. Embracing Technology in Education", inst: "Nghe và điền <b>NO MORE THAN TWO WORDS</b>.", audio: "../a/text1.mp3", voice: "bm_george",
@@ -138,7 +138,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Social media: Is it all good? · Matching headings, TFNG, Sentence completion",
-    goal: "Làm dạng Matching headings: đọc câu chủ đề và ý chính từng đoạn, tránh bẫy từ khoá; kết hợp True/False/Not Given và hoàn thành câu (NO MORE THAN TWO WORDS).",
+    goal: "Matching headings, TFNG, hoàn thành câu.",
     passages: [
       { title: "Social media: Is it all good?", paras: [
         "It is widely believed that the Internet and technological advancements have transformed the way people work and communicate positively. However, it's important to recognize that there are also dangers involved, especially for young people. This text discusses some of the negative aspects of using social media and how we can ensure our safety.",
@@ -179,7 +179,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Technology · Part 2: A piece of technology you use often",
-    goal: "Trả lời Part 1 về thiết bị công nghệ, Internet (nêu mục đích, tần suất, lý do); nói Part 2 mô tả một thiết bị công nghệ, dùng V-ing/to V và câu bị động.",
+    goal: "Part 1 công nghệ; Part 2 một thiết bị.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Technology", time: "Trả lời 2–4 câu: ý chính + lý do + ví dụ", items: [
@@ -198,7 +198,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Advantages & Disadvantages: Video games",
-    goal: "Viết bài Task 2 dạng Advantages – Disadvantages: mở bài paraphrase + nêu bố cục, 1 đoạn lợi ích, 1 đoạn tác hại có ví dụ, kết bài nêu quan điểm; dùng câu bị động và V-ing/to V đúng.",
+    goal: "Task 2 Advantages – Disadvantages.",
     sections: [
       { type: "rules", title: "Template: Advantages & Disadvantages", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase + <i>This essay will discuss both the benefits and drawbacks of…</i> (+ ý kiến nếu đề hỏi <i>outweigh</i>)</li><li><b>Body 1 – Advantages:</b> <i>On the one hand, … has several benefits. Firstly,… For example,… Secondly,…</i></li><li><b>Body 2 – Disadvantages:</b> <i>On the other hand, … can have negative effects. The most serious problem is… As a result,…</i></li><li><b>Conclusion:</b> <i>In conclusion, although…, I believe that…</i></li></ul>" }

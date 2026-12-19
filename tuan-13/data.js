@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Food, drinks, healthy diet & cooking · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về đồ ăn, đồ uống, chế độ ăn cân bằng và nấu ăn để nói về món ăn yêu thích và mô tả biểu đồ về thức ăn nhanh.",
+    goal: "30 từ về đồ ăn và nấu ăn.",
     words: [
       { w: "aroma", p: "n", m: "mùi thơm", ex: "The aroma of fresh coffee is so inviting." },
       { w: "bitter", p: "adj", m: "đắng", ex: "I add milk so my coffee doesn't taste too bitter." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Quantifiers (some, any, many, much, a few, a little, a lot of, few, little, fewer, less) · too / enough",
-    goal: "Phân biệt danh từ đếm được và không đếm được để dùng đúng lượng từ; dùng too + adj, too much/many + N, (not) adj + enough, enough + N để nói về chế độ ăn.",
+    goal: "Lượng từ; too / enough.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Lượng từ", html: "<table class='mini'><tr><th></th><th>Đếm được (số nhiều)</th><th>Không đếm được</th></tr><tr><td>nhiều</td><td>many, a lot of</td><td>much, a lot of</td></tr><tr><td>một ít (đủ dùng)</td><td>a few</td><td>a little</td></tr><tr><td>rất ít (gần như không)</td><td>few</td><td>little</td></tr><tr><td>ít hơn</td><td>fewer</td><td>less</td></tr></table><ul><li><b>some</b>: câu khẳng định, lời mời · <b>any</b>: câu phủ định, câu hỏi</li></ul><p class='ex'>They have <b>many</b> fresh fruits. · I add <b>a little</b> sugar and <b>some</b> milk.</p>" },
@@ -118,7 +118,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Form completion: Cookery classes · Gap-filling: I Love Coffee! · Balancing Your Diet",
-    goal: "Nghe hội thoại hỏi thông tin (form/notes completion): bắt số, giá, ngày, tên riêng đánh vần; nghe bài nói về đồ uống và chế độ ăn, điền đúng từ (ONE WORD).",
+    goal: "Notes completion; điền từ.",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
       { type: "gap", title: "A. Cookery classes – Notes completion", inst: "Complete the notes. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.", audio: "../a/cookery.mp3",
@@ -164,7 +164,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "I Love Coffee! · Balancing Your Diet · School Cooking Competition · Matching information, Matching names",
-    goal: "Làm Matching information (đoạn nào chứa thông tin – đọc tìm ý được diễn đạt lại, một đoạn có thể dùng nhiều lần) và Matching names (so sánh thông tin của 3 người).",
+    goal: "Matching information, Matching names.",
     passages: [
       { title: "Text 1 · I Love Coffee!", paras: [
         "<span class='pl'>A</span> There's a supermarket in my neighborhood called Tom's Supermarket, and I go shopping there every week. They have many fresh fruits and vegetables, and I love the coffee they sell. It's called 'Tom's Brazilian Coffee,' and it tastes amazing! The aroma is so rich and inviting that I look forward to my morning cup every day.",
@@ -221,7 +221,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Food & drink · Part 2: Your favourite food",
-    goal: "Trả lời Part 1 về thói quen ăn uống, dùng lượng từ và too/enough chính xác; nói Part 2 về món ăn yêu thích: lần đầu ăn, nguyên liệu, cách làm, cảm nhận và mong muốn trong tương lai.",
+    goal: "Part 1 ăn uống; Part 2 món ăn yêu thích.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Food & drink", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -240,7 +240,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 1 – Line graph: Fast food consumption",
-    goal: "Viết Task 1 cho biểu đồ đường: overview nêu xu hướng chính (tăng/giảm, món nào phổ biến nhất), body mô tả điểm đầu – điểm cuối – điểm giao nhau, so sánh số liệu chính xác với đơn vị (grams).",
+    goal: "Task 1 biểu đồ đường.",
     sections: [
       { type: "rules", title: "Gợi ý cho biểu đồ đường có nhiều đường", items: [
         { h: "Bố cục", html: "<ul><li><b>Introduction:</b> <i>The line graph illustrates the amount of… (in grams per person per week) in… between… and…</i></li><li><b>Overview:</b> <i>Overall, the consumption of… and… increased, while… declined. By the end of the period, … had become the most popular.</i></li><li><b>Body 1:</b> đường giảm (fried chicken) – điểm đầu cao nhất, giảm đều.</li><li><b>Body 2:</b> đường tăng (pizza, burgers) – tăng mạnh, vượt (overtake) fried chicken, so sánh năm cuối.</li></ul>" },

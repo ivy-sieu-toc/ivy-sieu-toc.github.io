@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Sports, fitness, competition · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ chủ đề Sport – Keeping fit – Competition để kể về môn thể thao, lợi ích của thể thao và một trận đấu.",
+    goal: "30 từ về Sport, Keeping fit.",
     words: [
       { w: "do physical exercise", p: "v", m: "tập thể dục", ex: "I do physical exercise every morning." },
       { w: "keep fit and healthy", p: "v", m: "giữ dáng và khoẻ mạnh", ex: "Swimming helps me keep fit and healthy." },
@@ -75,7 +75,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Past simple · Past continuous · Past perfect · Cách đọc đuôi -ed",
-    goal: "Chia đúng động từ quá khứ (có quy tắc/bất quy tắc), đọc đúng đuôi -ed; dùng quá khứ tiếp diễn cho hành động đang diễn ra và quá khứ hoàn thành cho hành động xảy ra trước một mốc quá khứ để kể lại một trận đấu/sự kiện.",
+    goal: "Quá khứ đơn (-ed), quá khứ tiếp diễn, quá khứ hoàn thành.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Past simple – việc đã xong trong quá khứ", html: "<p><b>S + V2/ed</b> · phủ định: didn't + V · Dấu hiệu: <i>yesterday, last week, in 1605, ago</i></p><p class='ex'>In 1605 football <b>became</b> legal.</p>" },
@@ -118,7 +118,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Form completion (nghe đánh vần, số) + nghe điền từ Passage 1",
-    goal: "Nghe và điền form (Section 1): viết đúng tên được đánh vần, số điện thoại, ngày giờ, giá tiền; nghe hiểu bài nói về một trận đấu và điền từ đúng chính tả.",
+    goal: "Form completion: tên đánh vần, số, ngày giờ.",
     note: "Nghe tối đa 2 lần trước khi nộp. Bấm 0.75× nếu cần nghe chậm.",
     sections: [
       { type: "gap", title: "A. Form completion – Riverside Sports Centre", inst: "Complete the form. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.", audio: "../a/form.mp3", speed: 0.92,
@@ -167,7 +167,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Passage 1–2 · Multiple choice, True/False/Not Given",
-    goal: "Đọc hiểu bài kể chuyện và bài lịch sử về thể thao; làm MCQ (gạch chân từ khoá, loại trừ phương án) và True/False/Not Given (phân biệt FALSE với NOT GIVEN).",
+    goal: "MCQ và True/False/Not Given.",
     passages: [
       { tab: "Passage 1", title: "Sports, my passion", paras: [
         "Sport is an essential aspect of modern life, providing people with the opportunity to engage in physical activity and improve their overall health and well-being. As someone who has always been passionate about sports, I have experienced firsthand the numerous benefits that regular physical exercise can offer.",
@@ -214,7 +214,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Keeping fit · Part 2: Describe a sport you enjoy",
-    goal: "Trả lời Part 1 về sức khoẻ, thói quen tập luyện (ý chính + lý do + ví dụ); nói Part 2 về một môn thể thao/một trận đấu đáng nhớ, dùng thì quá khứ và từ vựng chủ đề Sport.",
+    goal: "Part 1 sức khoẻ; Part 2 một trận đấu đáng nhớ.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại. Ghi lại đến khi hài lòng.",
     sections: [
       { type: "speak", title: "Part 1 – Keeping fit", time: "Trả lời 2–4 câu: ý chính + lý do + ví dụ", items: [
@@ -233,7 +233,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 1 – biểu đồ có thời gian: Introduction + Overview",
-    goal: "Hiểu bố cục Writing Task 1 (Introduction – Overview – Body); viết câu mở bài bằng cách paraphrase đề và đoạn Overview nêu xu hướng chính; dùng đúng từ vựng tả xu hướng (rise, fall, remain stable, double…) ở thì quá khứ.",
+    goal: "Task 1: mở bài paraphrase + Overview.",
     sections: [
       { type: "html", title: "Biểu đồ", html: `<p class="prompt">The line graph below shows the percentage of teenagers in a city who regularly played three sports between 2000 and 2020.</p>
 <figure style="margin:0"><svg viewBox="0 0 640 340" style="width:100%;max-width:680px;font:13px 'Be Vietnam Pro',system-ui,sans-serif" role="img" aria-label="Line graph: football rose from 20% to 45%, badminton fell from 40% to 15%, swimming stayed around 25% from 2000 to 2020">

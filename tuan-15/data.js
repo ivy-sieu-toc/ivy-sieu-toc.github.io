@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Cities, hometowns, city vs countryside · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về thành phố, thị trấn, quê hương và cuộc sống thành thị – nông thôn để mô tả nơi mình sống và viết bài về vấn đề của thành phố lớn.",
+    goal: "30 từ về thành phố và quê hương.",
     words: [
       { w: "population", p: "n", m: "dân số", ex: "New York has a population of over seven million." },
       { w: "urban area", p: "n", m: "khu đô thị", ex: "The surrounding urban areas bring the total to 20 million." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Reported speech (say/tell, lùi thì, đổi đại từ & trạng từ) · Comparatives & superlatives of adjectives and adverbs",
-    goal: "Chuyển câu trực tiếp sang gián tiếp với động từ tường thuật ở hiện tại (không lùi thì) và quá khứ (lùi thì), đổi đại từ, trạng từ thời gian/nơi chốn; dùng so sánh hơn/nhất của tính từ và trạng từ (more quickly, the most beautifully, harder, better).",
+    goal: "Câu tường thuật; so sánh tính từ, trạng từ.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Reported speech", html: "<ul><li>Động từ tường thuật ở <b>hiện tại</b> (say, note, point out, claim): <b>không lùi thì</b> – <i>People say (that) New York's fame <b>extends</b> beyond its architecture.</i></li><li>Động từ tường thuật ở <b>quá khứ</b> (said, told): <b>lùi thì</b> – am/is → was · are → were · V(s) → V2 · will → would · can → could · have V3 → had V3</li><li>Đổi đại từ: I → he/she, my → his/her, we → they · Trạng từ: here → there, now → then, today → that day, tomorrow → the next day</li><li><b>say</b> (that)… · <b>tell</b> + người + (that)…</li></ul><p class='ex'>James: \"I <b>live</b> in the countryside.\" → James said that he <b>lived</b> in the countryside.</p>" },
@@ -118,7 +118,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Gap-filling: New York City · My Hometown",
-    goal: "Nghe bài mô tả thành phố và thị trấn; điền đúng danh từ/động từ (ONE WORD), chú ý cấu trúc tường thuật (people say that…, experts point out that…) và từ mô tả địa điểm.",
+    goal: "Điền từ (ONE WORD).",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
       { type: "gap", title: "A. New York City", inst: "Nghe và điền <b>ONE WORD</b> vào mỗi chỗ trống.", audio: "../a/text1.mp3", voice: "bm_george",
@@ -143,7 +143,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "New York City · My Hometown · Matching headings, Matching information, Yes/No/Not Given",
-    goal: "Làm Matching headings và Matching information trên cùng bài đọc (phân biệt ý chính cả đoạn với chi tiết nhỏ); Yes/No/Not Given với thông tin được tường thuật (people say…, experts point out…).",
+    goal: "Matching headings, Matching information, YNNG.",
     passages: [
       { title: "Text 1 · New York City", paras: [
         "<span class='pl'>A</span> New York City, often described as the largest city in the United States and one of the largest in the world, boasts a population of over seven million people, with the surrounding urban areas bringing the total to about 20 million. People frequently note that New York City is not just vast in size but is also a global hub for financial, artistic, and media activities.",
@@ -208,7 +208,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Hometown & cities · Part 2: Describe your hometown · Part 3: City vs countryside",
-    goal: "Trả lời Part 1 về quê hương và thành phố; nói Part 2 mô tả quê hương (vị trí, con người, địa điểm, cảm nhận); Part 3 so sánh thành phố – nông thôn bằng so sánh hơn/nhất và tường thuật ý kiến (people say that…).",
+    goal: "Part 1–2 quê hương; Part 3 thành phố vs nông thôn.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Hometown", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -232,7 +232,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Problems & Opinion: Life in big cities",
-    goal: "Viết bài Task 2 hai câu hỏi (What are the problems? Should governments…?): mỗi thân bài trả lời một câu hỏi, có câu chủ đề + 2 ý + giải thích/ví dụ; dùng từ nối (Firstly, In addition, As a result, Consequently).",
+    goal: "Task 2 hai câu hỏi (Two-part question).",
     sections: [
       { type: "rules", title: "Template: Two-part question (Problems + Opinion)", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase + <i>This essay will discuss two major problems, … and …, which I believe should lead governments to…</i></li><li><b>Body 1 – Problems:</b> topic sentence → <i>One of the most serious problems is…</i> (lack of space → small apartments → stress) → <i>In addition,…</i> (traffic congestion → stuck on the street)</li><li><b>Body 2 – Opinion:</b> <i>In my opinion, governments should… Firstly,… This means that… Secondly,… Consequently,…</i></li><li><b>Conclusion:</b> <i>In conclusion, city residents nowadays have to face… and personally, I believe that…</i></li></ul>" },

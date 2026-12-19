@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Public transport, traffic congestion & solutions · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về giao thông công cộng, tắc đường và giải pháp để đọc hiểu, nói về chuyến đi và viết bài Task 2 về phương tiện giao thông.",
+    goal: "30 từ về giao thông.",
     words: [
       { w: "public transportation", p: "n", m: "giao thông công cộng (= public transport)", ex: "Most of the world's population uses public transportation." },
       { w: "subway system", p: "n", m: "hệ thống tàu điện ngầm", ex: "Tokyo has one of the busiest subway systems in the world." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Future: be going to · present continuous · will/won't · To V / V-ing / bare V",
-    goal: "Phân biệt be going to (dự định), hiện tại tiếp diễn (kế hoạch đã sắp xếp), will/won't (quyết định tức thì, dự đoán) để nói về chuyến đi; dùng đúng to V, V-ing và động từ nguyên mẫu (bare V) sau động từ, giới từ, help/make/let/modal.",
+    goal: "will / be going to / hiện tại tiếp diễn; to V, V-ing, bare V.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Thì tương lai", html: "<ul><li><b>be going to + V</b>: dự định đã có từ trước; dự đoán có căn cứ: <i>I'm going to visit Da Lat this summer. Look at those clouds – it's going to rain.</i></li><li><b>be + V-ing</b> (hiện tại tiếp diễn): kế hoạch đã sắp xếp (vé, giờ, người): <i>We're flying to Hue on Friday.</i></li><li><b>will / won't + V</b>: quyết định ngay lúc nói, lời hứa, dự đoán theo ý kiến: <i>I'm tired. I'll take a taxi. I think the trip will be fun.</i></li></ul>" },
@@ -122,7 +122,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Part 2 MCQ: A city day trip · Gap-filling: Straphanger · Traffic Jams",
-    goal: "Nghe độc thoại kiểu IELTS Part 2 (MCQ): đọc trước câu hỏi, nhận ra thông tin bị thay đổi/bẫy; nghe bài nói học thuật về giao thông và điền từ chính xác.",
+    goal: "Part 2 MCQ; điền từ.",
     note: "Nghe tối đa 2 lần trước khi nộp. Phần A: đọc kỹ câu hỏi trước khi bấm nghe.",
     sections: [
       { type: "mcq", title: "A. A day trip by public transport – Part 2 MCQ", inst: "Choose the correct letter, <b>A, B or C</b>.", audio: "../a/trip.mp3", voice: "bf_emma",
@@ -165,7 +165,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "Straphanger · Traffic Jams – No End in Sight · MCQ, TFNG, Matching information",
-    goal: "Làm MCQ (loại phương án sai bằng chứng cứ trong bài), True/False/Not Given với số liệu, và Matching information (tìm đoạn chứa thông tin).",
+    goal: "MCQ, TFNG, Matching information.",
     passages: [
       { title: "Text 1 · Straphanger", paras: [
         "Today, there are 600 million cars in the world. That may seem like a lot. However, with over 7 billion people on our planet, most of the world's population chooses to use public transportation to get around. The number of people deciding to use public transportation continues to rise. Subway systems worldwide carry 155 million passengers each day, which is more than 30 times the number carried by all the world's airplanes. Every day in Tokyo, passengers take more than 40 million rides on public transportation.",
@@ -219,7 +219,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Transport · Part 2: A trip you plan to go on in the near future",
-    goal: "Trả lời Part 1 về phương tiện đi lại; nói Part 2 về một chuyến đi sắp tới, dùng đúng be going to / hiện tại tiếp diễn / will cho kế hoạch, sắp xếp và dự đoán.",
+    goal: "Part 1 đi lại; Part 2 chuyến đi sắp tới.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Transport", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -238,7 +238,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Opinion (Agree/Disagree): Public transport vs private vehicles",
-    goal: "Viết bài Task 2 dạng Opinion: mở bài paraphrase + nêu rõ quan điểm, 2 đoạn thân bài mỗi đoạn 1 lý do chính có giải thích và ví dụ (dùng từ vựng Straphanger, Traffic Jams), kết bài nhắc lại quan điểm.",
+    goal: "Task 2 Opinion.",
     sections: [
       { type: "rules", title: "Template: Opinion essay", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase đề + <i>I completely agree with this view because…</i> (nêu 2 lý do)</li><li><b>Body 1:</b> <i>The main reason why I believe this is that…</i> → giải thích → <i>For example,…</i></li><li><b>Body 2:</b> <i>Another reason is that…</i> → giải thích → ví dụ/kết quả</li><li><b>Conclusion:</b> <i>In conclusion, I strongly believe that… because…</i></li></ul><p class='ex'>Có thể thêm 1 câu nhượng bộ: <i>Although private vehicles are more convenient, …</i></p>" }

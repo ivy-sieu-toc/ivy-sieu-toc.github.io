@@ -5,7 +5,7 @@ window.LT_WEEK = {
 
   vocab: {
     sub: "Tet, Christmas & festivals around the world · 30 từ",
-    goal: "Nhớ nghĩa, phát âm và dùng đúng 30 từ/cụm từ về lễ hội (Tết, Giáng sinh, Trung thu) để mô tả hoạt động, ý nghĩa lễ hội khi nói và viết.",
+    goal: "30 từ về lễ hội.",
     words: [
       { w: "commemorate", p: "v", m: "tưởng nhớ, kỷ niệm", ex: "Hung Kings' Festival commemorates the founders of the nation." },
       { w: "cherish", p: "v", m: "trân trọng, yêu quý", ex: "We cherish the time we spend with our grandparents at Tet." },
@@ -74,7 +74,7 @@ window.LT_WEEK = {
 
   grammar: {
     sub: "Relative clauses (who, which, that, whose, when, where) · Reduced relative clauses (V-ing / V3)",
-    goal: "Dùng đúng đại từ/trạng từ quan hệ trong mệnh đề xác định và không xác định (có dấu phẩy); rút gọn mệnh đề quan hệ bằng V-ing (chủ động) và V3/ed (bị động) để viết câu mô tả lễ hội.",
+    goal: "Mệnh đề quan hệ và rút gọn.",
     sections: [
       { type: "rules", title: "Ghi nhớ nhanh", items: [
         { h: "Đại từ / trạng từ quan hệ", html: "<ul><li><b>who</b>: người · <b>which</b>: vật, hoặc cả mệnh đề phía trước · <b>that</b>: người/vật (chỉ trong MĐ xác định, không sau dấu phẩy)</li><li><b>whose</b> + danh từ: sở hữu · <b>when</b>: thời gian · <b>where</b>: nơi chốn (= in/at which)</li></ul><p class='ex'>Tet is a time <b>when</b> families reunite. · The family, <b>whose</b> traditions are old, gathers every year.</p>" },
@@ -121,7 +121,7 @@ window.LT_WEEK = {
 
   nghe: {
     sub: "Gap-filling: Christmas Magic · Tet holiday",
-    goal: "Nghe bài mô tả lễ hội; điền danh từ/cụm động từ (NO MORE THAN TWO WORDS), nhận ra mệnh đề quan hệ khi nghe và viết đúng chính tả từ vựng lễ hội.",
+    goal: "Điền từ bài mô tả lễ hội.",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
       { type: "gap", title: "A. Christmas Magic: A Time for Love, Laughter, and Tradition", inst: "Nghe và điền <b>NO MORE THAN TWO WORDS</b>.", audio: "../a/text1.mp3", voice: "bf_emma",
@@ -147,7 +147,7 @@ window.LT_WEEK = {
 
   doc: {
     sub: "The Diversity in Global Traditions · Christmas Magic · Matching names, TFNG, YNNG, Gap-filling",
-    goal: "Làm dạng Matching (nối mô tả với tên lễ hội) bằng từ đồng nghĩa (illuminated = lit, honour the harvest…); phân biệt FALSE/NO với NOT GIVEN; hoàn thành câu NO MORE THAN TWO WORDS.",
+    goal: "Matching, TFNG / YNNG, hoàn thành câu.",
     passages: [
       { title: "Text 1 · The Diversity in Global Traditions", paras: [
         "Traditions, cultures, and festivals are important parts of human life. They show the different ways people celebrate their heritage and beliefs. These elements help shape the identity of societies and provide a sense of belonging.",
@@ -201,7 +201,7 @@ window.LT_WEEK = {
 
   noi: {
     sub: "Part 1: Festivals & celebrations · Part 2: An important festival in your country",
-    goal: "Trả lời Part 1 theo công thức Answer → Explain → Example, so sánh Tết và Trung thu bằng whereas/by contrast/meanwhile; nói Part 2 mô tả một lễ hội quan trọng, dùng mệnh đề quan hệ.",
+    goal: "Part 1 so sánh lễ hội; Part 2 một lễ hội.",
     note: "Bấm 🎙 Ghi âm → nói → ⏹ Dừng → nghe lại.",
     sections: [
       { type: "speak", title: "Part 1 – Festivals and celebrations", time: "Answer → Explain → Example (2–4 câu)", items: [
@@ -220,7 +220,7 @@ window.LT_WEEK = {
 
   viet: {
     sub: "Writing Task 2 – Problem & Solution: Traditional celebrations",
-    goal: "Viết bài Task 2 dạng Problems – Solutions: mở bài paraphrase + nêu nội dung, 1–2 đoạn vấn đề có lý do/ví dụ, 1 đoạn giải pháp tương ứng, kết bài tóm tắt + khuyến nghị; dùng mệnh đề quan hệ để nối ý.",
+    goal: "Task 2 Problems – Solutions.",
     sections: [
       { type: "rules", title: "Template: Problems & Solutions", items: [
         { h: "Bố cục 4 đoạn", html: "<ul><li><b>Introduction:</b> paraphrase đề + <i>In the following essay, I will discuss some of the problems this causes and offer some solutions.</i></li><li><b>Body 1 – Problems:</b> <i>One of the main problems is that… This could be caused by… Perhaps the most significant problem, however, is that…</i></li><li><b>Body 2 – Solutions:</b> <i>I believe the solutions to these problems are simple. First,… Secondly, and perhaps more importantly,…</i> (mỗi vấn đề có giải pháp)</li><li><b>Conclusion:</b> tóm tắt, không thêm ý mới, kết bằng khuyến nghị/dự đoán.</li></ul>" },
