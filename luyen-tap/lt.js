@@ -128,7 +128,7 @@ ${extraHtml(W, null, "../")}
     const showP = (i) => { m.querySelectorAll(".ptabs button").forEach((x) => x.classList.toggle("on", x.dataset.p === String(i))); m.querySelectorAll(".pp").forEach((p) => p.hidden = p.dataset.p !== String(i)); };
     m.querySelectorAll(".ptabs button").forEach((b) => b.onclick = () => showP(b.dataset.p));
     m.querySelectorAll("section[data-sp]").forEach((s) => s.addEventListener("focusin", () => showP(s.dataset.sp)));
-    wireFlash(m, W); wireAudio(m); wireSpeak(m, saved, save); wireEssay(m, saved, save);
+    wireFlash(m, W); wireAudio(m); wireSpeak(m, saved, save, id); wireEssay(m, saved, save);
     const nameEl = document.getElementById("name");
     nameEl.value = saved.name || ""; nameEl.addEventListener("input", () => { saved.name = nameEl.value; save(); });
     if (window.ST) { ST.guard(); ST.fillName("#name"); }
@@ -258,7 +258,8 @@ ${extraHtml(W, null, "../")}
           const card = it.card ? `<div class="cuecard"><b>${E(it.card.topic)}</b><br>You should say:<ul>${it.card.say.map((x) => `<li>${E(x)}</li>`).join("")}</ul>${it.card.end ? E(it.card.end) : ""}</div>` : "";
           const time = it.card ? "Chuẩn bị 1 phút, nói 1–2 phút" : sec.time || "Trả lời 2–4 câu";
           return `<div class="sq q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div>${it.card ? "<b>Part 2 – Cue card</b>" : E(it.q)}<div class="msg">${E(time)}</div></div></div>${card}
-<div class="rec" data-k="${k}"><button class="b" type="button" data-act="rec">🎙 Ghi âm</button><span class="t"></span></div>
+<div class="rec" data-k="${k}" data-q="${E(it.card ? it.card.topic + " You should say: " + it.card.say.join("; ") + (it.card.end ? "; " + it.card.end : "") : it.q)}" data-p="${it.card ? 2 : /part\s*3/i.test(sec.title || "") ? 3 : 1}"><button class="b" type="button" data-act="rec">🎙 Ghi âm</button><span class="t"></span></div>
+<div class="live msg" id="live-${k}" style="margin-left:40px"></div><div id="fbk-${k}" style="margin-left:40px"></div>
 ${it.ideas ? `<div class="phr" style="margin-left:40px">${it.ideas.map((x) => `<span>${E(x)}</span>`).join("")}</div>` : ""}
 ${it.model ? `<details class="model"><summary>Bài mẫu tham khảo (đọc sau khi đã tự nói)</summary><div>${it.model.split("\n").map((p) => `<p style="margin:0 0 8px">${E(p)}</p>`).join("")}</div></details>` : ""}</div>`;
         }).join("") + (sec.phrases ? `<div class="rule" style="margin-top:12px"><h3>Cụm từ nên dùng</h3><div class="phr">${sec.phrases.map((x) => `<span>${E(x)}</span>`).join("")}</div></div>` : "");
@@ -334,18 +335,26 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
     });
   }
   /* ---------- ghi âm (Nói) ---------- */
-  function wireSpeak(m, saved, save) {
-    m.querySelectorAll(".rec").forEach((box) => {
-      const k = box.dataset.k, btn = box.querySelector("[data-act=rec]"), t = box.querySelector(".t");
+  function wireSpeak(m, saved, save, id) {
+    const boxes = m.querySelectorAll(".rec"); if (!boxes.length) return;
+    const gaReady = window.GA ? Promise.resolve() : new Promise((ok) => { const s = document.createElement("script"); s.src = ROOT() + "ghi-am.js?v=1"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+    const MAX = { 1: 20, 2: 120, 3: 40 };
+    async function feedback(k, fb, d) { await gaReady; if (window.GA) fb.innerHTML = GA.feedback(d.kq, d.tr, d.est, d.errs) + (d.note ? `<p class="msg">${d.note}</p>` : ""); }
+    boxes.forEach((box) => {
+      const k = box.dataset.k, btn = box.querySelector("[data-act=rec]"), t = box.querySelector(".t"), fb = m.querySelector("#fbk-" + k), live = m.querySelector("#live-" + k);
+      const q = box.dataset.q, part = +box.dataset.p || 1;
       if (saved.v[k + "-rec"]) t.textContent = "✓ Đã ghi âm (" + saved.v[k + "-rec"] + "s)";
-      let rec, chunks, start, timer, stream;
+      if (saved.v[k + "-fb"]) feedback(k, fb, saved.v[k + "-fb"]);
+      let rec, chunks, start, timer, stream, srh;
       btn.onclick = async () => {
         if (rec && rec.state === "recording") { rec.stop(); return; }
         if (!navigator.mediaDevices || !window.MediaRecorder) { t.textContent = "Trình duyệt không ghi âm được – em dùng Chrome/Safari mới nhé."; return; }
         try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { t.textContent = "Em cho phép dùng micro để ghi âm nhé."; return; }
+        await gaReady;
         chunks = []; rec = new MediaRecorder(stream);
         rec.ondataavailable = (e) => chunks.push(e.data);
-        rec.onstop = () => {
+        srh = window.GA ? GA.sr((x) => (live.textContent = x.split(" ").slice(-25).join(" "))) : null;
+        rec.onstop = async () => {
           clearInterval(timer); stream.getTracks().forEach((x) => x.stop());
           const sec = Math.round((Date.now() - start) / 1000), blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }), url = URL.createObjectURL(blob);
           box.querySelectorAll("audio,a.dl").forEach((x) => x.remove());
@@ -354,6 +363,19 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
           const a = document.createElement("audio"); a.controls = true; a.src = url; box.appendChild(a);
           const d = document.createElement("a"); d.className = "dl b ghost"; d.href = url; d.download = "noi-" + k + (/(mp4|aac)/.test(blob.type) ? ".m4a" : ".webm"); d.textContent = "⬇ Tải về"; d.style.textDecoration = "none"; box.appendChild(d);
           if (sec >= 3) { saved.v[k + "-rec"] = sec; save(); }
+          const tr = srh ? await srh.stop() : null; live.textContent = "";
+          if (sec < 3 || !window.GA) return;
+          /* điểm ước tính + lỗi máy bắt được (khi chưa có AI) */
+          const local = async () => { try { const SC = await GA.score(); return { est: tr ? SC.estimate(part, [{ tr, dur: sec, max: MAX[part], voiced: sec * 0.8, pauses: 0, conf: 0 }]) : null, errs: tr ? SC.itemErrors(tr) : [] }; } catch (e) { return { est: null, errs: [] }; } };
+          let data;
+          if (GA.can() && !GV()) {
+            fb.innerHTML = `<p class="msg">⏳ Đang lưu bài nói cho cô và chấm… (khoảng 20–40 giây)</p>`;
+            try {
+              const j = await GA.save({ bai: id, cau: k, cau_hoi: q, giay: sec, blob, tr, grade: true });
+              data = Object.assign({ kq: j.kq, tr }, j.kq && !j.kq.loi ? {} : await local(), { note: "✓ Đã lưu ghi âm cho cô." });
+            } catch (e) { data = Object.assign({ kq: null, tr }, await local(), { note: "⚠ Chưa lưu được cho cô: " + E(e.message) + " Em ghi lại để thử lần nữa." }); }
+          } else data = Object.assign({ kq: null, tr }, await local(), { note: GV() ? "" : "Em đăng nhập tài khoản học viên để bài nói được lưu cho cô và chấm bằng AI." });
+          saved.v[k + "-fb"] = data; save(); feedback(k, fb, data);
         };
         rec.start(); start = Date.now(); btn.textContent = "⏹ Dừng"; btn.classList.add("stop");
         timer = setInterval(() => t.textContent = "● " + Math.round((Date.now() - start) / 1000) + "s", 500);

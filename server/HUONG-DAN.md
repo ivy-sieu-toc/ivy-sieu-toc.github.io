@@ -52,3 +52,13 @@ Chưa bật thì bài vẫn chạy, nhưng điểm chỉ là ước tính tự �
 
 Tuỳ chọn: `AI_LIMIT` (số lần chấm mỗi tài khoản mỗi ngày, mặc định 30, mỗi bài thi dùng 3 lần), `GEMINI_MODEL` (mặc định `gemini-flash-latest`).
 Lưu ý: ghi âm của học viên được gửi tới Google để chấm. Với khoá miễn phí, Google có thể dùng dữ liệu để cải thiện sản phẩm; muốn tránh thì bật thanh toán cho dự án Google Cloud của khoá.
+
+## Lưu ghi âm bài Nói vào Google Drive (mọi bài Speaking)
+Khi học viên đã đăng nhập ghi âm (bài Nói theo tuần, Speaking Mock Test, đề Speaking cuối khoá), file mp3 được lưu vào Google Drive của tài khoản chạy Apps Script, thư mục **IVY Siêu tốc – Ghi âm / <tên lớp>**. Mỗi câu giữ bản ghi mới nhất (ghi lại thì bản cũ vào Thùng rác). Danh sách nằm ở trang **GhiAm** của Sheet: câu hỏi, số giây, bản ghi chữ, lỗi đã sửa, điểm 4 tiêu chí.
+Cô nghe lại trên trang Giáo viên: **Bảng điểm** → bấm vào ô điểm của em → mục **🎙 Ghi âm** → **▶ Nghe**.
+
+Bật (làm 1 lần sau khi dán `Code.gs` mới):
+1. Apps Script: chọn hàm **setup** → **▶ Chạy** → Google hỏi thêm quyền **Google Drive** → **Xem xét quyền → Nâng cao → Đi tới … → Cho phép**.
+2. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.**
+
+Có `GEMINI_KEY` thì mỗi câu ở bài Nói theo tuần được AI nghe lại: ghi bản chữ, sửa ngữ pháp + phát âm, chấm 4 tiêu chí, viết bản nâng cấp. Chưa có thì web dùng chữ trình duyệt nghe được (Chrome/Edge máy tính) và ước tính điểm.

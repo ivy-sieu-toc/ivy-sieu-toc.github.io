@@ -137,6 +137,11 @@ function show(id){['login','noapi','app'].forEach(x=>$(x).hidden=x!==id)}
 function modal(h){$('mbody').innerHTML=h;$('mod').hidden=false}
 $('mx').onclick=()=>$('mod').hidden=true;$('mod').onclick=e=>{if(e.target.id==='mod')$('mod').hidden=true};
 async function call(a,d){try{return await ST.call(a,Object.assign({token:S&&S.token},d||{}))}catch(e){if(/hết hạn/.test(e.message)){ST.set('gv',null);S=null;start()}throw e}}
+/* ghi âm bài Nói của học viên (lưu trên Google Drive của cô) */
+async function recs(hv,bai){const el=$('recs');if(!el)return;el.innerHTML='<p class="muted small">Đang tìm ghi âm…</p>';
+ try{const j=await call('gvRecs',{hv,bai});const r=(j.recs||[]).sort((a,b)=>String(a.cau).localeCompare(String(b.cau),'vi',{numeric:true}));
+  el.innerHTML=r.length?`<h3 style="margin:14px 0 6px">🎙 Ghi âm (${r.length})</h3>`+r.map(x=>`<div style="border-top:1px solid var(--line);padding:10px 0"><b>${E(x.cau)}</b> · ${E(x.cau_hoi)}<div class="muted small">${E(x.giay)} giây · ${E(x.ngay)}${x.diem?' · '+E(x.diem):''}</div><button class="btn sm" data-au="${E(x.id)}">▶ Nghe</button>${x.transcript?`<p style="margin:6px 0"><i>${E(x.transcript)}</i></p>`:''}${x.nhan_xet?`<pre class="pre">${E(x.nhan_xet)}</pre>`:''}</div>`).join(''):''}
+ catch(x){el.innerHTML=/Không có thao tác/.test(x.message)?'<p class="muted small">Để nghe ghi âm, cô dán Code.gs mới vào Apps Script và triển khai phiên bản mới.</p>':`<p class="muted small">${E(x.message)}</p>`}}
 async function start(){
  if(!ST.api())return show('noapi');
  if(!S)return show('login');
@@ -241,7 +246,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
  else if(d.ua){if(!confirm('Bỏ giao bài này? (điểm đã nộp vẫn giữ)'))return;await call('unassign',{id:d.ua});await load()}
  else if(d.cp){const u=SITE+d.cp+'/';try{await navigator.clipboard.writeText(u);b.textContent='✓ Đã copy'}catch(x){prompt('Link bài:',u)}}
  else if(d.dt){const [hv,bai]=d.dt.split('|');const j=await call('detail',{hv,bai});const k=j.kq,h=D.students.find(x=>x.id===hv);
-  modal(k?`<h3>${E(h?h.ho_ten:'')} · ${E(LB[bai]?LB[bai].title:bai)}</h3><p><b>${E(k.dung)}/${E(k.tong)}</b> (${E(k.phan_tram)}%) · nộp lúc ${E(k.lan_cuoi)}${+k.so_lan>1?' · '+E(k.so_lan)+' lần':''}</p><pre class="pre">${E(k.chi_tiet)}</pre>`:'<p>Chưa có bài làm.</p>')}
+  modal(k?`<h3>${E(h?h.ho_ten:'')} · ${E(LB[bai]?LB[bai].title:bai)}</h3><p><b>${E(k.dung)}/${E(k.tong)}</b> (${E(k.phan_tram)}%) · nộp lúc ${E(k.lan_cuoi)}${+k.so_lan>1?' · '+E(k.so_lan)+' lần':''}</p><pre class="pre">${E(k.chi_tiet)}</pre><div id="recs"></div>`:'<p>Chưa có bài làm.</p><div id="recs"></div>');
+  recs(hv,bai)}
+ else if(d.au){b.disabled=true;b.textContent='⏳ Đang tải…';try{const j=await call('gvAudio',{id:d.au});const bin=atob(j.audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob([u8],{type:j.mime}));a.style.cssText='width:100%;max-width:420px;height:40px';b.replaceWith(a);a.play().catch(()=>{})}catch(x){b.disabled=false;b.textContent='▶ Nghe';throw x}}
  }catch(x){alert(x.message);b.disabled=false}});
 start();
 </script>

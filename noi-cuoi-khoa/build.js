@@ -1,7 +1,7 @@
 /* Tạo noi-cuoi-khoa/data.js, thư mục từng đề (dNN), danh sách câu cần thu âm (audio.json) và khối lessons.js.
  * Chạy từ gốc repo: node noi-cuoi-khoa/build.js (rồi chạy server tạo audio nếu đổi câu hỏi). */
 const fs = require("fs"), path = require("path");
-const ROOT = path.join(__dirname, ".."), D = __dirname, V = "1";
+const ROOT = path.join(__dirname, ".."), D = __dirname, V = "2";
 const S = require("./src.js");
 global.window = {}; eval(fs.readFileSync(path.join(ROOT, "noi-work-study", "data.js"), "utf8"));
 const MK = window.MOCK, mock = {};
@@ -64,6 +64,7 @@ for (const c of cards) {
 <script>ST.guard()</script>
 <script src="../data.js?v=${V}"></script>
 <script>window.MOCK = NCK.make(${c.n})</script>
+<script src="../../ghi-am.js?v=1"></script>
 <script src="../score.js?v=${V}"></script>
 <script src="../app.js?v=${V}"></script>`));
 }

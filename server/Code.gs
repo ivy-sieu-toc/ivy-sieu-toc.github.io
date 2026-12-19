@@ -7,7 +7,8 @@ const SHEETS = {
   Lop: ['id', 'ten', 'ma_lop', 'gv', 'ngay_tao'],
   HocVien: ['id', 'lop', 'ho_ten', 'ten_dn', 'mat_khau', 'ngay_tao'],
   BaiGiao: ['id', 'lop', 'bai', 'han', 'ghi_chu', 'ngay_giao'],
-  KetQua: ['hv', 'lop', 'ho_ten', 'bai', 'dung', 'tong', 'phan_tram', 'chi_tiet', 'so_lan', 'lan_dau', 'lan_cuoi']
+  KetQua: ['hv', 'lop', 'ho_ten', 'bai', 'dung', 'tong', 'phan_tram', 'chi_tiet', 'so_lan', 'lan_dau', 'lan_cuoi'],
+  GhiAm: ['id', 'hv', 'lop', 'ho_ten', 'bai', 'cau', 'cau_hoi', 'giay', 'file', 'transcript', 'nhan_xet', 'diem', 'ngay']
 };
 
 /* ---------- cài đặt ---------- */
@@ -39,6 +40,10 @@ function doGet() { return json_({ ok: true, app: 'IVY Siêu tốc' }); }
 function doPost(e) {
   let req = {};
   try { req = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return json_({ ok: false, error: 'Dữ liệu gửi lên không hợp lệ.' }); }
+  if (REC_[req.action]) { /* ghi âm Nói: lưu Drive + chấm AI, chạy lâu nên tự giữ khoá khi ghi Sheet */
+    try { const o = REC_[req.action](req) || {}; o.ok = true; return json_(o); }
+    catch (x) { return json_({ ok: false, error: String(x && x.message || x) }); }
+  }
   if (req.action === 'grade' || req.action === 'gradeW' || req.action === 'aiStatus') { /* chấm AI: chạy lâu, không giữ khoá Sheet */
     try { const o = (req.action === 'grade' ? grade_ : req.action === 'gradeW' ? gradeW_ : aiStatus_)(req) || {}; o.ok = true; return json_(o); }
     catch (x) { return json_({ ok: false, error: String(x && x.message || x) }); }
@@ -371,4 +376,89 @@ function gradeW_(r) {
   out.errors = (out.errors || []).slice(0, 12);
   out.model = model;
   return { kq: out };
+}
+
+
+/* ---------- lưu ghi âm Nói vào Google Drive + bản ghi chữ, sửa lỗi, điểm 4 tiêu chí ----------
+ * File mp3 nằm trong thư mục Drive "IVY Siêu tốc – Ghi âm" / <tên lớp> của tài khoản chạy Apps Script.
+ * Mỗi học viên giữ 1 bản ghi mới nhất cho mỗi câu (ghi lại thì bản cũ vào Thùng rác). Danh sách ở trang GhiAm. */
+const REC_ = {
+  saveRec(r) {
+    const t = hv_(r), hv = t.hv;
+    const bai = String(r.bai || '').slice(0, 80), cau = String(r.cau || '').slice(0, 40);
+    if (!bai || !cau) throw new Error('Thiếu mã bài / câu.');
+    const audio = String(r.audio || ''); if (!audio) throw new Error('Không có file ghi âm.');
+    if (audio.length > 12e6) throw new Error('File ghi âm quá dài.');
+    const cls = rows_('Lop').find((c) => c.id === hv.lop) || {};
+    const name = [hv.ho_ten, bai.replace(/\//g, '-'), cau, Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HHmm')].join(' · ') + '.mp3';
+    const file = recFolder_(cls.ten || hv.lop).createFile(Utilities.newBlob(Utilities.base64Decode(audio), 'audio/mpeg', name));
+    let kq = null, tr = String(r.tr || '').slice(0, 5000), nx = String(r.nhan_xet || '').slice(0, 8000), diem = String(r.diem || '').slice(0, 200);
+    if (r.grade && PropertiesService.getScriptProperties().getProperty('GEMINI_KEY')) {
+      try { kq = gradeOne_(r, 'hv-' + hv.id, audio); } catch (x) { kq = { loi: String(x && x.message || x) }; }
+      if (kq && !kq.loi) {
+        tr = kq.transcript || tr; diem = 'FC ' + kq.fc + ' · LR ' + kq.lr + ' · GRA ' + kq.gra + ' · P ' + kq.p;
+        nx = [(kq.errors || []).map((e) => '✗ ' + e.sai + ' → ' + e.dung + ' (' + e.vi + ')').join('\n'), (kq.pron || []).map((e) => '🔈 ' + e.tu + ': ' + e.loi).join('\n'), kq.better ? 'Bản nâng cấp: ' + kq.better : '', kq.nhan_xet || ''].filter(Boolean).join('\n');
+      }
+    }
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try {
+      ensureSheet_('GhiAm');
+      const old = rows_('GhiAm').find((x) => x.hv === hv.id && x.bai === bai && x.cau === cau);
+      const row = { hv: hv.id, lop: hv.lop, ho_ten: hv.ho_ten, bai: bai, cau: cau, cau_hoi: String(r.cau_hoi || '').slice(0, 600), giay: +r.giay || 0, file: file.getId(), transcript: tr, nhan_xet: nx, diem: diem, ngay: now_() };
+      if (old) { try { DriveApp.getFileById(old.file).setTrashed(true); } catch (x) {} updWhere_('GhiAm', (x) => x.id === old.id, row); row.id = old.id; }
+      else { row.id = id_(); add_('GhiAm', row); }
+      return { id: row.id, kq: kq };
+    } finally { lock.releaseLock(); }
+  },
+  /* giáo viên: danh sách ghi âm của 1 học viên (cả bài hoặc mọi bài) */
+  gvRecs(r) {
+    ownHv_(r, r.hv); ensureSheet_('GhiAm');
+    return { recs: rows_('GhiAm').filter((x) => x.hv === r.hv && (!r.bai || x.bai === r.bai)) };
+  },
+  /* giáo viên: lấy file ghi âm để nghe */
+  gvAudio(r) {
+    ensureSheet_('GhiAm'); const x = rows_('GhiAm').find((y) => y.id === r.id); if (!x) throw new Error('Không thấy bản ghi.');
+    ownHv_(r, x.hv);
+    return { mime: 'audio/mpeg', audio: Utilities.base64Encode(DriveApp.getFileById(x.file).getBlob().getBytes()) };
+  }
+};
+function ensureSheet_(n) {
+  const ss = SpreadsheetApp.getActive(); if (ss.getSheetByName(n)) return;
+  const sh = ss.insertSheet(n); sh.appendRow(SHEETS[n]); sh.setFrozenRows(1); sh.getRange(1, 1, 1, SHEETS[n].length).setFontWeight('bold');
+}
+function recFolder_(lop) {
+  const P = PropertiesService.getScriptProperties();
+  let root; try { root = DriveApp.getFolderById(P.getProperty('GHIAM_FOLDER')); } catch (x) { root = null; }
+  if (!root || root.isTrashed()) { root = DriveApp.createFolder('IVY Siêu tốc – Ghi âm'); P.setProperty('GHIAM_FOLDER', root.getId()); }
+  const it = root.getFoldersByName(lop); return it.hasNext() ? it.next() : root.createFolder(lop);
+}
+/* chấm 1 câu trả lời Nói: bản ghi chữ, lỗi ngữ pháp/từ vựng, phát âm, 4 tiêu chí */
+function gradeOne_(r, who, audio) {
+  const P = PropertiesService.getScriptProperties(), key = P.getProperty('GEMINI_KEY');
+  const lim = +(P.getProperty('AI_LIMIT') || 30), cache = CacheService.getScriptCache(), ck = 'ai-' + who + '-' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
+  const used = +(cache.get(ck) || 0); if (used >= lim * 3) throw new Error('Hôm nay em đã dùng hết lượt chấm AI. Mai thử lại nhé.');
+  cache.put(ck, String(used + 1), 21600);
+  const head = 'You are a strict, experienced IELTS Speaking examiner. A Vietnamese teenager recorded ONE answer to a speaking practice question. Grade it exactly as in a real IELTS test: do NOT be generous, never round up, judge only what you actually hear. ' + BANDS_ +
+    'Give each criterion a WHOLE band 0-9 based on this answer only (a very short answer gives little evidence: FC/LR/GRA at most 4-5; silence = 0-1). ' +
+    'Transcribe the recording yourself word for word, including hesitations like "uh", "um" and repetitions (the browser transcript is only a hint). ' +
+    'Write feedback in VIETNAMESE (keep English examples in English), short and concrete, quoting the student: errors = real grammar/vocabulary mistakes (sai -> dung, vi = short reason); pron = words clearly mispronounced (tu + loi, e.g. thiếu âm cuối /s/, sai trọng âm); better = an improved version of THE STUDENT\'S OWN answer (keep their ideas, fix errors, add a reason/example, band 6.5-7, natural spoken English); nhan_xet = 1-2 sentences overall comment. Return JSON only.';
+  const parts = [{ text: head }, { text: 'Question: ' + String(r.cau_hoi || '').slice(0, 600) + ' | recorded ' + (+r.giay || 0) + ' s | browser transcript (hint): ' + String(r.tr || '(none)').slice(0, 3000) }, { inline_data: { mime_type: 'audio/mp3', data: audio } }];
+  const S = (t, o) => Object.assign({ type: t }, o || {}), crit = S('INTEGER');
+  const schema = S('OBJECT', { properties: { fc: crit, lr: crit, gra: crit, p: crit, transcript: S('STRING'),
+    errors: S('ARRAY', { items: S('OBJECT', { properties: { sai: S('STRING'), dung: S('STRING'), vi: S('STRING') }, required: ['sai', 'dung', 'vi'] }) }),
+    pron: S('ARRAY', { items: S('OBJECT', { properties: { tu: S('STRING'), loi: S('STRING') }, required: ['tu', 'loi'] }) }),
+    better: S('STRING'), nhan_xet: S('STRING') }, required: ['fc', 'lr', 'gra', 'p', 'transcript', 'errors', 'pron', 'better', 'nhan_xet'] });
+  const model = P.getProperty('GEMINI_MODEL') || 'gemini-flash-latest';
+  const call = (gc) => UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
+    payload: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: gc })
+  });
+  const gc = { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema };
+  let res = call(Object.assign({ thinkingConfig: { thinkingLevel: 'low' } }, gc));
+  if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = call(gc);
+  if (res.getResponseCode() !== 200) { cache.put(ck, String(used), 21600); throw new Error('AI chưa chấm được (' + res.getResponseCode() + ')'); }
+  const j = JSON.parse(res.getContentText()), txt = (((j.candidates || [])[0] || {}).content || {}).parts;
+  const out = JSON.parse((txt || []).map((x) => x.text || '').join(''));
+  ['fc', 'lr', 'gra', 'p'].forEach((k) => (out[k] = Math.max(0, Math.min(9, Math.round(+out[k] || 0)))));
+  return out;
 }

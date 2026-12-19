@@ -288,7 +288,7 @@ ${GV() ? teacherView() : ""}`;
     res.noEst = [1, 2, 3].some((p) => partItems(p).length && !res.parts[p]);
     res.est = SC.combine(res.parts); res.src = "est";
     results(res, false);
-    if (AI) grade(res);
+    if (AI) grade(res); else store(res);
   }
   async function toMp3(blob) {
     const ab = await blob.arrayBuffer();
@@ -314,19 +314,33 @@ ${GV() ? teacherView() : ""}`;
       await loadLame();
       const card = M.p2[res.card], jobs = [1, 2, 3].filter((p) => partItems(p).length).map(async (p) => {
         const it = partItems(p), items = [];
-        for (const a of it) items.push({ q: a.q, dur: a.dur, max: a.max, tr: a.tr || "", audio: a.dur >= 1 ? await toMp3(a.blob).catch(() => null) : null, mime: "audio/mp3" });
+        for (const a of it) items.push({ q: a.q, dur: a.dur, max: a.max, tr: a.tr || "", audio: a.dur >= 1 ? (a.mp3 = a.mp3 || await toMp3(a.blob).catch(() => null)) : null, mime: "audio/mp3" });
         const j = await ST.call("grade", { token: token(), part: p, items, card: p === 2 ? card.topic + " You should say: " + card.say.join("; ") + "; " + card.end : "" });
         return [p, j.kq];
       });
       const got = await Promise.all(jobs);
       res.ai = {}; got.forEach(([p, kq]) => (res.ai[p] = kq));
       res.final = SC.combine(res.ai); res.src = "ai";
-      save(res); results(res, false); report(res);
+      save(res); results(res, false); report(res); store(res);
     } catch (e) {
       set(`<div class="note bad">AI chưa chấm được: ${E(e.message || e)}. Điểm ở trên là ước tính tự động. <button class="b ghost" type="button" id="retry" style="min-height:38px">Thử chấm lại</button></div>`);
       const r = app.querySelector("#retry"); if (r) r.onclick = () => grade(res);
-      save(res); report(res);
+      save(res); report(res); store(res);
     }
+  }
+  /* lưu ghi âm từng câu vào Drive của cô (kèm bản ghi chữ, lỗi, điểm) để cô nghe lại trong Bảng điểm */
+  async function store(res) {
+    if (res.stored || !window.GA || !GA.can()) return; res.stored = true;
+    const el = () => app.querySelector("#saveBox"), set = (h) => { const b = el(); if (b) b.innerHTML = h; };
+    const list = Object.values(ans).filter((a) => a.dur >= 1).sort((a, b) => a.part - b.part || a.i - b.i).map((a) => {
+      const pa = res.ai && res.ai[a.part], it = pa && (pa.items || [])[a.i];
+      return { bai: M.id, cau: "P" + a.part + "." + (a.i + 1), cau_hoi: a.q, giay: a.dur, blob: a.blob, mp3: a.mp3, tr: (it && it.transcript) || a.tr || "",
+        diem: pa ? `Part ${a.part}: FC ${pa.fc} · LR ${pa.lr} · GRA ${pa.gra} · P ${pa.p}` : "",
+        nhan_xet: it ? [(it.errors || []).map((e) => "✗ " + e.sai + " → " + e.dung + " (" + e.vi + ")").join("\n"), (it.pron || []).map((e) => "🔈 " + e.tu + ": " + e.loi).join("\n"), it.better ? "Bản nâng cấp: " + it.better : ""].filter(Boolean).join("\n") : "" };
+    });
+    if (!list.length) return;
+    const ok = await GA.saveAll(list, (i, n) => set(`<p class="msg"><span class="spin"></span> Đang lưu ghi âm cho cô ${i + 1}/${n}… Đừng đóng trang.</p>`));
+    set(ok === list.length ? `<p class="msg">✓ Đã lưu ${ok} bản ghi âm cho cô.</p>` : `<div class="note">Đã lưu ${ok}/${list.length} bản ghi âm. Lỗi: ${E((list.find((x) => x.err) || {}).err || "")}</div>`);
   }
   function report(res) {
     if (!ST.get("hv")) return;
@@ -361,6 +375,7 @@ ${its.map(([k, x]) => item(res, k, x, p)).join("")}</section>`;
     <div class="crit">${CRIT.map(([k, en, vi]) => `<div class="cr"><span class="nm">${en} <span class="msg">· ${vi}</span></span><span class="val">${f[k]}</span><span class="tr"><i style="width:${(+f[k] || 0) / 9 * 100}%"></i></span><p>${note(k)}</p></div>`).join("")}</div>
   </div>
   <div id="aiBox">${!ai && res.noEst && !AI ? `<div class="note bad">Trình duyệt này không tạo được bản ghi chữ nên máy không ước tính được điểm. Em vẫn nghe lại bài và đọc bài mẫu bên dưới; để được chấm, dùng Chrome/Edge trên máy tính.</div>` : ""}${!ai && !old && AI === false && !res.noEst ? `<div class="note">Đây là điểm <b>ước tính</b> từ bản ghi chữ của trình duyệt (máy không nghe được ngữ điệu, không bắt hết lỗi). Thường điểm thật sẽ thấp hơn hoặc bằng. Khi cô bật chấm AI, bài sẽ được chấm kỹ hơn.</div>` : ""}</div>
+  <div id="saveBox"></div>
   <p class="msg">Cách tính: mỗi tiêu chí là band nguyên 0–9 (Part 1: 30%, Part 2: 40%, Part 3: 30%; lưng chừng thì làm tròn xuống). Overall = trung bình 4 tiêu chí, làm tròn tới .0 / .5 như IELTS. Phần nào bỏ qua tính 0.</p>
   <div class="row"><button class="b" type="button" id="again">Thi lại</button><button class="b ghost" type="button" id="copy">📋 Sao chép kết quả</button></div>
 </section>
