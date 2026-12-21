@@ -43,7 +43,7 @@
     guard() {
       if (ST._guarded) return; ST._guarded = true;
       if (!ST.api() || ST.get("gv")) return;
-      const id = ST.pageId(); if (!id || /^giao-vien/.test(id)) return;
+      const id = ST.pageId(); if (!id || /^(giao-vien|bai)$/.test(id)) return;
       const s = ST.get("hv");
       const d = document.createElement("div");
       d.style.cssText = "position:fixed;inset:0;z-index:99998;background:rgba(244,243,241,.98);display:grid;place-items:center;padding:20px;font:16px/1.6 system-ui,sans-serif;color:#26262E";
@@ -85,6 +85,6 @@
   /* Đáp án (#ivy-gv-check) chỉ dành cho tài khoản giáo viên */
   if (location.hash === "#ivy-gv-check" && ST.api() && !ST.get("gv")) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   /* Mọi trang bài đều được khoá, kể cả trang chưa gọi ST.guard() */
-  const auto = () => { if (ST.pageId() && !/^giao-vien/.test(ST.pageId())) ST.guard(); };
+  const auto = () => { if (ST.pageId() && !/^(giao-vien|bai)$/.test(ST.pageId())) ST.guard(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else setTimeout(auto, 0);
 })();

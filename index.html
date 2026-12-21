@@ -164,7 +164,7 @@ footer a{color:var(--muted)}
  </form>
 </div></div>
 
-<script src="config.js?v=20261218b"></script><script src="lessons.js?v=20261219z2"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261219b"></script>
+<script src="config.js?v=20261218b"></script><script src="lessons.js?v=20261219z2"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261221a"></script><script src="giao-bai.js?v=20261221a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),W=window.LT_WEEKS||[];
 /* bài lẻ gắn theo tuần (giống luyen-tap/lt.js) */
@@ -175,13 +175,19 @@ let ASG=null; /* danh sách bài cô giao (null = chưa tải) */
 const mode=()=>!ST.api()||GV()?'open':ST.get('hv')?'hv':'anon';
 const asgOf=id=>(ASG||[]).find(a=>a.bai===id);
 
-function status(a){if(a.kq)return`<span class="tag ok">✓ ${E(a.kq.dung)}/${E(a.kq.tong)}</span>`;
+/* bài cô tự soạn (form Giao bài mới) mở ở trang bai/ */
+const own=a=>!!(a&&a.nop),aHref=a=>own(a)?'bai/?id='+encodeURIComponent(a.id):href(a.bai);
+const aInfo=a=>{const l=LB[a.bai];return{ic:own(a)?`<span class="ic" style="color:var(--red)">${GB.icon((a.nop.split(',')[0]==='web'&&!l)?'web':a.nop.split(',')[0])}</span>`:`<span class="ic">${l?l.ic:'📄'}</span>`,title:a.ten||(l?l.title:a.bai),skill:l?l.skill:'Bài cô giao'}};
+const isDone=a=>!!(a.kq||a.np);
+function status(a){if(a.np&&a.np.diem!=='')return`<span class="tag ok">✓ ${E(a.np.diem)}/10</span>`;
+ if(a.kq&&a.kq.phan_tram!=='')return`<span class="tag ok">✓ ${E(a.kq.dung)}/${E(a.kq.tong)}</span>`;
+ if(a.np||a.kq)return'<span class="tag ok">✓ Đã nộp</span>';
  return a.han&&a.han<today()?'<span class="tag late">Quá hạn</span>':'<span class="tag todo">Chưa làm</span>'}
 /* 1 dòng bài: mở nếu là GV/không có máy chủ/đã được giao; còn lại khoá */
 function row(l){const m=mode(),a=asgOf(l.id);
  const inner=`<span class="ic">${l.ic}</span><div><b>${E(l.title)}</b><small>${E(l.sub||'')}${a&&a.han?' · Hạn '+dmy(a.han):''}</small></div>`;
  if(m==='open')return`<a class="item" href="${href(l.id)}">${inner}<span class="go">${GV()?'Xem':'Làm bài'}</span></a>`;
- if(a)return`<a class="item" href="${href(l.id)}">${inner}${status(a)}</a>`;
+ if(a)return`<a class="item" href="${aHref(a)}">${inner}${status(a)}</a>`;
  return`<div class="item locked" title="Cô chưa giao bài này">${inner}<span class="tag lock">🔒 ${m==='anon'?'Đăng nhập':'Chưa giao'}</span></div>`}
 
 /* ---- Tab ---- */
@@ -196,13 +202,13 @@ function renderTodo(){const m=mode();
  document.body.classList.toggle('gvm',GV());
  if(m!=='hv'){$('tc').hidden=true;return}
  if(!ASG){$('mylist').innerHTML='<div class="item"><span class="muted">Đang tải…</span></div>';$('stats').innerHTML='';return}
- const t=today(),done=ASG.filter(a=>a.kq),late=ASG.filter(a=>!a.kq&&a.han&&a.han<t),todo=ASG.filter(a=>!a.kq);
+ const t=today(),done=ASG.filter(isDone),late=ASG.filter(a=>!isDone(a)&&a.han&&a.han<t),todo=ASG.filter(a=>!isDone(a));
  $('tc').hidden=!todo.length;$('tc').textContent=todo.length;
  $('stats').innerHTML=ASG.length?`<div><b>${todo.length}</b>Cần làm</div><div><b>${done.length}</b>Đã nộp</div>${late.length?`<div><b style="color:#b40000">${late.length}</b>Quá hạn</div>`:''}`:'';
  /* chưa làm lên trước (hạn gần trước), đã nộp xuống cuối */
- const s=[...ASG].sort((a,b)=>(!!a.kq-!!b.kq)||String(a.han||'9').localeCompare(String(b.han||'9'))||String(b.ngay_giao||'').localeCompare(String(a.ngay_giao||'')));
- $('mylist').innerHTML=s.length?s.map(a=>{const l=LB[a.bai]||{ic:'📄',title:a.bai,skill:''};
-  return`<a class="item" href="${href(a.bai)}"><span class="ic">${l.ic}</span><div><b>${E(l.title)}</b><small>${E(l.skill||'')}${a.han?' · Hạn '+dmy(a.han):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${status(a)}</a>`}).join('')
+ const s=[...ASG].sort((a,b)=>(isDone(a)-isDone(b))||String(a.han||'9').localeCompare(String(b.han||'9'))||String(b.ngay_giao||'').localeCompare(String(a.ngay_giao||'')));
+ $('mylist').innerHTML=s.length?s.map(a=>{const l=aInfo(a);
+  return`<a class="item" href="${aHref(a)}">${l.ic}<div><b>${E(l.title)}</b><small>${E(l.skill||'')}${a.han?' · Hạn '+dmy(a.han):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${status(a)}</a>`}).join('')
   :'<div class="item"><span class="muted">Cô chưa giao bài nào. Khi cô giao, bài sẽ hiện ở đây và chuông 🔔 sẽ báo.</span></div>'}
 
 /* ---- Luyện tập theo tuần ---- */
@@ -239,8 +245,8 @@ function renderBell(ring){const b=$('bell');if(!b||!$('pl')||!ST.get('hv'))retur
  b.innerHTML='🔔'+(nw.length?`<span class="n">${nw.length}</span>`:'');b.title=nw.length?nw.length+' bài mới cô giao':'Thông báo';
  if(ring&&nw.length){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
  const s=[...(ASG||[])].sort((x,y)=>String(y.ngay_giao||'').localeCompare(String(x.ngay_giao||'')));
- $('pl').innerHTML=s.length?s.map(a=>{const l=LB[a.bai]||{ic:'📄',title:a.bai};const n=!sn.includes(a.bai);
-  return`<a href="${href(a.bai)}" class="${n?'new':''}"><span class="dot"></span><span>${l.ic}</span><span><b>${E(l.title)}</b><small>${n?'Mới · ':''}Cô giao ${a.ngay_giao?dmy(a.ngay_giao):''}${a.han?' · Hạn '+dmy(a.han):''}${a.kq?' · ✓ Đã nộp':''}</small></span></a>`}).join('')
+ $('pl').innerHTML=s.length?s.map(a=>{const l=aInfo(a);const n=!sn.includes(a.bai);
+  return`<a href="${aHref(a)}" class="${n?'new':''}"><span class="dot"></span><span>${own(a)?'📝':LB[a.bai]?LB[a.bai].ic:'📄'}</span><span><b>${E(l.title)}</b><small>${n?'Mới · ':''}Cô giao ${a.ngay_giao?dmy(a.ngay_giao):''}${a.han?' · Hạn '+dmy(a.han):''}${isDone(a)?' · ✓ Đã nộp':''}</small></span></a>`}).join('')
   :'<div class="e">Chưa có thông báo. Khi cô giao bài, bài sẽ hiện ở đây.</div>'}
 function toggleBell(e){e.stopPropagation();const p=$('pop');p.hidden=!p.hidden;
  if(!p.hidden&&ASG){localStorage.setItem(seenKey(),JSON.stringify(ASG.map(a=>a.bai)));$('bell').innerHTML='🔔'}

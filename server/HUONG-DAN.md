@@ -62,3 +62,11 @@ Bật (làm 1 lần sau khi dán `Code.gs` mới):
 2. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.**
 
 Có `GEMINI_KEY` thì mỗi câu ở bài Nói theo tuần được AI nghe lại: ghi bản chữ, sửa ngữ pháp + phát âm, chấm 4 tiêu chí, viết bản nâng cấp. Chưa có thì web dùng chữ trình duyệt nghe được (Chrome/Edge máy tính) và ước tính điểm.
+
+## Giao bài mới (bài tự soạn: ảnh, video, ghi âm, bài viết)
+Trang Giáo viên → tab **📌 Giao bài** → **＋ Giao bài mới**: tên bài, link (không bắt buộc), hướng dẫn (link bấm được), cách nộp (Ảnh bài làm · Video · Ghi âm · Viết câu trả lời · Làm trên web), ảnh hướng dẫn (tối đa 10), ngày giờ giao (bỏ trống giờ = giao ngay; chọn giờ sau thì bài tự hiện đúng giờ), hạn nộp. Nút **Chọn từ kho bài tập Siêu tốc** gắn một bài có sẵn trên web (điểm tự chấm).
+Học viên mở bài ở trang chủ → đọc hướng dẫn → nộp. Cô bấm **Xem bài nộp** để xem ảnh, video, nghe ghi âm, đọc bài viết, cho điểm /10 và nhận xét; học viên thấy điểm và nhận xét khi mở lại bài. Điểm vào **Bảng điểm** và **Báo cáo**.
+
+Bật (làm 1 lần): dán `Code.gs` mới → **Lưu** → chạy hàm **setup** (thêm trang **BaiNop** và các cột mới cho **BaiGiao**; nếu Google hỏi quyền thì Cho phép) → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai**.
+
+File nằm trong Google Drive của tài khoản chạy Apps Script: **IVY Siêu tốc – Bài giao** (ảnh hướng dẫn) và **IVY Siêu tốc – Bài nộp / <tên lớp>** (bài học viên nộp). Để ảnh và video hiện được trên web, file được chia sẻ dạng "Ai có đường liên kết đều xem được" (đường liên kết chỉ hiện cho cô và em nộp bài). Video tối đa khoảng 25 MB.

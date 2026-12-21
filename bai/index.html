@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài cô giao · IVY Siêu tốc</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../st.css?v=20261218b">
+<style>
+header.top .back{color:#fff;font-weight:700;font-size:14px;text-decoration:none;opacity:.9}
+header.top .back:hover{opacity:1;text-decoration:underline}
+.kick{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 4px}
+h1{font-size:28px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.meta span{background:#f4f3f1;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;color:#4a4b55}
+.meta .late{background:#ffe4e4;color:#b40000}.meta .ok{background:#e2f7ea;color:#0d7a44}
+h3.sec{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.hd{font-size:16px;line-height:1.7}
+.hd a{overflow-wrap:anywhere}
+.open{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;margin:14px 0 0}
+.open:hover{border-color:var(--red);background:#fff8f8}
+.open svg{color:var(--red);flex:none}.open b{display:block}.open small{color:var(--muted);overflow-wrap:anywhere;display:block}
+.open .go{margin-left:auto;flex:none;background:var(--red);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px}
+.part{border-top:1px solid var(--line);padding:16px 0 4px}
+.part:first-of-type{border-top:0;padding-top:4px}
+.part h4{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-size:16px}
+.part h4 svg{color:var(--red);width:24px;height:24px}
+.part h4 small{font-weight:500;color:var(--muted);font-size:13px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+input[hidden]{display:none!important}
+.pick label.btn{margin:0;display:inline-flex;align-items:center;gap:6px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:10px 0 4px}.thumbs:empty{display:none}
+.thumbs span{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f1efed}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:12px;padding:0}
+.rec{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rbtn{border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:700;padding:10px 20px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.rbtn.on{background:#26262E}.rbtn.on i{width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.tm{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
+.items{margin:8px 0 0}
+.items>div{display:flex;gap:10px;align-items:center;background:#f6f5f3;border-radius:12px;padding:6px 10px;margin:6px 0;flex-wrap:wrap}
+.items audio{height:36px;flex:1;min-width:200px}.items video{max-width:100%;max-height:260px;border-radius:10px;flex:1}
+.items .rm{border:0;background:none;color:var(--red);font:inherit;font-weight:700;cursor:pointer;font-size:13.5px}
+.items .saved{font-size:12.5px;color:#0d7a44;font-weight:700}
+textarea#viet{min-height:180px;font-size:16px;line-height:1.6}
+.wc{font-size:12.5px;color:var(--muted);text-align:right;margin-top:4px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;background:#f6f5f3;border-radius:12px;padding:12px 14px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--red)}
+.submit{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.submit .btn{padding:13px 30px;font-size:16px;display:inline-flex;gap:8px;align-items:center}.submit .btn svg{width:20px;height:20px}
+.fb{border-left:5px solid #13a35a}
+.fb .sc{font-size:34px;font-weight:800;color:#0d7a44;line-height:1}.fb .sc small{font-size:16px;color:var(--muted)}
+.done{border-left:5px solid #1d4ed8}
+.note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="logo" href="../"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a>
+ <span class="sp"></span><a class="back" href="../">← Bài của em</a>
+</div></header>
+<main class="wrap" id="main"><div class="card"><p class="muted">Đang mở bài…</p></div></main>
+<script src="../config.js?v=20261218b"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261221a"></script><script src="../giao-bai.js?v=20261221a"></script><script src="../ghi-am.js?v=1"></script>
+<script>
+const $=i=>document.getElementById(i),E=ST.esc,LB=Object.fromEntries((window.ST_LESSONS||[]).map(l=>[l.id,l]));
+const ID=new URLSearchParams(location.search).get('id')||'';
+const hv=ST.get('hv'),gv=ST.get('gv'),tok=(hv||gv||{}).token;
+const MAXV=25*1024*1024;
+let A=null,NP=null,KQ=null,F=[],REC=null; /* F: bài làm đang soạn [{loai, id?|blob, url, ten, mime}] */
+const dkey=()=>'ivyst-bai-'+ID+'-'+((hv||{}).id||'gv');
+function box(ic,h,t,btn){$('main').innerHTML=`<div class="card narrow" style="text-align:center"><div style="font-size:40px">${ic}</div><h1>${h}</h1><p class="muted">${t}</p>${btn||''}</div>`}
+async function start(){
+ if(!ID)return box('🤔','Thiếu mã bài','Em mở bài từ trang chủ nhé.','<a class="btn" href="../">← Về trang chủ</a>');
+ if(!tok)return box('🔒','Em đăng nhập để làm bài','Dùng mã lớp, tên đăng nhập và mật khẩu trên phiếu cô phát.','<a class="btn" href="../">🔑 Đăng nhập</a>');
+ try{const j=await ST.call('task',{token:tok,id:ID});A=j.a;NP=j.np;KQ=j.kq}
+ catch(e){if(/đăng nhập lại|không còn/.test(e.message)&&hv){ST.set('hv',null);return box('🔒','Em đăng nhập lại nhé','Phiên đăng nhập đã hết hạn.','<a class="btn" href="../">🔑 Đăng nhập</a>')}
+  return box('😕','Chưa mở được bài',E(e.message),'<a class="btn" href="../">← Về trang chủ</a>')}
+ F=NP?NP.files.map(f=>Object.assign({saved:1},f)):[];
+ document.title=(A.ten||'Bài cô giao')+' · IVY Siêu tốc';render()}
+const has=k=>(A.nop||'').split(',').includes(k);
+const kho=()=>LB[A.bai]&&!/^rieng\//.test(A.bai)?LB[A.bai]:null;
+const today=()=>GB.localDate();
+const locked=()=>!hv||(NP&&NP.diem!=='');
+function render(){const l=kho(),late=A.han&&A.han<today()&&!NP;
+ const link=l?'../'+l.id+'/':A.link;
+ const onlyWeb=has('web')&&!['anh','video','ghiam','viet'].some(has);
+ const needForm=!(onlyWeb&&l);
+ $('main').innerHTML=`
+ ${!hv?'<div class="card" style="background:#fff4d6"><b>Cô đang xem như học viên.</b> Học viên mở bài từ trang chủ; nút Nộp bài chỉ dùng được với tài khoản học viên.</div>':''}
+ <div class="card">
+  <p class="kick">Bài cô giao</p><h1>${E(A.ten||(l?l.title:'Bài tập'))}</h1>
+  <div class="meta"><span>Giao ${GB.dt(A.ngay_giao)}</span>${A.han?`<span class="${late?'late':''}">Hạn nộp ${GB.dt(A.han)}${late?' · đã quá hạn':''}</span>`:''}${NP?`<span class="ok">✓ Đã nộp ${GB.dt(NP.ngay)}</span>`:''}</div>
+  ${A.huong_dan?`<h3 class="sec">Hướng dẫn</h3><div class="hd">${GB.linkify(A.huong_dan)}</div>`:''}
+  ${A.anh_hd?`<h3 class="sec">Ảnh hướng dẫn</h3>${GB.files(A.anh_hd.split(',').filter(Boolean).map(id=>({id,loai:'anh'})))}`:''}
+  ${link?`<a class="open" href="${E(link)}" ${l?'':'target="_blank" rel="noopener"'}>${GB.icon('web')}<span><b>${l?'Làm bài trên web':'Mở link bài tập'}</b><small>${E(l?l.title+' · '+l.skill:A.link)}</small></span><span class="go">Mở ${l?'':'↗'}</span></a>`:''}
+  ${l&&has('web')?`<p class="note">${KQ?`✓ Em đã làm bài trên web: <b>${E(KQ.dung)}/${E(KQ.tong)}</b> (${E(KQ.phan_tram)}%).`:'Làm xong bấm <b>Nộp bài</b> ở cuối trang bài, điểm tự gửi cho cô.'}</p>`:''}
+ </div>
+ ${NP&&(NP.diem!==''||NP.nhan_xet)?`<div class="card fb"><h3 class="sec" style="margin-top:0">Cô chấm</h3>${NP.diem!==''?`<div class="sc">${E(NP.diem)}<small>/10</small></div>`:''}${NP.nhan_xet?`<div class="hd" style="margin-top:8px">${GB.linkify(NP.nhan_xet)}</div>`:''}</div>`:''}
+ ${needForm?`<div class="card"><h3 class="sec" style="margin-top:0">Bài làm của em</h3><div id="parts"></div>
+  ${locked()?(NP&&NP.diem!==''?'<p class="note">Cô đã chấm nên bài không sửa được nữa.</p>':''):`<div class="submit"><button class="btn" id="send">${GB.icon('send')} ${NP?'Nộp lại':'Nộp bài'}</button><span class="small" id="msg"></span></div><p class="note">${NP?'Nộp lại sẽ thay bài cũ. ':''}Cô xem được ngay sau khi em nộp.</p>`}</div>`:''}`;
+ if(needForm)parts();
+ if($('send'))$('send').onclick=send}
+function parts(){const ro=locked();let h='';
+ if(has('anh'))h+=`<div class="part"><h4>${GB.icon('anh')} Ảnh bài làm <small>chụp rõ, đủ sáng, mỗi trang 1 ảnh</small></h4>
+  ${ro?'':`<div class="pick"><label class="btn ghost sm">📷 Chụp ảnh<input type="file" accept="image/*" capture="environment" hidden data-in="anh"></label><label class="btn ghost sm">🖼 Chọn ảnh<input type="file" accept="image/*" multiple hidden data-in="anh"></label></div>`}
+  <div class="thumbs">${F.map((f,i)=>f.loai!=='anh'?'':`<span><img src="${f.url||GB.thumb(f.id,400)}" alt="Ảnh ${i+1}">${ro?'':`<button class="x" data-rm="${i}" title="Bỏ ảnh">✕</button>`}</span>`).join('')}</div></div>`;
+ if(has('video'))h+=`<div class="part"><h4>${GB.icon('video')} Video <small>tối đa 25 MB (khoảng 1–2 phút)</small></h4>
+  ${ro?'':`<div class="pick"><label class="btn ghost sm">🎬 Quay / chọn video<input type="file" accept="video/*" hidden data-in="video"></label></div>`}
+  <div class="items">${F.map((f,i)=>f.loai!=='video'?'':f.url?`<div><video src="${f.url}" controls playsinline></video><button class="rm" data-rm="${i}">Bỏ</button></div>`:`<div style="display:block">${GB.files([f])}${ro?'':`<button class="rm" data-rm="${i}">Bỏ video này</button>`}</div>`).join('')}</div></div>`;
+ if(has('ghiam'))h+=`<div class="part"><h4>${GB.icon('ghiam')} Ghi âm</h4>
+  ${ro?'':`<div class="rec"><button class="rbtn" id="rb">🎙 Bắt đầu ghi âm</button><span class="tm" id="rt"></span></div>`}
+  <div class="items">${F.map((f,i)=>f.loai!=='ghiam'?'':f.url?`<div><audio src="${f.url}" controls></audio><button class="rm" data-rm="${i}">Xoá</button></div>`:`<div style="display:block">${GB.files([f])}${ro?'':`<button class="rm" data-rm="${i}">Xoá bản ghi này</button>`}</div>`).join('')}</div></div>`;
+ if(has('viet'))h+=`<div class="part"><h4>${GB.icon('viet')} Câu trả lời</h4><textarea id="viet" ${ro?'readonly':''} placeholder="Em gõ bài làm vào đây…"></textarea><div class="wc" id="wc"></div></div>`;
+ if(has('web')&&!kho())h+=`<div class="part"><h4>${GB.icon('web')} Làm trên web</h4><label class="chk"><input type="checkbox" id="web" ${ro?'disabled':''}> Em đã làm xong bài trên web</label></div>`;
+ $('parts').innerHTML=h;
+ if($('viet')){const v=$('viet');v.value=NP&&NP.viet!=null&&!localStorage.getItem(dkey())?NP.viet:(localStorage.getItem(dkey())||(NP?NP.viet:''));
+  const wc=()=>{const n=(v.value.trim().match(/\S+/g)||[]).length;$('wc').textContent=n+' từ'};wc();
+  v.oninput=()=>{wc();try{localStorage.setItem(dkey(),v.value)}catch(e){}}}
+ if($('web'))$('web').checked=!!(NP&&NP.web);
+ document.querySelectorAll('[data-in]').forEach(inp=>inp.onchange=pickFiles);
+ if($('rb'))$('rb').onclick=rec}
+async function pickFiles(e){const k=e.target.dataset.in,fs=[...e.target.files];e.target.value='';
+ if(k==='anh'){const room=20-F.filter(f=>f.loai==='anh').length;fs.slice(0,room).forEach(f=>F.push({loai:'anh',file:f,url:URL.createObjectURL(f),ten:f.name}))}
+ if(k==='video'&&fs[0]){const f=fs[0];if(f.size>MAXV)return alert('Video '+Math.round(f.size/1048576)+' MB, lớn hơn 25 MB. Em quay ngắn lại hoặc giảm chất lượng quay nhé.');
+  F=F.filter(x=>x.loai!=='video'||x.saved);F.push({loai:'video',blob:f,mime:f.type||'video/mp4',url:URL.createObjectURL(f),ten:f.name||'video.mp4'})}
+ keepText();parts()}
+function keepText(){if($('viet'))try{localStorage.setItem(dkey(),$('viet').value)}catch(e){}}
+async function rec(){const b=$('rb');
+ if(REC){REC.stop();return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert('Chưa dùng được micro. Em cho phép web dùng micro rồi thử lại nhé.')}
+ const mr=new MediaRecorder(stream),ch=[],t0=Date.now();REC=mr;
+ b.classList.add('on');b.innerHTML='<i></i> Dừng ghi âm';
+ const tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('rt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=600)mr.stop()},300);
+ mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ mr.onstop=async()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());REC=null;b.classList.remove('on');b.textContent='⏳ Đang xử lý…';b.disabled=true;
+  const raw=new Blob(ch,{type:mr.mimeType||'audio/webm'});let data=null;
+  try{data=await GA.toMp3(raw)}catch(e){}
+  const n=F.filter(f=>f.loai==='ghiam').length+1;
+  F.push(data?{loai:'ghiam',data,mime:'audio/mpeg',url:URL.createObjectURL(raw),ten:'ghi-am-'+n+'.mp3'}:{loai:'ghiam',blob:raw,mime:raw.type,url:URL.createObjectURL(raw),ten:'ghi-am-'+n+'.webm'});
+  keepText();parts()};
+ mr.start(1000)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const f=F[+b.dataset.rm];
+ if(f.saved&&!confirm('Bỏ phần này khỏi bài nộp?'))return;F.splice(+b.dataset.rm,1);keepText();parts()});
+async function send(){const b=$('send'),m=$('msg');m.textContent='';m.className='small';
+ if(REC)return m.textContent='Em dừng ghi âm trước khi nộp nhé.';
+ const viet=$('viet')?$('viet').value:'',web=$('web')?$('web').checked:false;
+ if(!F.length&&!viet.trim()&&!web){m.className='err';return m.textContent='Em chưa có bài làm để nộp.'}
+ const miss=[];if(has('anh')&&!F.some(f=>f.loai==='anh'))miss.push('ảnh');if(has('video')&&!F.some(f=>f.loai==='video'))miss.push('video');if(has('ghiam')&&!F.some(f=>f.loai==='ghiam'))miss.push('ghi âm');if(has('viet')&&!viet.trim())miss.push('câu trả lời');
+ if(miss.length&&!confirm('Em chưa có '+miss.join(', ')+'. Vẫn nộp bài?'))return;
+ b.disabled=true;
+ try{const out=[],nw=F.filter(f=>!f.saved).length;let k=0;
+  for(const f of F){if(f.saved){out.push({id:f.id,ten:f.ten,loai:f.loai});continue}
+   k++;m.textContent=`Đang gửi ${f.loai==='anh'?'ảnh':f.loai==='video'?'video':'ghi âm'} (${k}/${nw})…`;
+   const o=f.loai==='anh'?await GB.photo(f.file):f;
+   const up=await GB.upload(hv.token,{blob:o.blob,data:o.data,mime:o.mime,ten:o.ten});Object.assign(f,{saved:1,id:up.id});delete f.blob;delete f.data;out.push(up)}
+  m.textContent='Đang nộp bài…';
+  const j=await ST.call('submitTask',{token:hv.token,id:ID,viet,web,files:out});NP=j.np;F=NP.files.map(f=>Object.assign({saved:1},f));
+  try{localStorage.removeItem(dkey())}catch(e){}
+  render();window.scrollTo({top:0,behavior:'smooth'});
+  const t=document.createElement('div');t.className='card done';t.innerHTML='<b>✓ Đã nộp bài cho cô.</b> <span class="muted">Cô chấm xong, điểm và nhận xét sẽ hiện ở đây.</span>';$('main').insertBefore(t,$('main').children[1]||null)}
+ catch(e){m.className='err';m.textContent=e.message+' Em thử lại nhé.';b.disabled=false}}
+start();
+</script>
+</body>
+</html>

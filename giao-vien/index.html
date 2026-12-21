@@ -42,6 +42,51 @@ details.tlg summary::before{content:"▸ ";color:var(--red)}details.tlg[open] su
 details.tlg .lrow:first-of-type{border-top:1px solid var(--line)}
 @media print{body>*{display:none!important}.print{display:block!important}.slip{display:inline-block;width:48%;border:1px dashed #999;padding:10px 12px;margin:0 1% 10px 0;font:14px/1.5 system-ui;page-break-inside:avoid}}
 .slip b{font-size:16px}
+.pct.b{background:#e6efff;color:#1d4ed8}
+.mbox.wide{max-width:880px;padding:26px 28px}
+/* giao bài mới */
+.tf h2{font-size:24px;margin:0;line-height:1.2}
+.tf-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-right:30px;margin-bottom:6px}.tf-h h2{flex:1}
+.tf .btn.ghost.sm{display:inline-flex;gap:6px;align-items:center}.tf .btn svg{width:18px;height:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.opt{font-weight:500;color:var(--muted);font-size:12.5px}
+.tf label{color:#3c3d48}
+.tf .lbl{font-weight:700;font-size:15px;margin:16px 0 8px}
+.nops{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.nop{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 10px 12px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
+.nop svg{color:#8b8d99;display:block;margin:0 auto 6px}
+.nop b{display:block;font-size:14.5px}.nop small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:2px}
+.nop::after{content:"";position:absolute;top:9px;right:9px;width:18px;height:18px;border-radius:50%;border:1.5px solid #d6d1cc;background:#fff}
+.nop:hover{border-color:#e0b3b3}
+.nop[aria-pressed="true"]{border-color:var(--red);background:#fff7f7}.nop[aria-pressed="true"] svg{color:var(--red)}
+.nop[aria-pressed="true"]::after{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.drop{border:1.5px dashed #d9d3ce;border-radius:14px;padding:14px 16px;margin:16px 0 4px}
+.drop b{display:flex;gap:8px;align-items:center;font-size:15px}.drop b svg{width:20px;height:20px;color:var(--red)}
+.drop small{display:block;color:var(--muted);margin:2px 0 8px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.thumbs:empty{display:none}
+.thumbs span{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;background:#f1efed}.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:12px;line-height:22px;padding:0}
+label.btn{display:inline-block;margin:0;font-weight:700;color:var(--red)}
+input[hidden]{display:none!important}
+.btn.lg{padding:13px 28px;font-size:16.5px}
+.kho{border:1.5px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.kho input{border:0;border-bottom:1.5px solid var(--line);border-radius:0;margin:0}
+.kho .kl{max-height:260px;overflow:auto}
+.kho button{display:flex;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:#fff;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;align-items:center}
+.kho button:hover{background:#fff6f6}.kho button small{display:block;color:var(--muted);font-size:12px}
+.chip{display:inline-flex;gap:8px;align-items:center;background:#fbeaea;color:var(--red-d);border-radius:999px;padding:4px 6px 4px 12px;font-size:13.5px;font-weight:700;margin:2px 0 6px}
+.chip button{border:0;background:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;color:var(--red)}
+.ic.sv{color:var(--red)}.ic.sv svg{width:22px;height:22px}
+.lrow .meta{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.sched{display:inline-block;background:#fff4d6;color:#8a5a00;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
+.sub{border-top:1px solid var(--line);padding:14px 0}
+.sub:first-of-type{border-top:0}
+.sub h4{margin:0;font-size:15.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sub .when{font-weight:500;color:var(--muted);font-size:12.5px}
+.sub .viet{white-space:pre-wrap;background:#f6f5f3;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:8px 0}
+.grade{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:8px;background:#fafaf9;border:1px solid var(--line);border-radius:12px;padding:10px}
+.grade input{width:90px;margin:0}.grade textarea{flex:1;min-width:220px;margin:0}
+@media(max-width:620px){.g2{grid-template-columns:1fr}.mbox.wide{padding:20px 16px}}
 </style>
 </head>
 <body>
@@ -86,8 +131,9 @@ details.tlg .lrow:first-of-type{border-top:1px solid var(--line)}
   </div>
 
   <div id="t-bg" hidden>
-   <div class="card flush" id="bglist"></div>
-   <p class="muted small">Học viên đăng nhập sẽ thấy bài được giao ở trang chủ. Làm xong, điểm tự gửi về tab Bảng điểm.</p>
+   <div class="row gap" style="margin:0 0 12px"><div style="flex:1;min-width:220px"><h3 style="margin:0">Bài đã giao</h3><p class="muted small" style="margin:0">Học viên thấy bài ở trang chủ (kèm chuông báo), mở bài để đọc hướng dẫn và nộp.</p></div><button class="btn" id="newtask">＋ Giao bài mới</button></div>
+   <div class="card flush" id="asglist"></div>
+   <details class="card flush tlg"><summary><b>Giao nhanh bài có sẵn trên web</b> <span class="muted small">· chấm điểm tự động</span></summary><div id="bglist"></div></details>
   </div>
 
   <div id="t-kq" hidden>
@@ -128,13 +174,13 @@ details.tlg .lrow:first-of-type{border-top:1px solid var(--line)}
 </main>
 <div class="modal" id="mod" hidden><div class="mbox"><button class="x" id="mx">✕</button><div id="mbody"></div></div></div>
 <div class="print" id="print"></div>
-<script src="../config.js?v=20261218b"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261219b"></script>
+<script src="../config.js?v=20261218b"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261221a"></script><script src="../giao-bai.js?v=20261221a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l]));
 let S=ST.get('gv'),D=null,cur=localStorage.getItem('ivyst-gv-cls')||'',tab='hv';
 const SITE=ST.ROOT;
 function show(id){['login','noapi','app'].forEach(x=>$(x).hidden=x!==id)}
-function modal(h){$('mbody').innerHTML=h;$('mod').hidden=false}
+function modal(h,wide){$('mbody').innerHTML=h;$('mod').querySelector('.mbox').classList.toggle('wide',!!wide);$('mod').hidden=false}
 $('mx').onclick=()=>$('mod').hidden=true;$('mod').onclick=e=>{if(e.target.id==='mod')$('mod').hidden=true};
 async function call(a,d){try{return await ST.call(a,Object.assign({token:S&&S.token},d||{}))}catch(e){if(/hết hạn/.test(e.message)){ST.set('gv',null);S=null;start()}throw e}}
 /* ghi âm bài Nói của học viên (lưu trên Google Drive của cô) */
@@ -166,6 +212,7 @@ function render(){
  // học viên
  $('hvlist').innerHTML=hv.length?`<table><tr><th>#</th><th>Họ tên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th></th></tr>${hv.map((h,i)=>`<tr><td>${i+1}</td><td>${E(h.ho_ten)}</td><td class="mono">${E(h.ten_dn)}</td><td class="mono">${E(h.mat_khau)}</td><td class="c" style="white-space:nowrap"><button class="link" data-rp="${h.id}">Đặt lại MK</button> · <button class="link" data-dh="${h.id}">Xoá</button></td></tr>`).join('')}</table>`:'<p class="muted">Lớp chưa có học viên.</p>';
  // giao bài
+ renderAsg(hv,asg);
  const today=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
  $('bglist').innerHTML=L.map(l=>{const a=asg.find(x=>x.bai===l.id);const done=D.results.filter(r=>r.lop===cur&&r.bai===l.id).length;
   return `<div class="lrow"><span class="ic">${l.ic}</span><div class="t"><b>${E(l.title)}</b><small>${E(l.skill)} · ${E(l.sub)}</small>${a?`<div class="st">✓ Đã giao${a.han?' · hạn '+fmt(a.han):''} · ${done}/${hv.length} em đã nộp</div>`:''}</div>
@@ -174,10 +221,10 @@ function render(){
   <button class="link small" data-cp="${l.id}">Copy link</button></div>`}).join('');
  if(tab==='bc')renderBc(c,hv,asg);
  // kết quả
- const cols=L.filter(l=>asg.some(a=>a.bai===l.id));
+ const cols=[...asg].sort((x,y)=>String(x.ngay_giao).localeCompare(String(y.ngay_giao))).map(a=>Object.assign({id:a.bai,a},TI(a)));
  $('kqlist').innerHTML=!hv.length?'<p class="muted">Lớp chưa có học viên.</p>':!cols.length?'<p class="muted">Chưa giao bài nào. Vào tab Giao bài nhé.</p>':
-  `<div style="overflow-x:auto"><table><tr><th>Học viên</th>${cols.map(l=>`<th class="c">${l.ic} ${E(l.title)}</th>`).join('')}<th class="c">TB</th></tr>${hv.map(h=>{const rs=cols.map(l=>D.results.find(r=>r.hv===h.id&&r.bai===l.id));const got=rs.filter(Boolean);
-   return `<tr><td>${E(h.ho_ten)}</td>${rs.map((r,i)=>`<td class="c">${r?`<button class="pct ${cl(+r.phan_tram)}" data-dt="${h.id}|${cols[i].id}" title="${E(r.lan_cuoi)}${+r.so_lan>1?' · nộp '+r.so_lan+' lần':''}">${E(r.dung)}/${E(r.tong)}</button>`:'<span class="pct n">–</span>'}</td>`).join('')}<td class="c"><b>${got.length?Math.round(got.reduce((s,r)=>s+ +r.phan_tram,0)/got.length)+'%':'–'}</b></td></tr>`}).join('')}</table></div>`;
+  `<div style="overflow-x:auto"><table><tr><th>Học viên</th>${cols.map(l=>`<th class="c">${E(l.title)}</th>`).join('')}<th class="c">TB</th></tr>${hv.map(h=>{const rs=cols.map(l=>D.results.find(r=>r.hv===h.id&&r.bai===l.id));const got=rs.filter(r=>r&&r.phan_tram!=='');
+   return `<tr><td>${E(h.ho_ten)}</td>${rs.map((r,i)=>`<td class="c">${r&&r.phan_tram===''?`<button class="pct b" data-sv="${cols[i].a.id}|${h.id}" title="${E(r.lan_cuoi)}">Đã nộp</button>`:r?`<button class="pct ${cl(+r.phan_tram)}" ${cols[i].a.nop?`data-sv="${cols[i].a.id}|${h.id}"`:`data-dt="${h.id}|${cols[i].id}"`} title="${E(r.lan_cuoi)}${+r.so_lan>1?' · nộp '+r.so_lan+' lần':''}">${E(r.dung)}/${E(r.tong)}</button>`:'<span class="pct n">–</span>'}</td>`).join('')}<td class="c"><b>${got.length?Math.round(got.reduce((s,r)=>s+ +r.phan_tram,0)/got.length)+'%':'–'}</b></td></tr>`}).join('')}</table></div>`;
 }
 const SKN={vocab:'Vocabulary',grammar:'Grammar',nghe:'Listening',doc:'Reading',noi:'Speaking',viet:'Writing'};
 const skillOf=l=>{const m=/\/(\w+)$/.exec(l.id);if(m&&SKN[m[1]])return SKN[m[1]];if(/^nghe-/.test(l.id))return 'Listening';if(/^doc-/.test(l.id))return 'Reading';if(/^noi-/.test(l.id))return 'Speaking';if(/^viet-/.test(l.id))return 'Writing';return l.skill||'Khác'};
@@ -190,23 +237,23 @@ function renderBc(c,hv,asgAll){const days=+$('bcr').value,since=days?new Date(Da
  const asg=asgAll.filter(a=>!since||(a.ngay_giao||'').slice(0,10)>=since||(a.han&&a.han>=since));
  const R=D.results.filter(r=>r.lop===cur&&asg.some(a=>a.bai===r.bai));
  const get=(h,b)=>R.find(r=>r.hv===h&&r.bai===b);
- const exp=hv.length*asg.length,done=R.length,pcts=R.map(r=>+r.phan_tram);
+ const exp=hv.length*asg.length,done=R.length,pcts=R.filter(r=>r.phan_tram!=='').map(r=>+r.phan_tram);
  const late=[];hv.forEach(h=>asg.forEach(a=>{if(a.han&&a.han<today&&!get(h.id,a.bai))late.push([h,a])}));
  $('bckpi').innerHTML=[['Bài đã giao',asg.length,''],['Khối lượng hoàn thành',exp?Math.round(done/exp*100)+'%':'–',`${done}/${exp} lượt nộp`],['Điểm trung bình',pcts.length?avg(pcts)+'%':'–',pcts.length?`${pcts.filter(p=>p>=80).length} bài ≥80% · ${pcts.filter(p=>p<50).length} bài <50%`:''],['Quá hạn chưa nộp',late.length,late.length?`${new Set(late.map(x=>x[0].id)).size} học viên`:'']]
   .map(([k,v,s])=>`<div class="kpi"><small>${k}</small><b>${v}</b><span>${s}</span></div>`).join('');
- const rows=hv.map(h=>{const rs=asg.map(a=>get(h.id,a.bai)).filter(Boolean),p=avg(rs.map(r=>+r.phan_tram)),lt=late.filter(x=>x[0].id===h.id).length,last=rs.map(r=>r.lan_cuoi).sort().pop()||'',tries=rs.reduce((s,r)=>s+(+r.so_lan||1),0);
+ const rows=hv.map(h=>{const rs=asg.map(a=>get(h.id,a.bai)).filter(Boolean),p=avg(rs.filter(r=>r.phan_tram!=='').map(r=>+r.phan_tram)),lt=late.filter(x=>x[0].id===h.id).length,last=rs.map(r=>r.lan_cuoi).sort().pop()||'',tries=rs.reduce((s,r)=>s+(+r.so_lan||1),0);
   return {h,n:rs.length,p,lt,last,tries}}).sort((a,b)=>(b.n-a.n)||((b.p||0)-(a.p||0)));
  BC={c,asg,rows,get};
  $('bchv').innerHTML=!hv.length?'<p class="muted">Lớp chưa có học viên.</p>':!asg.length?'<p class="muted">Chưa giao bài trong khoảng thời gian này.</p>':`<div style="overflow-x:auto"><table><tr><th>Học viên</th><th>Khối lượng</th><th class="c">Quá hạn</th><th class="c">Điểm TB</th><th class="c">Xếp loại</th><th>Nộp gần nhất</th></tr>${rows.map(r=>`<tr><td>${E(r.h.ho_ten)}</td><td style="min-width:150px"><b>${r.n}/${asg.length}</b>${bar(asg.length?r.n/asg.length*100:0)}</td><td class="c">${r.lt?`<span class="pct r">${r.lt}</span>`:'–'}</td><td class="c"><b>${r.p==null?'–':r.p+'%'}</b></td><td class="c">${rank(r.p)}</td><td class="small muted">${E(r.last)}</td></tr>`).join('')}</table></div>`;
- $('bcbai').innerHTML=!asg.length?'<p class="muted">Chưa có bài.</p>':`<div style="overflow-x:auto"><table><tr><th>Bài</th><th class="c">Hạn</th><th>Đã nộp</th><th class="c">Điểm TB</th><th class="c">Thấp–cao</th><th>Phân bố</th></tr>${asg.map(a=>{const l=LB[a.bai]||{ic:'📄',title:a.bai};const rs=hv.map(h=>get(h.id,a.bai)).filter(Boolean),ps=rs.map(r=>+r.phan_tram);const g=ps.filter(p=>p>=80).length,y=ps.filter(p=>p>=50&&p<80).length,rr=ps.filter(p=>p<50).length;
-  return `<tr><td>${l.ic} ${E(l.title)}</td><td class="c small">${a.han?fmt(a.han):'–'}${a.han&&a.han<today&&rs.length<hv.length?' <span class="pct r">trễ</span>':''}</td><td style="min-width:120px"><b>${rs.length}/${hv.length}</b>${bar(hv.length?rs.length/hv.length*100:0)}</td><td class="c"><b>${ps.length?avg(ps)+'%':'–'}</b></td><td class="c small">${ps.length?Math.min(...ps)+'–'+Math.max(...ps)+'%':'–'}</td><td style="min-width:120px">${ps.length?`<div class="dist">${g?`<i class="g" style="flex:${g}" title="${g} em ≥80%">${g}</i>`:''}${y?`<i class="y" style="flex:${y}" title="${y} em 50–79%">${y}</i>`:''}${rr?`<i class="r" style="flex:${rr}" title="${rr} em <50%">${rr}</i>`:''}</div>`:'<span class="muted small">chưa có bài nộp</span>'}</td></tr>`}).join('')}</table></div>`;
- const sk={};asg.forEach(a=>{const l=LB[a.bai]||{id:a.bai};const k=skillOf(l);sk[k]=sk[k]||{n:0,ps:[]};sk[k].n++;hv.forEach(h=>{const r=get(h.id,a.bai);if(r)sk[k].ps.push(+r.phan_tram)})});
+ $('bcbai').innerHTML=!asg.length?'<p class="muted">Chưa có bài.</p>':`<div style="overflow-x:auto"><table><tr><th>Bài</th><th class="c">Hạn</th><th>Đã nộp</th><th class="c">Điểm TB</th><th class="c">Thấp–cao</th><th>Phân bố</th></tr>${asg.map(a=>{const l=TI(a);const rs=hv.map(h=>get(h.id,a.bai)).filter(Boolean),ps=rs.filter(r=>r.phan_tram!=='').map(r=>+r.phan_tram);const g=ps.filter(p=>p>=80).length,y=ps.filter(p=>p>=50&&p<80).length,rr=ps.filter(p=>p<50).length;
+  return `<tr><td>${E(l.title)}</td><td class="c small">${a.han?fmt(a.han):'–'}${a.han&&a.han<today&&rs.length<hv.length?' <span class="pct r">trễ</span>':''}</td><td style="min-width:120px"><b>${rs.length}/${hv.length}</b>${bar(hv.length?rs.length/hv.length*100:0)}</td><td class="c"><b>${ps.length?avg(ps)+'%':'–'}</b></td><td class="c small">${ps.length?Math.min(...ps)+'–'+Math.max(...ps)+'%':'–'}</td><td style="min-width:120px">${ps.length?`<div class="dist">${g?`<i class="g" style="flex:${g}" title="${g} em ≥80%">${g}</i>`:''}${y?`<i class="y" style="flex:${y}" title="${y} em 50–79%">${y}</i>`:''}${rr?`<i class="r" style="flex:${rr}" title="${rr} em <50%">${rr}</i>`:''}</div>`:'<span class="muted small">chưa có bài nộp</span>'}</td></tr>`}).join('')}</table></div>`;
+ const sk={};asg.forEach(a=>{const l=LB[a.bai];const k=l?skillOf(l):'Bài cô giao';sk[k]=sk[k]||{n:0,ps:[]};sk[k].n++;hv.forEach(h=>{const r=get(h.id,a.bai);if(r&&r.phan_tram!=='')sk[k].ps.push(+r.phan_tram)})});
  const ks=Object.keys(sk);
  $('bcsk').innerHTML=!ks.length?'<p class="muted">Chưa có dữ liệu.</p>':`<table><tr><th>Kỹ năng</th><th class="c">Số bài giao</th><th class="c">Lượt nộp</th><th>Điểm TB</th></tr>${ks.map(k=>{const p=avg(sk[k].ps);return `<tr><td><b>${E(k)}</b></td><td class="c">${sk[k].n}</td><td class="c">${sk[k].ps.length}/${sk[k].n*hv.length}</td><td style="min-width:160px">${p==null?'<span class="muted">–</span>':`<b>${p}%</b>${bar(p,p>=80?'g':p>=50?'y':'r')}`}</td></tr>`}).join('')}</table>`;
 }
 $('bcr').onchange=()=>render();
 $('bccsv').onclick=()=>{if(!BC)return;const{c,asg,rows,get}=BC;const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
- const head=['Học viên','Tên đăng nhập','Đã nộp','Số bài giao','Điểm TB (%)',...asg.map(a=>(LB[a.bai]||{title:a.bai}).title+' (%)')];
+ const head=['Học viên','Tên đăng nhập','Đã nộp','Số bài giao','Điểm TB (%)',...asg.map(a=>TI(a).title+' (%)')];
  const lines=rows.map(r=>[r.h.ho_ten,r.h.ten_dn,r.n,asg.length,r.p==null?'':r.p,...asg.map(a=>{const x=get(r.h.id,a.bai);return x?x.phan_tram:''})]);
  const csv='\ufeff'+[head,...lines].map(l=>l.map(q).join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=u;a.download=`Bao-cao-${c.ten.replace(/[^\w\u00C0-\u1EF9-]+/g,'-')}.csv`;document.body.appendChild(a);a.click();a.remove();};
@@ -249,6 +296,81 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
   modal(k?`<h3>${E(h?h.ho_ten:'')} · ${E(LB[bai]?LB[bai].title:bai)}</h3><p><b>${E(k.dung)}/${E(k.tong)}</b> (${E(k.phan_tram)}%) · nộp lúc ${E(k.lan_cuoi)}${+k.so_lan>1?' · '+E(k.so_lan)+' lần':''}</p><pre class="pre">${E(k.chi_tiet)}</pre><div id="recs"></div>`:'<p>Chưa có bài làm.</p><div id="recs"></div>');
   recs(hv,bai)}
  else if(d.au){b.disabled=true;b.textContent='⏳ Đang tải…';try{const j=await call('gvAudio',{id:d.au});const bin=atob(j.audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob([u8],{type:j.mime}));a.style.cssText='width:100%;max-width:420px;height:40px';b.replaceWith(a);a.play().catch(()=>{})}catch(x){b.disabled=false;b.textContent='▶ Nghe';throw x}}
+ }catch(x){alert(x.message);b.disabled=false}});
+/* ===== Giao bài mới: bài tự soạn (tên, link, hướng dẫn, cách nộp, ảnh hướng dẫn, giờ giao) ===== */
+const NOPN=Object.fromEntries(GB.NOP.map(n=>[n.k,n.t]));
+function TI(a){const l=LB[a.bai];const k=(a.nop||'').split(',').filter(Boolean);
+ return{ic:l&&!a.nop?l.ic:`<span class="ic sv">${GB.icon(k[0]==='web'&&l?'web':k[0]||'viet')}</span>`,title:a.ten||(l?l.title:a.bai),skill:l?l.skill:'Bài cô giao',kho:!!l}}
+const nowVN=()=>{const d=new Date(Date.now()+7*36e5);return d.toISOString().slice(0,16).replace('T',' ')};
+function renderAsg(hv,asg){const s=[...asg].sort((x,y)=>String(y.ngay_giao).localeCompare(String(x.ngay_giao))),now=nowVN();
+ $('asglist').innerHTML=s.length?s.map(a=>{const t=TI(a),done=D.results.filter(r=>r.lop===cur&&r.bai===a.bai).length,fut=a.ngay_giao>now,ks=(a.nop||'').split(',').filter(Boolean);
+  const ic=t.ic.startsWith('<')?t.ic:`<span class="ic">${t.ic}</span>`;
+  return`<div class="lrow">${ic}<div class="t"><b>${E(t.title)}</b><span class="meta">${fut?`<span class="sched">⏰ Tự giao lúc ${GB.dt(a.ngay_giao)}</span> · `:`Giao ${GB.dt(a.ngay_giao)} · `}${a.han?'Hạn '+fmt(a.han):'Không hạn'}${ks.length?' · Nộp bằng: '+ks.map(k=>NOPN[k]).join(', '):t.kho?' · Làm trên web':''}</span>
+   <div class="st" style="color:${done?'#0d7a44':'var(--muted)'}">${done}/${hv.length} em đã nộp</div></div>
+   <button class="btn sm" data-sv="${a.id}">Xem bài nộp</button><button class="btn ghost sm" data-ed="${a.id}">Sửa</button><button class="link small" data-ua="${a.id}">Bỏ giao</button></div>`}).join('')
+  :'<div class="lrow"><div class="t"><b>Chưa giao bài nào</b><small>Bấm “＋ Giao bài mới” để giao bài cho cả lớp.</small></div></div>'}
+let TF=null;
+function taskForm(a){a=a||null;const l=a&&LB[a.bai];
+ TF={id:a?a.id:'',bai:l?a.bai:'',imgs:(a&&a.anh_hd?a.anh_hd.split(',').filter(Boolean):[]).map(id=>({id})),nop:new Set(a?(a.nop||'web').split(','):['anh'])};
+ const gd=a?String(a.ngay_giao).slice(0,10):GB.localDate(),gg=a&&a.nop?String(a.ngay_giao).slice(11,16):'';
+ modal(`<div class="tf">
+ <div class="tf-h"><h2>${a?'Sửa bài giao':'Giao bài mới'}</h2><button type="button" class="btn ghost sm" id="tfkho">${GB.icon('lib')} Chọn từ kho bài tập Siêu tốc</button></div>
+ <div class="kho" id="tfkb" hidden><input id="tfkq" placeholder="Tìm bài: tuần 3, reading, sport…"><div class="kl" id="tfkl"></div></div>
+ <div id="tfchip"></div>
+ <div class="g2"><label>Tên bài<input id="tften" maxlength="200" placeholder="VD: Writing Task 2 – Technology (Tuần 5)" value="${E(a?TI(a).title:'')}"></label>
+ <label>Link bài tập <span class="opt">(không bắt buộc)</span><input id="tflink" placeholder="https://…" value="${E(a?a.link:'')}"></label></div>
+ <label>Hướng dẫn cho học viên <span class="opt">· dán link vào đây, học viên bấm được</span><textarea id="tfhd" rows="4" placeholder="VD: Đọc bài Manatees, làm câu 1–8 rồi chụp ảnh nộp. Bài mẫu tham khảo: https://…">${E(a?a.huong_dan:'')}</textarea></label>
+ <p class="lbl">Học viên nộp bài bằng <span class="opt">(chọn một hoặc nhiều)</span></p>
+ <div class="nops">${GB.NOP.map(n=>`<button type="button" class="nop" data-nk="${n.k}" aria-pressed="${TF.nop.has(n.k)}">${GB.icon(n.k)}<b>${n.t}</b><small>${n.d}</small></button>`).join('')}</div>
+ <div class="drop"><b>${GB.icon('img')} Ảnh hướng dẫn cho học viên</b><small>Không bắt buộc · tối đa 10 ảnh · VD: ảnh trang sách, ảnh bài mẫu</small><div class="thumbs" id="tfth"></div><label class="btn ghost sm">＋ Thêm ảnh<input type="file" accept="image/*" multiple hidden id="tfin"></label></div>
+ <div class="g2"><label>Ngày giao<input type="date" id="tfngay" value="${E(gd)}"></label><label>Giờ giao <span class="opt">(bỏ trống = giao ngay)</span><input type="time" id="tfgio" value="${E(gg)}"></label></div>
+ <div class="g2"><label>Hạn nộp<input type="date" id="tfhan" value="${E(a?a.han:GB.localDate(3))}"></label></div>
+ <div class="row gap" style="margin-top:14px"><button class="btn lg" id="tfsave">${a?'Lưu thay đổi':'Giao cho cả lớp'}</button><span class="err" id="tferr"></span></div></div>`,true);
+ tfChip();tfThumbs();
+ $('tfkho').onclick=()=>{$('tfkb').hidden=!$('tfkb').hidden;if(!$('tfkb').hidden){tfKho();$('tfkq').focus()}};
+ $('tfkq').oninput=tfKho;
+ $('tfin').onchange=e=>{const fs=[...e.target.files].slice(0,10-TF.imgs.length);fs.forEach(f=>TF.imgs.push({file:f,url:URL.createObjectURL(f)}));e.target.value='';tfThumbs()};
+ $('tfsave').onclick=tfSave}
+const nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+function tfKho(){const q=nm($('tfkq').value.trim());const ls=L.filter(l=>!q||nm(l.skill+' '+l.title+' '+l.sub+' '+l.id).includes(q)).slice(0,80);
+ $('tfkl').innerHTML=ls.length?ls.map(l=>`<button type="button" data-kp="${E(l.id)}"><span>${l.ic||'📄'}</span><span><b>${E(l.title)}</b><small>${E(l.skill)}${l.sub?' · '+E(l.sub):''}</small></span></button>`).join(''):'<p class="muted small" style="padding:8px 12px;margin:0">Không thấy bài.</p>'}
+function tfChip(){const l=LB[TF.bai];$('tfchip').innerHTML=l?`<span class="chip">Bài trên web: ${E(l.title)} <button type="button" id="tfkx" title="Bỏ chọn">✕</button></span>`:'';
+ $('tflink').disabled=!!l;if(l)$('tflink').value=SITE+l.id+'/';
+ if($('tfkx'))$('tfkx').onclick=()=>{TF.bai='';$('tflink').value='';tfChip()}}
+function tfThumbs(){$('tfth').innerHTML=TF.imgs.map((m,i)=>`<span><img src="${m.url||GB.thumb(m.id,300)}" alt=""><button type="button" data-ri="${i}" title="Bỏ ảnh">✕</button></span>`).join('')}
+async function tfSave(){const b=$('tfsave'),er=$('tferr');er.textContent='';
+ const ten=$('tften').value.trim(),nop=[...TF.nop].join(',');
+ if(!ten)return er.textContent='Cô nhập tên bài nhé.';if(!nop)return er.textContent='Chọn ít nhất một cách nộp bài.';
+ const ngay=$('tfngay').value,gio=$('tfgio').value,han=$('tfhan').value;
+ if(han&&ngay&&han<ngay)return er.textContent='Hạn nộp đang trước ngày giao.';
+ b.disabled=true;
+ try{const ids=[];for(let i=0;i<TF.imgs.length;i++){const m=TF.imgs[i];if(m.id){ids.push(m.id);continue}b.textContent=`Đang tải ảnh ${i+1}/${TF.imgs.length}…`;const p=await GB.photo(m.file);const f=await GB.upload(S.token,p);m.id=f.id;ids.push(f.id)}
+  b.textContent='Đang giao…';
+  await call('saveTask',{id:TF.id,lop:cur,bai:TF.bai,ten,link:TF.bai?'':$('tflink').value.trim(),huong_dan:$('tfhd').value,nop,anh_hd:ids,ngay,gio,han});
+  $('mod').hidden=true;await load()}
+ catch(x){er.textContent=/Không có thao tác/.test(x.message)?'Máy chủ chưa có bản mới: cô dán Code.gs mới vào Apps Script, chạy setup rồi triển khai phiên bản mới (xem server/HUONG-DAN.md).':x.message;b.disabled=false;b.textContent=TF.id?'Lưu thay đổi':'Giao cho cả lớp'}}
+/* ===== Xem và chấm bài nộp ===== */
+async function subsModal(id,only){const a=D.asg.find(x=>x.id===id);if(!a)return;const t=TI(a),hv=D.students.filter(h=>h.lop===a.lop);
+ modal(`<h2 style="margin:0 30px 2px 0;font-size:22px">${E(t.title)}</h2><p class="muted small" style="margin:0 0 10px">Giao ${GB.dt(a.ngay_giao)}${a.han?' · Hạn '+fmt(a.han):''}</p><div id="subs"><p class="muted">Đang tải bài nộp…</p></div>`,true);
+ let subs=[];try{subs=(await call('gvSubs',{lop:a.lop,bai:a.bai})).subs}catch(x){$('subs').innerHTML=`<p class="err">${E(/Không có thao tác/.test(x.message)?'Cô dán Code.gs mới vào Apps Script và triển khai phiên bản mới để xem bài nộp.':x.message)}</p>`;return}
+ const today=new Date().toISOString().slice(0,10),list=only?hv.filter(h=>h.id===only):hv;
+ const done=list.filter(h=>subs.some(s=>s.hv===h.id)||D.results.some(r=>r.hv===h.id&&r.bai===a.bai)),miss=list.filter(h=>!done.includes(h));
+ $('subs').innerHTML=(only?'':`<p style="margin:0 0 6px"><b>${done.length}/${hv.length}</b> em đã nộp</p>`)+done.map(h=>{const s=subs.find(x=>x.hv===h.id),k=D.results.find(r=>r.hv===h.id&&r.bai===a.bai);
+  return`<div class="sub"><h4>${E(h.ho_ten)} <span class="when">${s?'nộp '+GB.dt(s.ngay)+(+s.so_lan>1?' · lần '+E(s.so_lan):''):''}${s&&a.han&&s.ngay.slice(0,10)>a.han?' · <span class="pct r">nộp trễ</span>':''}</span>${k&&k.phan_tram!==''&&LB[a.bai]&&!/^rieng\//.test(a.bai)?`<span class="pct ${cl(+k.phan_tram)}">Web: ${E(k.dung)}/${E(k.tong)}</span>`:''}</h4>
+   ${s?`${s.web?'<p class="small" style="margin:6px 0">✓ Đã làm xong trên web</p>':''}${s.viet?`<div class="viet">${E(s.viet)}</div>`:''}${GB.files(s.files)}
+   <div class="grade"><label class="small" style="margin:0">Điểm /10<input type="number" min="0" max="10" step="0.5" id="gd-${h.id}" value="${E(s.diem)}"></label><textarea rows="2" id="gn-${h.id}" placeholder="Nhận xét cho em (em xem được khi mở bài)">${E(s.nhan_xet)}</textarea><button class="btn sm" data-gr="${a.id}|${h.id}">Lưu</button></div>`:'<p class="muted small">Em làm trên web, điểm tự chấm.</p>'}</div>`}).join('')+
+  (miss.length?`<div class="sub"><h4>Chưa nộp (${miss.length})${a.han&&a.han<today?' <span class="pct r">quá hạn</span>':''}</h4><p class="muted small" style="margin:4px 0 0">${miss.map(h=>E(h.ho_ten)).join(' · ')}</p></div>`:'')}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ try{
+ if(b.id==='newtask')taskForm();
+ else if(d.ed)taskForm(D.asg.find(x=>x.id===d.ed));
+ else if(d.sv){const[id,h]=d.sv.split('|');subsModal(id,h)}
+ else if(d.nk){const on=!TF.nop.has(d.nk);on?TF.nop.add(d.nk):TF.nop.delete(d.nk);b.setAttribute('aria-pressed',on)}
+ else if(d.kp){const l=LB[d.kp];TF.bai=l.id;$('tften').value=l.title;TF.nop.add('web');document.querySelector('[data-nk="web"]').setAttribute('aria-pressed','true');$('tfkb').hidden=true;tfChip()}
+ else if(d.ri!=null&&TF){TF.imgs.splice(+d.ri,1);tfThumbs()}
+ else if(d.gr){const[id,h]=d.gr.split('|'),a=D.asg.find(x=>x.id===id);b.disabled=true;b.textContent='Đang lưu…';
+  await call('gradeTask',{hv:h,bai:a.bai,diem:$('gd-'+h).value,nhan_xet:$('gn-'+h).value});b.textContent='✓ Đã lưu';
+  D=await call('gvData');render();setTimeout(()=>{b.disabled=false;b.textContent='Lưu'},1500)}
  }catch(x){alert(x.message);b.disabled=false}});
 start();
 </script>

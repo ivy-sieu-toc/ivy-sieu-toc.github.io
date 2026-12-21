@@ -6,7 +6,8 @@ const SHEETS = {
   GiaoVien: ['id', 'ho_ten', 'ten_dn', 'mat_khau', 'ngay_tao'],
   Lop: ['id', 'ten', 'ma_lop', 'gv', 'ngay_tao'],
   HocVien: ['id', 'lop', 'ho_ten', 'ten_dn', 'mat_khau', 'ngay_tao'],
-  BaiGiao: ['id', 'lop', 'bai', 'han', 'ghi_chu', 'ngay_giao'],
+  BaiGiao: ['id', 'lop', 'bai', 'han', 'ghi_chu', 'ngay_giao', 'ten', 'link', 'huong_dan', 'nop', 'anh_hd'],
+  BaiNop: ['id', 'bai', 'hv', 'lop', 'ho_ten', 'viet', 'files', 'web', 'ngay', 'so_lan', 'diem', 'nhan_xet', 'ngay_cham'],
   KetQua: ['hv', 'lop', 'ho_ten', 'bai', 'dung', 'tong', 'phan_tram', 'chi_tiet', 'so_lan', 'lan_dau', 'lan_cuoi'],
   GhiAm: ['id', 'hv', 'lop', 'ho_ten', 'bai', 'cau', 'cau_hoi', 'giay', 'file', 'transcript', 'nhan_xet', 'diem', 'ngay']
 };
@@ -25,7 +26,7 @@ function setup() {
   Object.keys(SHEETS).forEach((n) => {
     let sh = ss.getSheetByName(n);
     if (!sh) sh = ss.insertSheet(n);
-    if (sh.getLastRow() === 0) sh.appendRow(SHEETS[n]);
+    if (sh.getLastRow() === 0) sh.appendRow(SHEETS[n]); else hdr_(n);
     sh.setFrozenRows(1); sh.getRange(1, 1, 1, SHEETS[n].length).setFontWeight('bold');
   });
   const p = PropertiesService.getScriptProperties();
@@ -40,6 +41,10 @@ function doGet() { return json_({ ok: true, app: 'IVY Siêu tốc' }); }
 function doPost(e) {
   let req = {};
   try { req = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return json_({ ok: false, error: 'Dữ liệu gửi lên không hợp lệ.' }); }
+  if (UP_[req.action]) { /* tải ảnh/video/ghi âm bài giao lên Drive: chạy lâu, không giữ khoá Sheet */
+    try { const o = UP_[req.action](req) || {}; o.ok = true; return json_(o); }
+    catch (x) { return json_({ ok: false, error: String(x && x.message || x) }); }
+  }
   if (REC_[req.action]) { /* ghi âm Nói: lưu Drive + chấm AI, chạy lâu nên tự giữ khoá khi ghi Sheet */
     try { const o = REC_[req.action](req) || {}; o.ok = true; return json_(o); }
     catch (x) { return json_({ ok: false, error: String(x && x.message || x) }); }
@@ -165,13 +170,78 @@ const API = {
     return { token: sign_({ r: 'hv', id: hv.id, lop: cls.id, exp: Date.now() + 120 * 864e5 }), id: hv.id, ho_ten: hv.ho_ten, lop: cls.ten };
   },
   hvData(r) {
-    const t = hv_(r);
+    const t = hv_(r), now = now_();
     const kq = rows_('KetQua').filter((x) => x.hv === t.hv.id);
-    const asg = rows_('BaiGiao').filter((a) => a.lop === t.hv.lop).map((a) => {
-      const k = kq.find((x) => x.bai === a.bai);
-      return { bai: a.bai, han: a.han, ghi_chu: a.ghi_chu, ngay_giao: a.ngay_giao, kq: k ? { dung: k.dung, tong: k.tong, phan_tram: k.phan_tram, lan_cuoi: k.lan_cuoi } : null };
+    const np = rowsIf_('BaiNop').filter((x) => x.hv === t.hv.id);
+    const asg = rows_('BaiGiao').filter((a) => a.lop === t.hv.lop && !(a.ngay_giao > now)).map((a) => {
+      const k = kq.find((x) => x.bai === a.bai), n = np.find((x) => x.bai === a.bai);
+      return { id: a.id, bai: a.bai, han: a.han, ghi_chu: a.ghi_chu, ngay_giao: a.ngay_giao, ten: a.ten || '', nop: a.nop || '',
+        kq: k ? { dung: k.dung, tong: k.tong, phan_tram: k.phan_tram, lan_cuoi: k.lan_cuoi } : null,
+        np: n ? { ngay: n.ngay, diem: n.diem, nhan_xet: n.nhan_xet ? 1 : 0 } : null };
     });
     return { ho_ten: t.hv.ho_ten, lop: t.cls ? t.cls.ten : '', asg: asg };
+  },
+  /* ----- bài giao kiểu mới (form "Giao bài mới"): tên, link, hướng dẫn, cách nộp, ảnh hướng dẫn, giờ giao ----- */
+  saveTask(r) {
+    own_(r, r.lop);
+    const ten = String(r.ten || '').replace(/\s+/g, ' ').trim().slice(0, 200); if (!ten) throw new Error('Chưa nhập tên bài.');
+    const nop = String(r.nop || '').split(',').filter((x) => NOP_.indexOf(x) >= 0).join(','); if (!nop) throw new Error('Chọn ít nhất một cách nộp bài.');
+    const ngay = /^\d{4}-\d{2}-\d{2}$/.test(r.ngay || '') ? r.ngay : now_().slice(0, 10), gio = /^\d{2}:\d{2}$/.test(r.gio || '') ? r.gio : '';
+    const ngay_giao = !gio && ngay <= now_().slice(0, 10) ? now_() : ngay + ' ' + (gio || '00:00');
+    const f = { ten: ten, link: String(r.link || '').trim().slice(0, 500), huong_dan: String(r.huong_dan || '').slice(0, 5000), nop: nop,
+      anh_hd: (r.anh_hd || []).slice(0, 10).map(String).join(','), han: String(r.han || ''), ngay_giao: ngay_giao, ghi_chu: '' };
+    const kho = String(r.bai || '').trim();
+    if (r.id) {
+      const a = rows_('BaiGiao').find((x) => x.id === r.id); if (!a || a.lop !== r.lop) throw new Error('Không thấy bài giao.');
+      upd_('BaiGiao', a.id, f); return { id: a.id };
+    }
+    const old = kho && rows_('BaiGiao').find((a) => a.lop === r.lop && a.bai === kho);
+    if (old) { upd_('BaiGiao', old.id, f); return { id: old.id, updated: true }; }
+    const id = id_();
+    add_('BaiGiao', Object.assign({ id: id, lop: r.lop, bai: kho || 'rieng/' + id }, f)); return { id: id };
+  },
+  /* học viên (hoặc giáo viên xem thử) mở 1 bài giao */
+  task(r) {
+    const tk = verify_(r.token); let hv = null, a;
+    if (tk && tk.r === 'gv') { a = rows_('BaiGiao').find((x) => x.id === r.id); if (!a) throw new Error('Không thấy bài.'); own_(r, a.lop); }
+    else { hv = hv_(r).hv; a = rows_('BaiGiao').find((x) => x.id === r.id && x.lop === hv.lop && !(x.ngay_giao > now_())); if (!a) throw new Error('Bài này chưa được giao cho em.'); }
+    const n = hv && rowsIf_('BaiNop').find((x) => x.hv === hv.id && x.bai === a.bai), k = hv && rows_('KetQua').find((x) => x.hv === hv.id && x.bai === a.bai);
+    return { a: a, np: n ? pubNop_(n) : null, kq: k && k.phan_tram !== '' ? { dung: k.dung, tong: k.tong, phan_tram: k.phan_tram } : null };
+  },
+  submitTask(r) {
+    const hv = hv_(r).hv;
+    const a = rows_('BaiGiao').find((x) => x.id === r.id && x.lop === hv.lop); if (!a) throw new Error('Không thấy bài.');
+    ensureSheet_('BaiNop');
+    const old = rows_('BaiNop').find((x) => x.hv === hv.id && x.bai === a.bai);
+    if (old && old.diem !== '') throw new Error('Cô đã chấm bài này nên không nộp lại được.');
+    const before = old ? JSON.parse(old.files || '[]') : [], cache = CacheService.getScriptCache();
+    const files = (r.files || []).slice(0, 30).filter((f) => f && f.id && (before.some((b) => b.id === f.id) || cache.get('up-' + f.id) === hv.id))
+      .map((f) => ({ id: String(f.id), ten: String(f.ten || '').slice(0, 120), loai: String(f.loai || '').slice(0, 20) }));
+    const viet = String(r.viet || '').slice(0, 20000), web = r.web ? '1' : '';
+    if (!files.length && !viet.trim() && !web) throw new Error('Em chưa có bài làm để nộp.');
+    before.filter((b) => !files.some((f) => f.id === b.id)).forEach((b) => { try { DriveApp.getFileById(b.id).setTrashed(true); } catch (x) {} });
+    const row = { bai: a.bai, hv: hv.id, lop: hv.lop, ho_ten: hv.ho_ten, viet: viet, files: JSON.stringify(files), web: web, ngay: now_() };
+    if (old) { row.so_lan = (+old.so_lan || 1) + 1; updWhere_('BaiNop', (x) => x.id === old.id, row); row.id = old.id; }
+    else { row.id = id_(); row.so_lan = 1; add_('BaiNop', row); }
+    if (!rows_('KetQua').some((x) => x.hv === hv.id && x.bai === a.bai))
+      add_('KetQua', { hv: hv.id, lop: hv.lop, ho_ten: hv.ho_ten, bai: a.bai, dung: '', tong: '', phan_tram: '', chi_tiet: 'Đã nộp bài, chờ cô chấm.', so_lan: 1, lan_dau: now_(), lan_cuoi: now_() });
+    else if (/^rieng\//.test(a.bai)) updWhere_('KetQua', (x) => x.hv === hv.id && x.bai === a.bai, { so_lan: row.so_lan, lan_cuoi: now_() });
+    return { np: pubNop_(row) };
+  },
+  /* giáo viên: bài nộp của cả lớp cho 1 bài */
+  gvSubs(r) {
+    own_(r, r.lop);
+    return { subs: rowsIf_('BaiNop').filter((x) => x.lop === r.lop && x.bai === r.bai).map(pubNop_) };
+  },
+  gradeTask(r) {
+    ownHv_(r, r.hv); ensureSheet_('BaiNop');
+    const n = rows_('BaiNop').find((x) => x.hv === r.hv && x.bai === r.bai); if (!n) throw new Error('Em này chưa nộp bài.');
+    let d = String(r.diem == null ? '' : r.diem).replace(',', '.').trim();
+    if (d !== '') { d = Math.round(Math.max(0, Math.min(10, +d || 0)) * 10) / 10; }
+    updWhere_('BaiNop', (x) => x.id === n.id, { diem: d, nhan_xet: String(r.nhan_xet || '').slice(0, 5000), ngay_cham: d === '' && !r.nhan_xet ? '' : now_() });
+    if (/^rieng\//.test(r.bai)) updWhere_('KetQua', (x) => x.hv === r.hv && x.bai === r.bai,
+      d === '' ? { dung: '', tong: '', phan_tram: '', chi_tiet: 'Đã nộp bài, chờ cô chấm.' } : { dung: d, tong: 10, phan_tram: Math.round(d * 10), chi_tiet: 'Cô chấm ' + d + '/10' + (r.nhan_xet ? '\n' + r.nhan_xet : '') });
+    return {};
   },
   report(r) {
     const t = hv_(r);
@@ -187,6 +257,36 @@ const API = {
     return { phan_tram: pct };
   }
 };
+
+const NOP_ = ['anh', 'video', 'ghiam', 'viet', 'web'];
+function pubNop_(n) { let f = []; try { f = JSON.parse(n.files || '[]'); } catch (x) {} const v = (k) => (n[k] == null ? '' : String(n[k])); return { hv: v('hv'), ho_ten: v('ho_ten'), viet: v('viet'), files: f, web: v('web'), ngay: v('ngay'), so_lan: v('so_lan'), diem: v('diem'), nhan_xet: v('nhan_xet'), ngay_cham: v('ngay_cham') }; }
+function rowsIf_(n) { return SpreadsheetApp.getActive().getSheetByName(n) ? rows_(n) : []; }
+
+/* ---------- tải file bài giao / bài nộp lên Google Drive ----------
+ * Thư mục "IVY Siêu tốc – Bài giao" (ảnh hướng dẫn của cô) và "IVY Siêu tốc – Bài nộp / <tên lớp>" (bài học viên nộp).
+ * File được chia sẻ "Ai có đường liên kết đều xem được" để hiện ảnh/video trên web. */
+const UP_ = {
+  upFile(r) {
+    const tk = verify_(r.token); let who, folder;
+    const data = String(r.data || ''); if (!data) throw new Error('File trống.');
+    if (data.length > 36e6) throw new Error('File quá lớn (tối đa khoảng 25 MB).');
+    const mime = String(r.mime || 'application/octet-stream').slice(0, 80), loai = /^image\//.test(mime) ? 'anh' : /^video\//.test(mime) ? 'video' : /^audio\//.test(mime) ? 'ghiam' : 'file';
+    if (tk && tk.r === 'gv') { who = 'gv'; folder = upFolder_('IVY Siêu tốc – Bài giao', 'UP_GV_FOLDER', ''); }
+    else { const t = hv_(r); who = t.hv.id; folder = upFolder_('IVY Siêu tốc – Bài nộp', 'UP_HV_FOLDER', (t.cls && t.cls.ten) || t.hv.lop); }
+    const name = (who === 'gv' ? '' : (rows_('HocVien').find((h) => h.id === who) || {}).ho_ten + ' · ') + String(r.ten || loai).slice(0, 100);
+    const file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(data), mime, name));
+    try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (x) {}
+    CacheService.getScriptCache().put('up-' + file.getId(), who, 21600);
+    return { f: { id: file.getId(), ten: String(r.ten || '').slice(0, 120), loai: loai } };
+  }
+};
+function upFolder_(rootName, prop, sub) {
+  const P = PropertiesService.getScriptProperties();
+  let root; try { root = DriveApp.getFolderById(P.getProperty(prop)); } catch (x) { root = null; }
+  if (!root || root.isTrashed()) { root = DriveApp.createFolder(rootName); P.setProperty(prop, root.getId()); }
+  if (!sub) return root;
+  const it = root.getFoldersByName(sub); return it.hasNext() ? it.next() : root.createFolder(sub);
+}
 
 /* ---------- quyền ---------- */
 function gv_(r) { const t = verify_(r.token); if (!t || t.r !== 'gv') throw new Error('Phiên giáo viên đã hết hạn, đăng nhập lại nhé.'); return t; }
@@ -219,9 +319,16 @@ function rows_(n) {
   const v = sh_(n).getDataRange().getDisplayValues(); const h = v.shift() || [];
   return v.filter((r) => r.some(String)).map((r) => { const o = {}; h.forEach((k, i) => (o[k] = r[i])); return o; });
 }
-function add_(n, o) { const s = sh_(n); s.getRange(s.getLastRow() + 1, 1, 1, SHEETS[n].length).setNumberFormat('@').setValues([SHEETS[n].map((k) => (o[k] == null ? '' : String(o[k])))]); }
+function hdr_(n) { /* thêm cột mới (bản Code.gs mới) vào trang cũ */
+  const s = sh_(n), h = s.getRange(1, 1, 1, Math.max(1, s.getLastColumn())).getDisplayValues()[0].filter(String);
+  const miss = SHEETS[n].filter((k) => h.indexOf(k) < 0);
+  if (miss.length) { s.getRange(1, h.length + 1, 1, miss.length).setValues([miss]).setFontWeight('bold'); h.push.apply(h, miss); }
+  return h;
+}
+function add_(n, o) { const s = sh_(n), h = hdr_(n); s.getRange(s.getLastRow() + 1, 1, 1, h.length).setNumberFormat('@').setValues([h.map((k) => (o[k] == null ? '' : String(o[k])))]); }
 function upd_(n, id, patch) { updWhere_(n, (x) => x.id === id, patch); }
 function updWhere_(n, pred, patch) {
+  hdr_(n);
   const s = sh_(n), v = s.getDataRange().getDisplayValues(), h = v[0];
   for (let i = 1; i < v.length; i++) {
     const o = {}; h.forEach((k, j) => (o[k] = v[i][j]));
