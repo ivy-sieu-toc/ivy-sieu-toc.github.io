@@ -83,7 +83,7 @@ const API = {
   },
   gvData(r) {
     const t = gv_(r);
-    const cls = rows_('Lop').filter((c) => t.admin || c.gv === t.id), ids = cls.map((c) => c.id);
+    const cls = rows_('Lop').filter((c) => t.admin || gvs_(c).indexOf(t.id) >= 0), ids = cls.map((c) => c.id);
     const mine = (x) => ids.indexOf(x.lop) >= 0;
     const out = { me: { id: t.id, admin: !!t.admin }, classes: cls, students: rows_('HocVien').filter(mine), asg: rows_('BaiGiao').filter(mine), results: rows_('KetQua').filter(mine).map(slim_) };
     const gvs = rows_('GiaoVien');
@@ -103,8 +103,17 @@ const API = {
   resetTeacher(r) { admin_(r); const p = rand_(6, 'abcdefghjkmnpqrstuvwxyz23456789'); upd_('GiaoVien', r.id, { mat_khau: p }); return { mat_khau: p }; },
   delTeacher(r) {
     admin_(r);
-    if (rows_('Lop').some((c) => c.gv === r.id)) throw new Error('Giáo viên còn lớp. Chuyển lớp cho cô khác hoặc xoá lớp trước.');
+    if (rows_('Lop').some((c) => gvs_(c).indexOf(r.id) >= 0)) throw new Error('Giáo viên còn lớp. Bỏ giáo viên này khỏi các lớp (bảng Lớp của từng giáo viên) trước nhé.');
     del_('GiaoVien', (x) => x.id === r.id); return {};
+  },
+  /* một lớp có thể có nhiều giáo viên: cột gv của trang Lop lưu các id cách nhau bằng dấu phẩy */
+  setClassTeachers(r) {
+    admin_(r);
+    if (!rows_('Lop').some((c) => c.id === r.id)) throw new Error('Không thấy lớp.');
+    const all = rows_('GiaoVien').map((g) => g.id), ids = [];
+    (r.gvs || []).map(String).forEach((x) => { if (ids.indexOf(x) < 0) ids.push(x); });
+    if (ids.some((x) => all.indexOf(x) < 0)) throw new Error('Không thấy giáo viên. Tải lại trang rồi thử lại nhé.');
+    upd_('Lop', r.id, { gv: ids.join(',') }); return { gv: ids.join(',') };
   },
   moveClass(r) { admin_(r); upd_('Lop', r.id, { gv: r.gv || '' }); return {}; },
   changePass(r) {
@@ -123,7 +132,8 @@ const API = {
   },
   renameClass(r) { own_(r, r.id); upd_('Lop', r.id, { ten: String(r.ten || '').trim() }); return {}; },
   delClass(r) {
-    own_(r, r.id);
+    const t = own_(r, r.id), c = rows_('Lop').find((x) => x.id === r.id);
+    if (!t.admin && c && gvs_(c).length > 1) throw new Error('Lớp đang có nhiều giáo viên nên chỉ quản trị xoá được.');
     del_('Lop', (x) => x.id === r.id); del_('HocVien', (x) => x.lop === r.id); del_('BaiGiao', (x) => x.lop === r.id);
     return {};
   },
@@ -291,9 +301,10 @@ function upFolder_(rootName, prop, sub) {
 /* ---------- quyền ---------- */
 function gv_(r) { const t = verify_(r.token); if (!t || t.r !== 'gv') throw new Error('Phiên giáo viên đã hết hạn, đăng nhập lại nhé.'); return t; }
 function admin_(r) { const t = gv_(r); if (!t.admin) throw new Error('Chỉ tài khoản quản trị làm được việc này.'); return t; }
+function gvs_(c) { return String(c.gv || '').split(',').map((x) => x.trim()).filter(Boolean); }
 function own_(r, lop) {
   const t = gv_(r); if (t.admin) return t;
-  const c = rows_('Lop').find((x) => x.id === lop); if (!c || c.gv !== t.id) throw new Error('Lớp này không thuộc tài khoản của cô.'); return t;
+  const c = rows_('Lop').find((x) => x.id === lop); if (!c || gvs_(c).indexOf(t.id) < 0) throw new Error('Lớp này không thuộc tài khoản của cô.'); return t;
 }
 function ownHv_(r, hv) { const h = rows_('HocVien').find((x) => x.id === hv); if (!h) throw new Error('Không thấy học viên.'); return own_(r, h.lop); }
 function hv_(r) {

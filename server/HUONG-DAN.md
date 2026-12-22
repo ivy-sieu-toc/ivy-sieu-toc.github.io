@@ -38,6 +38,10 @@ Gửi URL đó cho Claude để dán vào `config.js`. Hoặc tự làm: mở [`
 3. Giáo viên đăng nhập cùng link → **＋ Lớp mới** → tab **Học viên** dán danh sách tên → **Tạo tài khoản** → **🖨 In phiếu** / **📋 Sao chép gửi Zalo**.
 4. Tab **📌 Giao bài**: chọn hạn nộp → **Giao bài**. Tab **🏆 Bảng điểm**: điểm từng em, bấm vào ô để xem bài làm.
 
+## Nhiều giáo viên cho một lớp
+Đăng nhập **quantri** → tab **🗝️ Giáo viên** → bảng **Lớp của từng giáo viên** → **＋ Thêm giáo viên** ở dòng của lớp. Bấm ✕ cạnh tên để bỏ giáo viên khỏi lớp. Mọi giáo viên của lớp đều xem học viên, giao bài, chấm bài như nhau; lớp có từ 2 giáo viên thì chỉ quản trị xoá được lớp.
+Cần `Code.gs` bản mới nhất (xem mục dưới). Lớp, tài khoản và điểm cũ giữ nguyên.
+
 ## Sửa mã máy chủ về sau
 Khi `Code.gs` có bản mới: dán lại vào Apps Script → Lưu → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai**. URL giữ nguyên.
 
