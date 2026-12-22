@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 18 giây" },
     sub: "will / won't · be going to · future continuous (will be V-ing) · future passive (will be V3)",
     goal: "will vs be going to; tương lai tiếp diễn, bị động.",
     sections: [

@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 23 giây" },
     sub: "Modal verbs: can/could (ability), should (advice), might/may/could (possibility), must/have to (obligation), modal perfect",
     goal: "Động từ khuyết thiếu (can, could, should, might, must).",
     sections: [

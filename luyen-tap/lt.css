@@ -103,9 +103,9 @@ input.line:focus,textarea.line:focus,textarea.essay:focus{outline:none;border-co
 /* audio */
 .player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;margin:0 0 12px}
 .player audio{flex:1 1 260px;height:40px}
-.player .rate{display:flex;gap:4px}
-.player .rate button{font:700 13px system-ui,sans-serif;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:4px 10px;cursor:pointer}
-.player .rate button.on{background:var(--acc);color:#fff}
+.player .rate,.vbar .rate{display:flex;gap:4px}
+.player .rate button,.vbar .rate button{font:700 13px system-ui,sans-serif;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:4px 10px;cursor:pointer}
+.player .rate button.on,.vbar .rate button.on{background:var(--acc);color:#fff}
 .script{display:none;background:#fffbe9;border-radius:12px;padding:12px 16px;margin-top:10px;font-size:15px}
 .done .script,.gvm .script{display:block}
 /* speaking */
@@ -177,3 +177,8 @@ body:not(.done):not(.gvm) .mdl-lock::after{content:" – nộp bài rồi mới 
 .txt ul.notes{margin:0 0 12px;padding-left:20px}
 .timer{position:fixed;right:14px;top:60px;z-index:20;background:#26262e;color:#fff;font:700 16px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .timer.low{background:#c0392b}.timer.over{background:#c0392b}
+
+/* video bài giảng */
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000}
+.vbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.vbar .btn{margin-left:auto}

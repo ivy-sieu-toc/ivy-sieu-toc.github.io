@@ -74,6 +74,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 58 giây" },
     sub: "Present perfect vs Past simple · Mệnh đề nguyên nhân – kết quả · Mệnh đề thời gian",
     goal: "Hiện tại hoàn thành vs quá khứ đơn; từ nối nguyên nhân – kết quả, thời gian.",
     sections: [

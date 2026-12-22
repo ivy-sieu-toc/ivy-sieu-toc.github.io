@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 35 giây" },
     sub: "Quantifiers (some, any, many, much, a few, a little, a lot of, few, little, fewer, less) · too / enough",
     goal: "Lượng từ; too / enough.",
     sections: [

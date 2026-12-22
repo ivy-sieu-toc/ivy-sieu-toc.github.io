@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 24 giây" },
     sub: "Relative clauses (who, which, that, whose, when, where) · Reduced relative clauses (V-ing / V3)",
     goal: "Mệnh đề quan hệ và rút gọn.",
     sections: [

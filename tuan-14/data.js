@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 30 giây" },
     sub: "Concession: although, even though, despite, in spite of · Prepositions: for, since, during, while, from…to, along, across, over",
     goal: "although / despite; giới từ thời gian, chuyển động.",
     sections: [

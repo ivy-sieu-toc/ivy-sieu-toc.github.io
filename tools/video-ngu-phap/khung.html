@@ -1,0 +1,115 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<style>
+:root{--acc:#1f5f8b;--acc2:#f4a259;--soft:#e5f0f7;--ink:#26262E;--muted:#6A6C78;--ok:#13894f;--bad:#c0392b;--on2:#26262E;--hl:color-mix(in srgb,var(--acc2) 50%,white)}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#F4F3F1;color:var(--ink);font:400 38px/1.4 "BVP","Inter","DejaVu Sans","Noto Color Emoji",sans-serif}
+#bar{position:absolute;inset:0 0 auto 0;height:84px;background:#BB0000;color:#fff;display:flex;align-items:center;gap:22px;padding:0 70px;font-weight:800;font-size:30px}
+#bar .b{background:#fff;color:#BB0000;letter-spacing:.22em;padding:6px 6px 6px 14px}
+#bar .r{margin-left:auto;font-weight:600;font-size:26px}
+#st{position:absolute;inset:84px 0 10px 0}
+#pg{position:absolute;left:0;bottom:0;height:10px;background:var(--acc2)}
+.sc{position:absolute;inset:0;padding:44px 90px 30px}
+.hd{display:flex;align-items:baseline;gap:26px;margin-bottom:26px}
+.hd h1{font-size:62px;line-height:1.15;font-weight:800;color:var(--acc)}
+.hd span{font-size:36px;color:var(--muted);font-weight:600}
+.it{position:relative;margin-bottom:22px}
+.form{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.form i{font-style:normal;font-weight:700;color:var(--muted);min-width:230px;font-size:34px}
+.form b{background:var(--acc);color:#fff;border-radius:16px;padding:10px 28px;font-size:42px;font-weight:700}
+.form b.v{background:var(--acc2);color:var(--on2)}
+.form u{text-decoration:none;font-weight:700;color:var(--muted)}
+.sig{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sig i{font-style:normal;font-weight:700;color:var(--muted);font-size:34px;min-width:230px}
+.sig b{font-weight:600;background:#fff;border:3px solid var(--acc);color:var(--acc);border-radius:99px;padding:6px 26px;font-size:36px}
+.ex{background:#fff;border-radius:20px;padding:18px 34px;border-left:12px solid var(--acc2)}
+.ex p{font-size:46px;font-weight:600;line-height:1.35}
+.ex small{font-size:32px;color:var(--muted)}
+em{font-style:normal;font-weight:800;color:var(--acc);background:linear-gradient(var(--hl),var(--hl)) 0 100%/var(--w,100%) 42% no-repeat}
+.bad{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.bad div{background:#fff;border-radius:20px;padding:18px 30px;font-size:40px;font-weight:600}
+.bad .x{border-left:12px solid var(--bad)}.bad .x::before{content:"✕  ";color:var(--bad);font-weight:800}
+.bad .y{border-left:12px solid var(--ok)}.bad .y::before{content:"✓  ";color:var(--ok);font-weight:800}
+.note{font-size:42px;font-weight:600;background:var(--soft);border-radius:20px;padding:16px 34px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:20px;overflow:hidden}
+td,th{padding:13px 28px;text-align:left;font-size:38px;border-top:2px solid #E8E2DE}
+th{background:var(--acc);color:#fff;font-weight:700;border:0}td:first-child{font-weight:700;color:var(--acc)}
+.pairs{display:grid;grid-template-columns:repeat(var(--c,3),1fr);gap:18px}
+.pairs div{background:#fff;border-radius:20px;padding:16px 28px;font-size:34px;line-height:1.35}
+.pairs b{display:block;font-size:44px;color:var(--acc);font-weight:800}
+.tl{background:#fff;border-radius:20px;padding:6px 20px}.tl svg{display:block;width:100%;height:190px}
+.title{background:var(--acc);color:#fff;padding:150px 130px}
+.title .k{font-size:36px;font-weight:700;opacity:.9}.title h1{font-size:100px;line-height:1.12;font-weight:800;margin:14px 0 50px;max-width:1500px;text-wrap:balance}
+.title .li{font-size:46px;font-weight:600;margin-bottom:20px;display:flex;gap:26px;align-items:center}
+.title .li b{background:var(--acc2);color:var(--on2);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:36px;flex:none}
+.end .li{background:#fff;border-radius:20px;padding:20px 34px;font-size:42px;font-weight:600;margin-bottom:20px;border-left:12px solid var(--acc)}
+.cta{background:var(--acc);color:#fff;border-radius:20px;padding:26px 40px;font-size:46px;font-weight:800;text-align:center}
+.ai{position:absolute;right:90px;bottom:22px;font-size:22px;color:var(--muted)}
+.quiz .qq{font-size:62px;font-weight:700;line-height:1.35;margin:30px 0 46px}
+.quiz .o{display:flex;gap:26px;flex-wrap:wrap}
+.quiz .o div{background:#fff;border:5px solid #E8E2DE;border-radius:24px;padding:20px 40px;font-size:48px;font-weight:700;min-width:330px}
+.quiz .o .ok{background:var(--ok);border-color:var(--ok);color:#fff}.quiz .o .no{opacity:.4}
+.cd{color:var(--on2);position:absolute;right:90px;top:40px;width:120px;height:120px;border-radius:50%;background:var(--acc2);display:grid;place-items:center;font-size:62px;font-weight:800}
+.why{margin-top:46px;background:var(--soft);border-radius:20px;padding:24px 36px;font-size:42px;font-weight:600}
+q{quotes:none;color:var(--acc);font-weight:800}
+</style><body><div id="bar"><span class="b">IVY</span>SIÊU TỐC<span class="r" id="wk"></span></div><div id="st"></div><div id="pg"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),hl=s=>s.replace(/\*(.+?)\*/g,"<em>$1</em>"),cap=s=>s.replace(/V ing/g,"V-ing").replace(/\[(.+?)\|.+?\]/g,"$1").replace(/[{}]/g,"");
+const V=/(^|\b|\/ )(V\d?|be|am|is|are|was|were|had|have|has|will|won't|would|been|do|does|did)(?=$|[^A-Za-zÀ-ỹ])/i;
+/* sơ đồ thời gian: toạ độ 0..1700, hiện tại = 900 */
+function TL(k){
+ const N=900,dot=(x,l,c="var(--acc2)",y=95)=>`<circle cx="${x}" cy="${y}" r="17" fill="${c}"/>${l?`<text x="${x}" y="${y-34}" text-anchor="middle">${l}</text>`:""}`,
+ bar=(a,b,l,c="var(--acc2)")=>`<rect x="${a}" y="79" width="${b-a}" height="32" rx="16" fill="${c}" opacity=".85"/><text x="${(a+b)/2}" y="60" text-anchor="middle">${l}</text>`;
+ const M={
+  simple:[200,400,600,800,1000,1200,1400,1600].map(x=>dot(x)).join("")+`<text x="900" y="50" text-anchor="middle">lặp đi lặp lại</text>`,
+  cont:bar(790,1010,"đang diễn ra lúc này"),
+  perf:bar(330,900,"bắt đầu trong quá khứ, kéo dài tới nay")+dot(330),
+  past:dot(420,"đã xong, có thời điểm rõ"),
+  pastcont:bar(260,680,"đang diễn ra…")+dot(500,"","var(--bad)")+`<text x="500" y="172" text-anchor="middle" fill="var(--bad)">việc khác xen vào</text>`,
+  pastperf:dot(300,"xảy ra trước: had + V3")+dot(660,"xảy ra sau: V2","var(--acc)"),
+  fut:dot(1380,"sẽ xảy ra"),
+  futcont:bar(1200,1560,"sẽ đang diễn ra")+dot(1380,"","var(--bad)"),
+  ppvsps:bar(560,900,"has / have + V3: còn liên quan tới nay")+dot(230,"V2: đã kết thúc","var(--acc)")
+ };
+ return `<svg viewBox="0 0 1700 190" font-size="32" font-weight="700" fill="#26262E"><path d="M30 95H1660" stroke="#b9bcc6" stroke-width="7"/><path d="M1655 78l28 17-28 17z" fill="#b9bcc6"/>${M[k]}<path d="M${N} 70v50" stroke="#BB0000" stroke-width="7"/><g fill="#6A6C78" font-size="28"><text x="60" y="160">Quá khứ</text><text x="${N}" y="160" text-anchor="middle" fill="#BB0000">Hiện tại</text><text x="1640" y="160" text-anchor="end">Tương lai</text></g></svg>`}
+const lab=s=>{const m=s.match(/^([^:]+): (.+)$/);return m?[m[1],m[2]]:["",s]};
+const B={
+ say:()=>"",
+ form:d=>{const[l,r]=lab(d);return`<div class="form">${l?`<i>${l}</i>`:""}${r.split(", ").map(c=>c.split(" + ").map(p=>`<b class="${V.test(p)?"v":""}">${p}</b>`).join("<u>+</u>")).join('<u style="font-size:52px">,</u>')}</div>`},
+ sig:d=>{const[l,r]=lab(d);return`<div class="sig"><i>${l||"Dấu hiệu"}</i>${r.split(", ").map(p=>`<b>${p}</b>`).join("")}</div>`},
+ ex:d=>{const[e,v]=d.split("|");return`<div class="ex"><p>${hl(e)}</p>${v?`<small>${v}</small>`:""}</div>`},
+ bad:d=>{const[a,b]=d.split("|");return`<div class="bad"><div class="x">${a}</div><div class="y"><span>${hl(b)}</span></div></div>`},
+ tl:d=>`<div class="tl">${TL(d)}</div>`,
+ note:d=>`<div class="note">${hl(d)}</div>`,
+ tbl:d=>`<table>${d.map((r,i)=>`<tr>${r.map(c=>i?`<td>${hl(c)}</td>`:`<th>${c}</th>`).join("")}</tr>`).join("")}</table>`,
+ pairs:d=>`<div class="pairs" style="--c:${d.length===4?2:d.length<4?d.length:3}">${d.map(([a,b])=>`<div><b>${a}</b>${hl(b)}</div>`).join("")}</div>`,
+ li:(d,i)=>`<div class="li">${i?`<b>${i}</b>`:""}<span>${hl(d)}</span></div>`,
+ cta:d=>`<div class="cta">${d}</div>`
+};
+let D,over=[];
+function init(d){D=d;const r=document.documentElement.style;r.setProperty("--acc",d.color);r.setProperty("--acc2",d.color2);r.setProperty("--soft",d.soft);
+ /* màu phụ đậm thì vệt tô nhạt hơn, chữ trên nền màu phụ là trắng */
+ const L=[1,3,5].map(i=>parseInt(d.color2.substr(i,2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4),Y=.2126*L[0]+.7152*L[1]+.0722*L[2];
+ if(Y<.36)r.setProperty("--hl",`color-mix(in srgb,${d.color2} 28%,white)`);if(Y<.25)r.setProperty("--on2","#fff");
+ $("#wk").textContent=`Tuần ${d.n} · Ngữ pháp`;
+ $("#st").innerHTML=d.scenes.map((s,i)=>{let h;
+  if(s.k==="title"){let n=0;h=`<div class="k">Tuần ${d.n} · ${d.topic}</div><h1>${s.h}</h1>${s.items.map((it,j)=>`<div class="it" data-j="${j}">${it.k==="li"?B.li(it.d,++n):B[it.k](it.d)}</div>`).join("")}`}
+  else if(s.k==="quiz")h=`<div class="hd"><h1>${s.h||"Thử sức nhanh"}</h1><span>Em chọn trước khi hết giờ nhé</span></div><div class="cd"></div><div class="qq">${s.q}</div><div class="o">${s.o.map((o,j)=>`<div data-o="${j}">${"ABCD"[j]}. ${o}</div>`).join("")}</div><div class="why">${cap(s.why.replace(/\{(.+?)\}/g,"<q>$1</q>"))}</div>`;
+  else h=`<div class="hd"><h1>${s.h}</h1><span>${s.vi||""}</span></div>${s.items.map((it,j)=>`<div class="it" data-j="${j}">${B[it.k](it.d)}</div>`).join("")}${s.k==="end"?`<div class="ai">Lời giảng và giọng đọc trong video được tạo bằng AI</div>`:""}`;
+  return`<section class="sc ${s.k}" data-i="${i}"><div class="in">${h}</div></section>`}).join("");
+ document.querySelectorAll(".sc").forEach((e,i)=>{const n=$(".in",e),cs=getComputedStyle(e),H=e.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(D.scenes[i].k==="end"?30:0);
+  /* phóng to vừa khung, nội dung dài thì thu nhỏ */
+  let z=1.2;for(;z>.5;z-=.03){n.style.zoom=z;if(n.getBoundingClientRect().height<=H)break}if(z<.92)over.push(`cảnh ${i+1} "${D.scenes[i].h||D.scenes[i].q}" thu còn ${(100*z).toFixed(0)}%`)});
+ return over}
+const ez=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**3};
+function show(e,p){e.style.opacity=p;e.style.transform=p<1?`translateY(${(1-p)*26}px)`:""}
+function render(t){
+ $("#pg").style.width=100*t/D.dur+"%";
+ D.scenes.forEach((s,i)=>{const e=$(`.sc[data-i="${i}"]`),on=t>=s.t0&&t<s.t1||(i===D.scenes.length-1&&t>=s.t0);e.style.display=on?"":"none";if(!on)return;
+  e.style.opacity=i?ez((t-s.t0)/.4):1;
+  if(s.k==="quiz"){const c=$(".cd",e),l=Math.ceil(s.tr-t);c.style.visibility=t>=s.tc&&t<s.tr?"visible":"hidden";c.textContent=Math.min(5,l);
+   e.querySelectorAll("[data-o]").forEach((o,j)=>o.className=t<s.tr?"":j===s.a?"ok":"no");show($(".why",e),ez((t-s.tr)/.45));
+   $(".qq",e).innerHTML=t<s.tr?s.q:s.q.replace(s.o[s.a][0]==="'"?/ ?_{2,}/:/_{2,}/,`<em>${s.o[s.a]}</em>`);return}
+  s.items.forEach((it,j)=>{const x=$(`.it[data-j="${j}"]`,e);show(x,ez((t-it.t)/.45));x.querySelectorAll("em").forEach(m=>m.style.setProperty("--w",100*ez((t-(it.tx??it.t)-.35)/.5)+"%"))})})}
+/* các đoạn có chuyển động, ngoài ra hình đứng yên */
+function moves(){const a=[];D.scenes.forEach(s=>{a.push([s.t0,s.t0+.45]);if(s.k==="quiz"){for(let c=0;c<=5;c++)a.push([s.tc+c,s.tc+c+.05]);a.push([s.tr,s.tr+.5])}else s.items.forEach(it=>{a.push([it.t,it.t+.95]);if(it.tx!=null)a.push([it.tx+.3,it.tx+.95])})});return a}
+</script>

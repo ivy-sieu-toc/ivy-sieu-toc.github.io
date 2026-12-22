@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 19 giây" },
     sub: "Gerund & infinitive (V-ing / to V) · Câu bị động",
     goal: "V-ing / to V; câu bị động.",
     sections: [
