@@ -76,6 +76,7 @@ input[hidden]{display:none!important}
 .kho button:hover{background:#fff6f6}.kho button small{display:block;color:var(--muted);font-size:12px}
 .chip{display:inline-flex;gap:8px;align-items:center;background:#fbeaea;color:var(--red-d);border-radius:999px;padding:4px 6px 4px 12px;font-size:13.5px;font-weight:700;margin:2px 0 6px}
 .chip button{border:0;background:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;color:var(--red)}
+.gvs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.gvs .chip{margin:0}.gvs select{width:auto;margin:0}
 .ic.sv{color:var(--red)}.ic.sv svg{width:22px;height:22px}
 .lrow .meta{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
 .sched{display:inline-block;background:#fff4d6;color:#8a5a00;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
@@ -165,6 +166,8 @@ input[hidden]{display:none!important}
    </div>
    <div class="card">
     <h3>Lớp của từng giáo viên</h3>
+    <p class="muted small">Một lớp có thể có nhiều giáo viên. Các cô cùng xem học viên, giao bài và chấm điểm. Lớp có từ 2 giáo viên thì chỉ quản trị xoá được.</p>
+    <p class="err" id="cge"></p>
     <div id="clsgv"></div>
    </div>
    <p class="muted small">Mật khẩu quản trị đổi ở ô B2 trang HuongDan của Google Sheet.</p>
@@ -198,13 +201,14 @@ $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';
 $('chpw').onclick=async()=>{if(S.admin)return alert('Mật khẩu quản trị đổi ở ô B2 trang HuongDan của Google Sheet.');const cu=prompt('Mật khẩu hiện tại:');if(!cu)return;const moi=prompt('Mật khẩu mới (ít nhất 6 ký tự):');if(!moi)return;try{await call('changePass',{cu,moi});alert('Đã đổi mật khẩu.')}catch(x){alert(x.message)}};
 $('out').onclick=()=>{ST.set('gv',null);S=null;start()};
 async function load(){D=await call('gvData');if(!D.classes.find(c=>c.id===cur))cur=(D.classes[0]||{}).id||'';render()}
+const GVS=c=>String(c.gv||'').split(',').filter(Boolean),gvTen=c=>GVS(c).map(g=>D.gvNames[g]).filter(Boolean).join(', ');
 function render(){
- $('cls').innerHTML=D.classes.length?D.classes.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${E(c.ten)}${S.admin?' · '+E(D.gvNames[c.gv]||'chưa gán GV'):''}</option>`).join(''):'<option value="">(chưa có lớp)</option>';
+ $('cls').innerHTML=D.classes.length?D.classes.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${E(c.ten)}${S.admin?' · '+E(gvTen(c)||'chưa gán GV'):''}</option>`).join(''):'<option value="">(chưa có lớp)</option>';
  const c=D.classes.find(x=>x.id===cur);
- $('clsinfo').innerHTML=c?`Mã lớp <span class="code">${E(c.ma_lop)}</span>`:'';
+ $('clsinfo').innerHTML=c?`Mã lớp <span class="code">${E(c.ma_lop)}</span>${!S.admin&&GVS(c).length>1?` <span class="muted small">👩‍🏫 ${E(gvTen(c))}</span>`:''}`:'';
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  ['hv','bg','kq','bc','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
- $('delcls').hidden=!c;
+ $('delcls').hidden=!c||(!S.admin&&GVS(c).length>1);
  if(S.admin)renderGv();
  if(tab==='tl')renderTl();
  if(!c){$('t-hv').hidden=$('t-bg').hidden=$('t-kq').hidden=$('t-bc').hidden=true;if(tab==='tl')return;$('clsinfo').innerHTML='<span class="muted">Bấm “＋ Lớp mới” để bắt đầu.</span>';return}
@@ -267,10 +271,16 @@ function renderTl(){const q=($('tlq').value||'').trim().toLowerCase().normalize(
 $('tlq').oninput=renderTl;
 $('tlreset').onclick=()=>{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/-gv($|-)/.test(k)&&k!=='ivyst-gv-cls')ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));$('tlreset').textContent=`✓ Đã xoá ${ks.length} bài làm thử`;setTimeout(()=>$('tlreset').textContent='🔄 Xoá bài làm thử',2500)};
 function renderGv(){const T=D.teachers||[];
- $('gvlist').innerHTML=T.length?`<table><tr><th>Giáo viên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th class="c">Lớp</th><th></th></tr>${T.map(g=>`<tr><td>${E(g.ho_ten)}</td><td class="mono">${E(g.ten_dn)}</td><td class="mono">${E(g.mat_khau)}</td><td class="c">${D.classes.filter(c=>c.gv===g.id).length}</td><td class="c" style="white-space:nowrap"><button class="link" data-rg="${g.id}">Đặt lại MK</button> · <button class="link" data-dg="${g.id}">Xoá</button></td></tr>`).join('')}</table><p class="small muted">Gửi giáo viên: web ${E(SITE)}giao-vien/ · tên đăng nhập và mật khẩu ở trên.</p>`:'<p class="muted">Chưa có giáo viên nào.</p>';
- $('clsgv').innerHTML=D.classes.length?`<table><tr><th>Lớp</th><th>Mã lớp</th><th>Giáo viên phụ trách</th></tr>${D.classes.map(c=>`<tr><td>${E(c.ten)}</td><td class="mono">${E(c.ma_lop)}</td><td><select data-mv="${c.id}"><option value="">— chưa gán —</option>${T.map(g=>`<option value="${g.id}" ${g.id===c.gv?'selected':''}>${E(g.ho_ten)}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'<p class="muted">Chưa có lớp.</p>';}
+ $('gvlist').innerHTML=T.length?`<table><tr><th>Giáo viên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th class="c">Lớp</th><th></th></tr>${T.map(g=>`<tr><td>${E(g.ho_ten)}</td><td class="mono">${E(g.ten_dn)}</td><td class="mono">${E(g.mat_khau)}</td><td class="c">${D.classes.filter(c=>GVS(c).includes(g.id)).length}</td><td class="c" style="white-space:nowrap"><button class="link" data-rg="${g.id}">Đặt lại MK</button> · <button class="link" data-dg="${g.id}">Xoá</button></td></tr>`).join('')}</table><p class="small muted">Gửi giáo viên: web ${E(SITE)}giao-vien/ · tên đăng nhập và mật khẩu ở trên.</p>`:'<p class="muted">Chưa có giáo viên nào.</p>';
+ $('clsgv').innerHTML=D.classes.length?`<table><tr><th>Lớp</th><th>Mã lớp</th><th>Giáo viên phụ trách</th></tr>${D.classes.map(c=>{const ids=GVS(c),rest=T.filter(g=>!ids.includes(g.id));
+  return `<tr><td>${E(c.ten)}</td><td class="mono">${E(c.ma_lop)}</td><td><div class="gvs">${ids.map(g=>`<span class="chip">${E(D.gvNames[g]||'(đã xoá)')} <button type="button" data-xg="${c.id}|${E(g)}" title="Bỏ khỏi lớp" aria-label="Bỏ ${E(D.gvNames[g]||'giáo viên')} khỏi lớp">✕</button></span>`).join('')}${rest.length?`<select data-ag="${c.id}" aria-label="Thêm giáo viên vào lớp ${E(c.ten)}"><option value="">＋ Thêm giáo viên</option>${rest.map(g=>`<option value="${g.id}">${E(g.ho_ten)}</option>`).join('')}</select>`:!ids.length?'<span class="muted small">Chưa có giáo viên. Tạo tài khoản ở trên trước.</span>':''}</div></td></tr>`}).join('')}</table>`:'<p class="muted">Chưa có lớp.</p>';}
+/* lớp có thể có nhiều giáo viên: c.gv = các id cách nhau bằng dấu phẩy. Còn 0–1 giáo viên thì dùng moveClass để chạy được cả với máy chủ bản cũ. */
+async function setGvs(id,ids){$('cge').textContent='';$('clsgv').inert=true;
+ try{await (ids.length>1?call('setClassTeachers',{id,gvs:ids}):call('moveClass',{id,gv:ids[0]||''}));await load()}
+ catch(x){if(D)renderGv();$('cge').textContent=/Không có thao tác/.test(x.message)?'Chưa thêm được: máy chủ đang chạy bản cũ. Cô dán Code.gs mới vào Apps Script, chạy setup rồi triển khai phiên bản mới (xem server/HUONG-DAN.md).':x.message}
+ finally{$('clsgv').inert=false}}
 $('addgv').onclick=async()=>{const n=$('gvname').value.trim();$('gve').textContent='';if(!n)return;try{const j=await call('addTeacher',{ho_ten:n});$('gvname').value='';await load();$('gve').textContent=`✓ Tài khoản ${j.gv.ten_dn} · mật khẩu ${j.gv.mat_khau}`}catch(x){$('gve').textContent=x.message}};
-document.addEventListener('change',async e=>{const m=e.target.dataset&&e.target.dataset.mv;if(!m)return;try{await call('moveClass',{id:m,gv:e.target.value});await load()}catch(x){alert(x.message)}});
+document.addEventListener('change',async e=>{const m=e.target.dataset&&e.target.dataset.ag,c=m&&D.classes.find(x=>x.id===m);if(c&&e.target.value)await setGvs(m,[...GVS(c),e.target.value])});
 const cl=p=>p>=80?'g':p>=50?'y':'r';
 const fmt=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
 $('cls').onchange=e=>{cur=e.target.value;localStorage.setItem('ivyst-gv-cls',cur);render()};
@@ -285,6 +295,7 @@ $('copyhv').onclick=async()=>{const c=D.classes.find(x=>x.id===cur);const t=`IVY
 $('printhv').onclick=()=>{$('print').innerHTML=slips().map(({c,h})=>`<div class="slip"><b>IVY Siêu tốc</b> · ${E(c.ten)}<br>Họ tên: <b>${E(h.ho_ten)}</b><br>Web: ${E(SITE)}<br>Mã lớp: <b>${E(c.ma_lop)}</b> · Tên đăng nhập: <b>${E(h.ten_dn)}</b> · Mật khẩu: <b>${E(h.mat_khau)}</b></div>`).join('');window.print()};
 document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-dt]');if(!b)return;const d=b.dataset;
  try{
+ if(d.xg){const[id,g]=d.xg.split('|'),c=D.classes.find(x=>x.id===id);if(c&&confirm(`Bỏ ${D.gvNames[g]||'giáo viên này'} khỏi lớp “${c.ten}”?`))await setGvs(id,GVS(c).filter(x=>x!==g));return}
  if(d.rg){if(!confirm('Đặt lại mật khẩu giáo viên này?'))return;await call('resetTeacher',{id:d.rg});await load()}
  else if(d.dg){if(!confirm('Xoá tài khoản giáo viên này?'))return;await call('delTeacher',{id:d.dg});await load()}
  else if(d.rp){if(!confirm('Đặt lại mật khẩu cho em này?'))return;await call('resetPass',{id:d.rp});await load()}
