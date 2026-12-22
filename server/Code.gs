@@ -5,7 +5,7 @@
 const SHEETS = {
   GiaoVien: ['id', 'ho_ten', 'ten_dn', 'mat_khau', 'ngay_tao'],
   Lop: ['id', 'ten', 'ma_lop', 'gv', 'ngay_tao'],
-  HocVien: ['id', 'lop', 'ho_ten', 'ten_dn', 'mat_khau', 'ngay_tao'],
+  HocVien: ['id', 'lop', 'ho_ten', 'ten_dn', 'mat_khau', 'ngay_tao', 'vao_dau', 'vao_cuoi'],
   BaiGiao: ['id', 'lop', 'bai', 'han', 'ghi_chu', 'ngay_giao', 'ten', 'link', 'huong_dan', 'nop', 'anh_hd'],
   BaiNop: ['id', 'bai', 'hv', 'lop', 'ho_ten', 'viet', 'files', 'web', 'ngay', 'so_lan', 'diem', 'nhan_xet', 'ngay_cham'],
   KetQua: ['hv', 'lop', 'ho_ten', 'bai', 'dung', 'tong', 'phan_tram', 'chi_tiet', 'so_lan', 'lan_dau', 'lan_cuoi'],
@@ -85,7 +85,7 @@ const API = {
     const t = gv_(r);
     const cls = rows_('Lop').filter((c) => t.admin || gvs_(c).indexOf(t.id) >= 0), ids = cls.map((c) => c.id);
     const mine = (x) => ids.indexOf(x.lop) >= 0;
-    const out = { me: { id: t.id, admin: !!t.admin }, classes: cls, students: rows_('HocVien').filter(mine), asg: rows_('BaiGiao').filter(mine), results: rows_('KetQua').filter(mine).map(slim_) };
+    const out = { me: { id: t.id, admin: !!t.admin }, classes: cls, students: withSeen_(rows_('HocVien').filter(mine)), vao_tu: seenFrom_(), asg: rows_('BaiGiao').filter(mine), results: rows_('KetQua').filter(mine).map(slim_) };
     const gvs = rows_('GiaoVien');
     if (t.admin) out.teachers = gvs; else out.me.ho_ten = (gvs.find((g) => g.id === t.id) || {}).ho_ten || '';
     out.gvNames = {}; gvs.forEach((g) => (out.gvNames[g.id] = g.ho_ten));
@@ -177,10 +177,12 @@ const API = {
     if (!cls) throw new Error('Sai mã lớp.');
     const hv = rows_('HocVien').find((h) => h.lop === cls.id && String(h.ten_dn).toLowerCase() === u);
     if (!hv || String(hv.mat_khau) !== p) throw new Error('Sai tên đăng nhập hoặc mật khẩu.');
+    seen_(hv, true);
     return { token: sign_({ r: 'hv', id: hv.id, lop: cls.id, exp: Date.now() + 120 * 864e5 }), id: hv.id, ho_ten: hv.ho_ten, lop: cls.ten };
   },
   hvData(r) {
     const t = hv_(r), now = now_();
+    seen_(t.hv);
     const kq = rows_('KetQua').filter((x) => x.hv === t.hv.id);
     const np = rowsIf_('BaiNop').filter((x) => x.hv === t.hv.id);
     const asg = rows_('BaiGiao').filter((a) => a.lop === t.hv.lop && !(a.ngay_giao > now)).map((a) => {
@@ -324,6 +326,28 @@ function verify_(tok) {
 }
 function mac_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(s, PropertiesService.getScriptProperties().getProperty('SECRET'))); }
 
+/* ---------- học viên đã vào web chưa: cột vao_dau, vao_cuoi của trang HocVien ---------- */
+function seen_(hv, login) { /* mở web khi đã đăng nhập sẵn thì chỉ ghi 1 lần mỗi ngày */
+  try {
+    const now = now_();
+    if (!login && String(hv.vao_cuoi || '').slice(0, 10) === now.slice(0, 10)) return;
+    seenFrom_();
+    upd_('HocVien', hv.id, hv.vao_dau ? { vao_cuoi: now } : { vao_dau: now, vao_cuoi: now });
+  } catch (x) {} /* không ghi được thì em vẫn vào học bình thường */
+}
+function seenFrom_() { /* thời điểm bắt đầu ghi nhận: các lần đăng nhập trước đó không có dữ liệu */
+  const p = PropertiesService.getScriptProperties(); let v = p.getProperty('VAO_TU');
+  if (!v) { v = now_(); p.setProperty('VAO_TU', v); }
+  return v;
+}
+function withSeen_(hvs) { /* em có ghi âm từ trước khi ghi nhận đăng nhập cũng là đã vào */
+  const ga = hvs.some((h) => !h.vao_dau) ? rowsIf_('GhiAm') : [];
+  return hvs.map((h) => {
+    const g = h.vao_dau ? [] : ga.filter((x) => x.hv === h.id).map((x) => x.ngay).sort();
+    return Object.assign({}, h, { vao_dau: h.vao_dau || g[0] || '', vao_cuoi: h.vao_cuoi || g[g.length - 1] || '' });
+  });
+}
+
 /* ---------- bảng tính ---------- */
 function sh_(n) { const s = SpreadsheetApp.getActive().getSheetByName(n); if (!s) throw new Error('Chưa chạy setup (thiếu trang ' + n + ').'); return s; }
 function rows_(n) {
@@ -350,7 +374,7 @@ function del_(n, pred) {
   const s = sh_(n), v = s.getDataRange().getDisplayValues(), h = v[0];
   for (let i = v.length - 1; i >= 1; i--) { const o = {}; h.forEach((k, j) => (o[k] = v[i][j])); if (pred(o)) s.deleteRow(i + 1); }
 }
-function slim_(k) { return { hv: k.hv, lop: k.lop, bai: k.bai, dung: k.dung, tong: k.tong, phan_tram: k.phan_tram, so_lan: k.so_lan, lan_cuoi: k.lan_cuoi }; }
+function slim_(k) { return { hv: k.hv, lop: k.lop, bai: k.bai, dung: k.dung, tong: k.tong, phan_tram: k.phan_tram, so_lan: k.so_lan, lan_dau: k.lan_dau, lan_cuoi: k.lan_cuoi }; }
 
 /* ---------- tiện ích ---------- */
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

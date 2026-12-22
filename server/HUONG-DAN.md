@@ -42,6 +42,10 @@ Gửi URL đó cho Claude để dán vào `config.js`. Hoặc tự làm: mở [`
 Đăng nhập **quantri** → tab **🗝️ Giáo viên** → bảng **Lớp của từng giáo viên** → **＋ Thêm giáo viên** ở dòng của lớp. Bấm ✕ cạnh tên để bỏ giáo viên khỏi lớp. Mọi giáo viên của lớp đều xem học viên, giao bài, chấm bài như nhau; lớp có từ 2 giáo viên thì chỉ quản trị xoá được lớp.
 Cần `Code.gs` bản mới nhất (xem mục dưới). Lớp, tài khoản và điểm cũ giữ nguyên.
 
+## Xem học viên đã kích hoạt tài khoản chưa
+Tab **Học viên** → bảng **Danh sách lớp** → cột **Kích hoạt**: em nào đã đăng nhập ít nhất một lần (hoặc đã nộp bài) và ngày vào gần nhất. Máy chủ ghi vào 2 cột **vao_dau**, **vao_cuoi** của trang **HocVien** (cột tự thêm, dữ liệu cũ giữ nguyên).
+Cần `Code.gs` bản mới nhất (xem mục dưới, không cần chạy lại setup). Đăng nhập trước khi cập nhật không được ghi lại: em chưa nộp bài sẽ hiện "Chưa đăng nhập" tới lần mở web tiếp theo.
+
 ## Sửa mã máy chủ về sau
 Khi `Code.gs` có bản mới: dán lại vào Apps Script → Lưu → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai**. URL giữ nguyên.
 
