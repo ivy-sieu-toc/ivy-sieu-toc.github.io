@@ -190,7 +190,8 @@ input[hidden]{display:none!important}
    <div class="card">
     <div class="row gap"><h3 style="margin:0">Danh sách lớp</h3><span class="sp"></span>
      <button class="btn ghost sm" id="copyhv">📋 Sao chép gửi Zalo</button><button class="btn ghost sm" id="printhv">🖨 In phiếu</button></div>
-    <div id="hvlist"></div>
+    <p class="small" id="hvkh" style="margin:6px 0 8px"></p>
+    <div id="hvlist" style="overflow-x:auto"></div>
    </div>
   </div>
 
@@ -206,7 +207,7 @@ input[hidden]{display:none!important}
   </div></div>
   <div id="t-kq" hidden>
    <div class="card" id="kqlist"></div>
-   <p class="muted small">Bấm vào ô điểm để xem bài làm chi tiết.</p>
+   <p class="muted small">Dưới mỗi điểm là ngày giờ nộp gần nhất (giờ Việt Nam). “Trễ” là nộp lần đầu sau hạn. Bấm vào ô điểm để xem bài làm chi tiết.</p>
   </div>
   <div id="t-bc" hidden>
    <div class="row gap" style="margin:0 0 12px"><label class="small" style="margin:0">Thời gian <select id="bcr"><option value="0">Toàn khoá</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label><span class="sp"></span><button class="btn ghost sm" id="bccsv">⬇ Tải Excel (CSV)</button></div>
@@ -285,7 +286,8 @@ function render(){
  if(!c){$('t-hv').hidden=$('t-bg').hidden=$('t-kq').hidden=$('t-bc').hidden=true;if(tab==='tl')return;$('clsinfo').innerHTML='<span class="muted">Bấm “＋ Lớp mới” để bắt đầu.</span>';return}
  const hv=D.students.filter(h=>h.lop===cur),asg=D.asg.filter(a=>a.lop===cur);
  // học viên
- $('hvlist').innerHTML=hv.length?`<table><tr><th>#</th><th>Họ tên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th></th></tr>${hv.map((h,i)=>`<tr><td>${i+1}</td><td>${E(h.ho_ten)}</td><td class="mono">${E(h.ten_dn)}</td><td class="mono">${E(h.mat_khau)}</td><td class="c" style="white-space:nowrap"><button class="link" data-rp="${h.id}">Đặt lại MK</button> · <button class="link" data-dh="${h.id}">Xoá</button></td></tr>`).join('')}</table>`:'<p class="muted">Lớp chưa có học viên.</p>';
+ const kh=hv.map(kichHoat);$('hvkh').innerHTML=hv.length?khTong(hv,kh):'';
+ $('hvlist').innerHTML=hv.length?`<table><tr><th>#</th><th>Họ tên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th>Kích hoạt</th><th></th></tr>${hv.map((h,i)=>`<tr><td>${i+1}</td><td>${E(h.ho_ten)}</td><td class="mono">${E(h.ten_dn)}</td><td class="mono">${E(h.mat_khau)}</td><td style="white-space:nowrap">${khHtml(kh[i])}</td><td class="c" style="white-space:nowrap"><button class="link" data-rp="${h.id}">Đặt lại MK</button> · <button class="link" data-dh="${h.id}">Xoá</button></td></tr>`).join('')}</table>`:'<p class="muted">Lớp chưa có học viên.</p>';
  // giao bài
  renderAsg(hv,asg);
  const today=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
@@ -299,8 +301,19 @@ function render(){
  const cols=[...asg].sort((x,y)=>String(x.ngay_giao).localeCompare(String(y.ngay_giao))).map(a=>Object.assign({id:a.bai,a},TI(a)));
  $('kqlist').innerHTML=!hv.length?'<p class="muted">Lớp chưa có học viên.</p>':!cols.length?'<p class="muted">Chưa giao bài nào. Vào tab Giao bài nhé.</p>':
   `<div style="overflow-x:auto"><table><tr><th>Học viên</th>${cols.map(l=>`<th class="c">${E(l.title)}</th>`).join('')}<th class="c">TB</th></tr>${hv.map(h=>{const rs=cols.map(l=>D.results.find(r=>r.hv===h.id&&r.bai===l.id));const got=rs.filter(r=>r&&r.phan_tram!=='');
-   return `<tr><td>${E(h.ho_ten)}</td>${rs.map((r,i)=>`<td class="c">${r&&r.phan_tram===''?`<button class="pct b" data-sv="${cols[i].a.id}|${h.id}" title="${E(r.lan_cuoi)}">Đã nộp</button>`:r?`<button class="pct ${cl(+r.phan_tram)}" ${cols[i].a.nop?`data-sv="${cols[i].a.id}|${h.id}"`:`data-dt="${h.id}|${cols[i].id}"`} title="${E(r.lan_cuoi)}${+r.so_lan>1?' · nộp '+r.so_lan+' lần':''}">${E(r.dung)}/${E(r.tong)}</button>`:'<span class="pct n">–</span>'}</td>`).join('')}<td class="c"><b>${got.length?Math.round(got.reduce((s,r)=>s+ +r.phan_tram,0)/got.length)+'%':'–'}</b></td></tr>`}).join('')}</table></div>`;
+   return `<tr><td>${E(h.ho_ten)}</td>${rs.map((r,i)=>`<td class="c">${r&&r.phan_tram===''?`<button class="pct b" data-sv="${cols[i].a.id}|${h.id}" title="${E(r.lan_cuoi)}">Đã nộp</button>`:r?`<button class="pct ${cl(+r.phan_tram)}" ${cols[i].a.nop?`data-sv="${cols[i].a.id}|${h.id}"`:`data-dt="${h.id}|${cols[i].id}"`} title="${E(r.lan_cuoi)}${+r.so_lan>1?' · nộp '+r.so_lan+' lần':''}">${E(r.dung)}/${E(r.tong)}</button>`:'<span class="pct n">–</span>'}${r?nopLuc(r,cols[i].a):''}</td>`).join('')}<td class="c"><b>${got.length?Math.round(got.reduce((s,r)=>s+ +r.phan_tram,0)/got.length)+'%':'–'}</b></td></tr>`}).join('')}</table></div>`;
 }
+/* giờ nộp (giờ Việt Nam, máy chủ ghi): hiện lần nộp gần nhất; "trễ" xét theo lần nộp đầu (lan_dau, máy chủ bản cũ không trả nên chỉ xét khi nộp 1 lần) */
+function nopLuc(r,a){const dau=r.lan_dau||(+r.so_lan>1?'':r.lan_cuoi),n=+r.so_lan||1;if(!r.lan_cuoi)return'';
+ return `<small class="muted" style="display:block;margin-top:3px;white-space:nowrap"${r.lan_dau&&n>1?` title="Nộp lần đầu ${E(GB.dt(r.lan_dau))}"`:''}>${E(GB.dt(r.lan_cuoi))}${n>1?` · lần ${n}`:''}${a.han&&dau&&dau.slice(0,10)>a.han.slice(0,10)?' · <b style="color:#b40000">trễ</b>':''}</small>`}
+/* đã kích hoạt = học viên đã đăng nhập (máy chủ ghi vao_dau, vao_cuoi) hoặc đã có bài nộp. Máy chủ bản cũ không trả vao_tu: em chưa nộp bài thì chưa rõ. */
+function kichHoat(h){const r=D.results.filter(x=>x.hv===h.id).map(x=>String(x.lan_cuoi||'')).sort().pop();
+ if(h.vao_dau||r!==undefined)return{ok:1,cuoi:[h.vao_cuoi||'',r||''].sort().pop()};
+ return{ok:D.vao_tu?0:null}}
+const ngayVN=s=>String(s).slice(0,10).split('-').reverse().join('/');
+const khHtml=k=>k.ok?`<span class="pct g" style="cursor:default">✓ Đã kích hoạt</span>${k.cuoi?`<small class="muted" style="display:block;margin-top:2px">Gần nhất ${E(ngayVN(k.cuoi))}</small>`:''}`:k.ok===0?'<span class="pct y" style="cursor:default">Chưa đăng nhập</span>':'<span class="pct n">Chưa rõ</span>';
+function khTong(hv,kh){const n=kh.filter(k=>k.ok).length,cu=D.vao_tu&&hv.some((h,i)=>!kh[i].ok&&String(h.ngay_tao)<D.vao_tu);
+ return `<b>${n}/${hv.length} em đã kích hoạt tài khoản</b>`+(!D.vao_tu&&n<hv.length?'<br><span class="muted">“Chưa rõ”: em chưa nộp bài nào. Để biết em đã đăng nhập chưa, cô dán Code.gs mới vào Apps Script và triển khai phiên bản mới.</span>':cu?`<br><span class="muted">Web ghi nhận đăng nhập từ ${E(ngayVN(D.vao_tu))}. Em đã vào trước ngày đó mà chưa nộp bài sẽ chuyển sang “Đã kích hoạt” ở lần mở web tới.</span>`:'')}
 const SKN={vocab:'Vocabulary',grammar:'Grammar',nghe:'Listening',doc:'Reading',noi:'Speaking',viet:'Writing'};
 const skillOf=l=>{const m=/\/(\w+)$/.exec(l.id);if(m&&SKN[m[1]])return SKN[m[1]];if(/^nghe-/.test(l.id))return 'Listening';if(/^doc-/.test(l.id))return 'Reading';if(/^noi-/.test(l.id))return 'Speaking';if(/^viet-/.test(l.id))return 'Writing';return l.skill||'Khác'};
 const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null;
