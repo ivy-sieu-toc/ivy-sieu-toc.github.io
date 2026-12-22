@@ -245,7 +245,7 @@ input[hidden]{display:none!important}
 </main>
 <div class="modal" id="mod" hidden><div class="mbox"><button class="x" id="mx">✕</button><div id="mbody"></div></div></div>
 <div class="print" id="print"></div>
-<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261221a"></script><script src="../giao-bai.js?v=20261221a"></script>
+<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261221a"></script><script src="../giao-bai.js?v=20261221a"></script><script src="../bai-lam.js?v=20261222a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l]));
 let S=ST.get('gv'),D=null,cur=localStorage.getItem('ivyst-gv-cls')||'',tab='hv';
@@ -255,7 +255,7 @@ function modal(h,wide){$('mbody').innerHTML=h;$('mod').querySelector('.mbox').cl
 $('mx').onclick=()=>$('mod').hidden=true;$('mod').onclick=e=>{if(e.target.id==='mod')$('mod').hidden=true};
 async function call(a,d){try{return await ST.call(a,Object.assign({token:S&&S.token},d||{}))}catch(e){if(/hết hạn/.test(e.message)){ST.set('gv',null);S=null;start()}throw e}}
 /* ghi âm bài Nói của học viên (lưu trên Google Drive của cô) */
-async function recs(hv,bai){const el=$('recs');if(!el)return;el.innerHTML='<p class="muted small">Đang tìm ghi âm…</p>';
+async function recs(hv,bai,el){el=el||$('recs');if(!el)return;el.innerHTML='<p class="muted small">Đang tìm ghi âm…</p>';
  try{const j=await call('gvRecs',{hv,bai});const r=(j.recs||[]).sort((a,b)=>String(a.cau).localeCompare(String(b.cau),'vi',{numeric:true}));
   el.innerHTML=r.length?`<h3 style="margin:14px 0 6px">🎙 Ghi âm (${r.length})</h3>`+r.map(x=>`<div style="border-top:1px solid var(--line);padding:10px 0"><b>${E(x.cau)}</b> · ${E(x.cau_hoi)}<div class="muted small">${E(x.giay)} giây · ${E(x.ngay)}${x.diem?' · '+E(x.diem):''}</div><button class="btn sm" data-au="${E(x.id)}">▶ Nghe</button>${x.transcript?`<p style="margin:6px 0"><i>${E(x.transcript)}</i></p>`:''}${x.nhan_xet?`<pre class="pre">${E(x.nhan_xet)}</pre>`:''}</div>`).join(''):''}
  catch(x){el.innerHTML=/Không có thao tác/.test(x.message)?'<p class="muted small">Để nghe ghi âm, cô dán Code.gs mới vào Apps Script và triển khai phiên bản mới.</p>':`<p class="muted small">${E(x.message)}</p>`}}
@@ -390,7 +390,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
  else if(d.ua){if(!confirm('Bỏ giao bài này? (điểm đã nộp vẫn giữ)'))return;await call('unassign',{id:d.ua});await load()}
  else if(d.cp){const u=SITE+d.cp+'/';try{await navigator.clipboard.writeText(u);b.textContent='✓ Đã copy'}catch(x){prompt('Link bài:',u)}}
  else if(d.dt){const [hv,bai]=d.dt.split('|');const j=await call('detail',{hv,bai});const k=j.kq,h=D.students.find(x=>x.id===hv);
-  modal(k?`<h3>${E(h?h.ho_ten:'')} · ${E(LB[bai]?LB[bai].title:bai)}</h3><p><b>${E(k.dung)}/${E(k.tong)}</b> (${E(k.phan_tram)}%) · nộp lúc ${E(k.lan_cuoi)}${+k.so_lan>1?' · '+E(k.so_lan)+' lần':''}</p><pre class="pre">${E(k.chi_tiet)}</pre><div id="recs"></div>`:'<p>Chưa có bài làm.</p><div id="recs"></div>');
+  modal(k?`<h3>${E(h?h.ho_ten:'')} · ${E(LB[bai]?LB[bai].title:bai)}</h3><p><b>${E(k.dung)}/${E(k.tong)}</b> (${E(k.phan_tram)}%) · nộp lúc ${E(k.lan_cuoi)}${+k.so_lan>1?' · '+E(k.so_lan)+' lần':''}</p>${await BL.html(bai,k)}<div id="recs"></div>`:'<p>Chưa có bài làm.</p><div id="recs"></div>',true);
   recs(hv,bai)}
  else if(d.au){b.disabled=true;b.textContent='⏳ Đang tải…';try{const j=await call('gvAudio',{id:d.au});const bin=atob(j.audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob([u8],{type:j.mime}));a.style.cssText='width:100%;max-width:420px;height:40px';b.replaceWith(a);a.play().catch(()=>{})}catch(x){b.disabled=false;b.textContent='▶ Nghe';throw x}}
  }catch(x){alert(x.message);b.disabled=false}});
@@ -474,18 +474,27 @@ async function tfSave(){const b=$('tfsave'),er=$('tferr');er.textContent='';
   $('mod').hidden=true;SUBS={};await load()}
  catch(x){er.textContent=/Không có thao tác/.test(x.message)?'Máy chủ chưa có bản mới: cô dán Code.gs mới vào Apps Script, chạy setup rồi triển khai phiên bản mới (xem server/HUONG-DAN.md).':x.message;b.disabled=false;b.textContent=TF.id?'Lưu thay đổi':'Giao cho cả lớp'}}
 /* ===== Xem và chấm bài nộp ===== */
+/* chi tiết bài làm trên web (từng câu đúng/sai): mở sẵn khi xem 1 em, bấm mới tải khi xem cả lớp */
+const coWeb=(a,k)=>k&&k.phan_tram!==''&&LB[a.bai]&&!/^rieng\//.test(a.bai);
+async function webBox(el,hv,bai){el.innerHTML='<p class="muted small">Đang tải bài làm…</p>';
+ try{const j=await call('detail',{hv,bai});el.innerHTML=await BL.html(bai,j.kq);
+  if(/^noi-|\/noi$/.test(bai)){const r=document.createElement('div');el.appendChild(r);recs(hv,bai,r)}}
+ catch(x){el.innerHTML=`<p class="err">Chưa tải được bài làm: ${E(x.message)}</p><button class="btn ghost sm" data-wb="${hv}|${E(bai)}">Thử lại</button>`}}
 async function subsModal(id,only){const a=D.asg.find(x=>x.id===id);if(!a)return;const t=TI(a),hv=D.students.filter(h=>h.lop===a.lop);
  modal(`<h2 style="margin:0 30px 2px 0;font-size:22px">${E(t.title)}</h2><p class="muted small" style="margin:0 0 10px">Giao ${GB.dt(a.ngay_giao)}${a.han?' · Hạn '+fmt(a.han):''}</p><div id="subs"><p class="muted">Đang tải bài nộp…</p></div>`,true);
  let subs=[];try{subs=(await call('gvSubs',{lop:a.lop,bai:a.bai})).subs}catch(x){$('subs').innerHTML=`<p class="err">${E(/Không có thao tác/.test(x.message)?'Cô dán Code.gs mới vào Apps Script và triển khai phiên bản mới để xem bài nộp.':x.message)}</p>`;return}
  const today=new Date().toISOString().slice(0,10),list=only?hv.filter(h=>h.id===only):hv;
  const done=list.filter(h=>subs.some(s=>s.hv===h.id)||D.results.some(r=>r.hv===h.id&&r.bai===a.bai)),miss=list.filter(h=>!done.includes(h));
  $('subs').innerHTML=(only?'':`<p style="margin:0 0 6px"><b>${done.length}/${hv.length}</b> em đã nộp</p>`)+done.map(h=>{const s=subs.find(x=>x.hv===h.id),k=D.results.find(r=>r.hv===h.id&&r.bai===a.bai);
-  return`<div class="sub"><h4>${E(h.ho_ten)} <span class="when">${s?'nộp '+GB.dt(s.ngay)+(+s.so_lan>1?' · lần '+E(s.so_lan):''):''}${s&&a.han&&s.ngay.slice(0,10)>a.han?' · <span class="pct r">nộp trễ</span>':''}</span>${k&&k.phan_tram!==''&&LB[a.bai]&&!/^rieng\//.test(a.bai)?`<span class="pct ${cl(+k.phan_tram)}">Web: ${E(k.dung)}/${E(k.tong)}</span>`:''}</h4>
+  return`<div class="sub"><h4>${E(h.ho_ten)} <span class="when">${s?'nộp '+GB.dt(s.ngay)+(+s.so_lan>1?' · lần '+E(s.so_lan):''):''}${s&&a.han&&s.ngay.slice(0,10)>a.han?' · <span class="pct r">nộp trễ</span>':''}</span>${coWeb(a,k)?`<span class="pct ${cl(+k.phan_tram)}">Web: ${E(k.dung)}/${E(k.tong)}</span>`:''}</h4>
    ${s?`${s.web?'<p class="small" style="margin:6px 0">✓ Đã làm xong trên web</p>':''}${s.viet?`<div class="viet">${E(s.viet)}</div>`:''}${GB.files(s.files)}
-   <div class="grade"><label class="small" style="margin:0">Điểm /10<input type="number" min="0" max="10" step="0.5" id="gd-${h.id}" value="${E(s.diem)}"></label><textarea rows="2" id="gn-${h.id}" placeholder="Nhận xét cho em (em xem được khi mở bài)">${E(s.nhan_xet)}</textarea><button class="btn sm" data-gr="${a.id}|${h.id}">Lưu</button></div>`:'<p class="muted small">Em làm trên web, điểm tự chấm.</p>'}</div>`}).join('')+
-  (miss.length?`<div class="sub"><h4>Chưa nộp (${miss.length})${a.han&&a.han<today?' <span class="pct r">quá hạn</span>':''}</h4><p class="muted small" style="margin:4px 0 0">${miss.map(h=>E(h.ho_ten)).join(' · ')}</p></div>`:'')}
+   <div class="grade"><label class="small" style="margin:0">Điểm /10<input type="number" min="0" max="10" step="0.5" id="gd-${h.id}" value="${E(s.diem)}"></label><textarea rows="2" id="gn-${h.id}" placeholder="Nhận xét cho em (em xem được khi mở bài)">${E(s.nhan_xet)}</textarea><button class="btn sm" data-gr="${a.id}|${h.id}">Lưu</button></div>`:'<p class="muted small" style="margin:6px 0 0">Em làm trên web, điểm tự chấm.</p>'}
+   ${coWeb(a,k)?`<div class="webd" style="margin-top:8px"><button class="btn ghost sm" data-wb="${h.id}|${E(a.bai)}">Xem bài làm từng câu</button></div>`:''}</div>`}).join('')+
+  (miss.length?`<div class="sub"><h4>Chưa nộp (${miss.length})${a.han&&a.han<today?' <span class="pct r">quá hạn</span>':''}</h4><p class="muted small" style="margin:4px 0 0">${miss.map(h=>E(h.ho_ten)).join(' · ')}</p></div>`:'');
+ if(only)$('subs').querySelectorAll('[data-wb]').forEach(b=>b.click())}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  try{
+ if(d.wb){const[h,bai]=d.wb.split('|');return webBox(b.closest('.webd'),h,bai)}
  if(b.id==='newtask')taskForm();
  else if(d.ed)taskForm(D.asg.find(x=>x.id===d.ed));
  else if(d.sv){const[id,h]=d.sv.split('|');subsModal(id,h)}

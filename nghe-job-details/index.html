@@ -427,7 +427,7 @@ const aud=$('aud');
 document.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>{aud.currentTime=Math.max(0,(aud.currentTime||0)+ +b.dataset.skip)}));
 /* IVY Siêu tốc: tên theo tài khoản + gửi điểm */
 ST.guard();ST.fillName('#stu');
-document.getElementById('yes').addEventListener('click',()=>{if(!last)return;ST.report('nghe-job-details',{dung:last.a.c+last.b.c,tong:NN+N,chi_tiet:resultText()})});
+document.getElementById('yes').addEventListener('click',()=>{if(!last)return;ST.report('nghe-job-details',{dung:last.a.c+last.b.c,tong:NN+N,chi_tiet:resultText()+[['Exercise 1 (notes)',nids,NK,ninputs],['Exercise 2 (dictation)',ids,K,inputs]].map(([t,l,k,a])=>'\n\n'+t+'\n'+l.map((id,i)=>`${id.replace('n','')}. ${a[i].value.trim()||'–'} ${okAns(k[id],a[i].value)?'✓':'✗ → '+k[id][0]}`).join('\n')).join('')})});
 }
 </script>
 </body>
