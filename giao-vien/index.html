@@ -13,9 +13,66 @@
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
 .bar select{min-width:200px}
 .code{font-weight:800;letter-spacing:.12em;color:var(--red);background:#fbeaea;border-radius:8px;padding:2px 10px}
-.tabs{display:flex;gap:6px;margin:6px 0 14px;border-bottom:2px solid var(--line)}
-.tabs button{border:0;background:none;font:inherit;font-weight:700;color:var(--muted);padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
-.tabs button.on{color:var(--red);border-bottom-color:var(--red)}
+header.top .wrap,main.wrap{max-width:1280px}
+/* khung: menu dọc + nội dung */
+.shell{display:grid;grid-template-columns:92px 1fr;gap:22px;align-items:start}
+.rail{position:sticky;top:16px;display:flex;flex-direction:column;gap:6px}
+.rail button,.rail a{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none;cursor:pointer;padding:8px 2px;border-radius:14px;text-align:center;line-height:1.25}
+.rail svg{width:46px;height:46px;padding:11px;border-radius:50%;background:#fff;color:#6b6c78;box-shadow:0 4px 14px rgba(38,38,46,.08);transition:background .15s,color .15s}
+.rail button:hover svg,.rail a:hover svg{color:var(--red)}
+.rail .on{color:var(--red)}.rail .on svg{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(187,0,0,.3)}
+.mainc{min-width:0}
+.crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+.crumb select{border:0;background:none;padding:2px 4px;font-weight:700;color:var(--ink);font-size:14px;cursor:pointer;max-width:60vw}
+.banner{position:relative;overflow:hidden;background:linear-gradient(120deg,#5c0000 0%,#9e0000 55%,#BB0000 100%);color:#fff;border-radius:22px;padding:24px 30px 26px;margin:0 0 16px}
+.banner::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+.banner .kick{display:inline-block;background:#fff;color:var(--red);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-radius:8px;padding:4px 10px}
+.banner h1{font-size:34px;margin:12px 0 4px;letter-spacing:-.01em}
+.banner p{margin:0;opacity:.88;font-size:15px}.banner .code{background:rgba(255,255,255,.16);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{border:1.5px solid transparent;background:#fff;font:inherit;font-weight:700;font-size:15px;color:#4a4b55;padding:9px 20px;cursor:pointer;border-radius:999px;box-shadow:0 3px 12px rgba(38,38,46,.06)}
+.tabs button:hover{border-color:#e6c4c4}
+.tabs button.on{background:var(--ink);color:#fff}
+/* giao bài: cột trái danh sách, phải lưới bài nộp */
+.bgw{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.bgl{display:flex;flex-direction:column;gap:10px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:2px}
+.allb{display:flex;gap:14px;align-items:center;border:1.5px solid transparent;background:#fff;border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer;text-align:left;color:var(--ink);box-shadow:0 4px 16px rgba(38,38,46,.05)}
+.allb svg{width:48px;height:48px;padding:12px;border-radius:50%;background:#fbeaea;color:var(--red);flex:none}
+.allb b{font-size:16px}.allb.on{border-color:var(--red);background:#fff7f7}
+.btn.newt{padding:14px;font-size:16px;border-radius:999px;width:100%}
+.lh{font-size:16px;margin:8px 4px 0}
+.ai{display:flex;gap:12px;align-items:flex-start;border:1.5px solid transparent;background:#fff;border-radius:16px;padding:12px;font:inherit;cursor:pointer;text-align:left;color:var(--ink);width:100%;margin:0 0 8px;box-shadow:0 3px 12px rgba(38,38,46,.04)}
+.ai:hover{border-color:#ecd2d2}.ai.on{border-color:var(--red);background:#fff7f7}
+.ai .ic{width:44px;height:44px}
+.ai .x1{flex:1;min-width:0}
+.ai .dd{display:block;font-weight:800;font-size:14.5px}
+.ai .tt{display:block;font-size:13.5px;color:#4a4b55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai .pg{height:6px;border-radius:9px;background:#eee;overflow:hidden;margin:6px 0 4px}.ai .pg i{display:block;height:100%;background:var(--red);border-radius:9px}
+.ai .av{font-size:12.5px;font-weight:700;color:#0d7a44}.ai .av.n{color:var(--muted);font-weight:600}
+.ai .nn{flex:none;font-size:13px;font-weight:700;color:var(--muted);margin-top:22px}
+.quick{background:#fff;border-radius:16px;box-shadow:0 3px 12px rgba(38,38,46,.04);overflow:hidden}
+.quick summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:14px;color:#4a4b55}
+.quick .lrow{padding:10px 12px;gap:8px}.quick .lrow .t{min-width:0;flex-basis:100%}
+.bgr h2{font-size:26px;margin:2px 0 2px;line-height:1.2}
+.bgr .sub0{color:var(--muted);margin:0 0 14px;font-size:15px}
+.bgr .acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.sc{position:relative;display:flex;flex-direction:column;border:1.5px solid transparent;background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;font:inherit;color:var(--ink);text-align:left;padding:0;box-shadow:0 6px 20px rgba(38,38,46,.06);transition:transform .12s,border-color .12s}
+.sc:hover{transform:translateY(-2px);border-color:#e6c4c4}
+.sc .vis{height:170px;display:grid;place-items:center;background:#f7f6f4;overflow:hidden}
+.sc .vis img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.sc .vis .txt{padding:14px 16px;font-size:12.5px;line-height:1.5;color:#4a4b55;align-self:start;height:100%;overflow:hidden;background:repeating-linear-gradient(#fff 0 23px,#eef0f5 23px 24px);width:100%}
+.sc .vis svg.big{width:48px;height:48px;color:#b9b6b2}
+.ring{position:relative;width:112px;height:112px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800}
+.sc .ft{padding:10px 14px 12px}
+.sc .ft b{display:block;font-size:15px;line-height:1.3}
+.sc .ft small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .ft .row{justify-content:space-between;margin-top:6px}
+.sc .bell{position:absolute;z-index:2;top:10px;right:10px;background:var(--red);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:4px 10px;box-shadow:0 4px 12px rgba(187,0,0,.35)}
+.miss{background:#fff;border-radius:16px;padding:12px 16px;margin-top:14px;font-size:14px;box-shadow:0 3px 12px rgba(38,38,46,.04)}
+@media(max-width:1000px){.bgw{grid-template-columns:1fr}.bgl{position:static;max-height:none}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.rail{position:static;flex-direction:row;overflow-x:auto}.rail button,.rail a{min-width:76px}.rail svg{width:40px;height:40px;padding:9px}.banner{padding:18px 20px}.banner h1{font-size:26px}}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}
 th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:0}
@@ -108,14 +165,20 @@ input[hidden]{display:none!important}
   <p>Web cần máy chủ Google Sheet để lưu tài khoản và điểm. Làm theo <a href="https://github.com/ivy-sieu-toc/ivy-sieu-toc.github.io/blob/main/server/HUONG-DAN.md">hướng dẫn cài máy chủ</a> (khoảng 10 phút), rồi dán URL vào <code>config.js</code>.</p>
  </section>
 
- <section id="app" hidden>
-  <div class="bar">
-   <select id="cls"></select>
-   <span id="clsinfo"></span>
-   <span class="sp"></span>
-   <button class="btn ghost" id="newcls">＋ Lớp mới</button>
+ <section id="app" hidden><div class="shell">
+ <nav class="rail" aria-label="Menu giáo viên">
+  <button data-r="lop" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Lớp của tôi</span></button>
+  <button data-r="tl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5zM10 4h4v16h-4zM14 5l4-1 3 15-4 1z"/></svg><span>Tài liệu</span></button>
+  <a href="../luyen-tap/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Luyện tập</span></a>
+  <a href="../"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span>Trang học viên</span></a>
+  <button data-r="gv" id="tabgv" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg><span>Giáo viên</span></button>
+ </nav>
+ <div class="mainc">
+  <div id="clshead">
+   <div class="crumb"><span class="muted">Lớp của tôi ›</span><select id="cls" aria-label="Chọn lớp"></select><span class="sp"></span><button class="btn ghost sm" id="newcls">＋ Lớp mới</button></div>
+   <div class="banner" id="banner"><span class="kick">IELTS Siêu tốc</span><h1 id="bnt">Lớp của tôi</h1><p id="clsinfo"></p></div>
+   <div class="tabs" role="tablist"><button data-t="hv" class="on">Học viên</button><button data-t="bg">Giao bài</button><button data-t="kq">Bảng điểm</button><button data-t="bc">Báo cáo</button></div>
   </div>
-  <div class="tabs"><button data-t="hv" class="on">👩‍🎓 Học viên</button><button data-t="bg">📌 Giao bài</button><button data-t="kq">🏆 Bảng điểm</button><button data-t="bc">📊 Báo cáo</button><button data-t="tl">📚 Tài liệu</button><button data-t="gv" id="tabgv" hidden>🗝️ Giáo viên</button></div>
 
   <div id="t-hv">
    <div class="card">
@@ -131,12 +194,16 @@ input[hidden]{display:none!important}
    </div>
   </div>
 
-  <div id="t-bg" hidden>
-   <div class="row gap" style="margin:0 0 12px"><div style="flex:1;min-width:220px"><h3 style="margin:0">Bài đã giao</h3><p class="muted small" style="margin:0">Học viên thấy bài ở trang chủ (kèm chuông báo), mở bài để đọc hướng dẫn và nộp.</p></div><button class="btn" id="newtask">＋ Giao bài mới</button></div>
-   <div class="card flush" id="asglist"></div>
-   <details class="card flush tlg"><summary><b>Giao nhanh bài có sẵn trên web</b> <span class="muted small">· chấm điểm tự động</span></summary><div id="bglist"></div></details>
-  </div>
-
+  <div id="t-bg" hidden><div class="bgw">
+   <aside class="bgl">
+    <button class="allb on" data-sel=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 5h13L21 13v5.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5V13z"/></svg><b>Tất cả bài nộp</b></button>
+    <button class="btn newt" id="newtask">＋ Giao bài mới</button>
+    <h3 class="lh">Bài đã giao</h3>
+    <div id="asglist"></div>
+    <details class="quick"><summary>Giao nhanh bài có sẵn trên web</summary><div id="bglist"></div></details>
+   </aside>
+   <section class="bgr" id="bgr"></section>
+  </div></div>
   <div id="t-kq" hidden>
    <div class="card" id="kqlist"></div>
    <p class="muted small">Bấm vào ô điểm để xem bài làm chi tiết.</p>
@@ -173,7 +240,7 @@ input[hidden]{display:none!important}
    <p class="muted small">Mật khẩu quản trị đổi ở ô B2 trang HuongDan của Google Sheet.</p>
   </div>
   <p class="small" style="margin-top:24px"><button class="link" id="delcls">Xoá lớp này</button> · <button class="link" id="chpw">Đổi mật khẩu</button> · <button class="link" id="out">Đăng xuất</button></p>
- </section>
+ </div></div></section>
 </main>
 <div class="modal" id="mod" hidden><div class="mbox"><button class="x" id="mx">✕</button><div id="mbody"></div></div></div>
 <div class="print" id="print"></div>
@@ -205,7 +272,11 @@ const GVS=c=>String(c.gv||'').split(',').filter(Boolean),gvTen=c=>GVS(c).map(g=>
 function render(){
  $('cls').innerHTML=D.classes.length?D.classes.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${E(c.ten)}${S.admin?' · '+E(gvTen(c)||'chưa gán GV'):''}</option>`).join(''):'<option value="">(chưa có lớp)</option>';
  const c=D.classes.find(x=>x.id===cur);
- $('clsinfo').innerHTML=c?`Mã lớp <span class="code">${E(c.ma_lop)}</span>${!S.admin&&GVS(c).length>1?` <span class="muted small">👩‍🏫 ${E(gvTen(c))}</span>`:''}`:'';
+ const nhv=c?D.students.filter(h=>h.lop===c.id).length:0;
+ $('bnt').textContent=c?c.ten:'Lớp của tôi';
+ $('clsinfo').innerHTML=c?`${nhv} học viên · Mã lớp <span class="code">${E(c.ma_lop)}</span>${gvTen(c)?' · '+E(gvTen(c)):''}${c.ngay_tao?' · Tạo '+E(String(c.ngay_tao).slice(0,10).split('-').reverse().join('/')):''}`:'';
+ const inCls=!['tl','gv'].includes(tab);$('clshead').hidden=!inCls;
+ document.querySelectorAll('.rail [data-r]').forEach(b=>b.classList.toggle('on',inCls?b.dataset.r==='lop':b.dataset.r===tab));
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  ['hv','bg','kq','bc','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
  $('delcls').hidden=!c||(!S.admin&&GVS(c).length>1);
@@ -284,7 +355,9 @@ document.addEventListener('change',async e=>{const m=e.target.dataset&&e.target.
 const cl=p=>p>=80?'g':p>=50?'y':'r';
 const fmt=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
 $('cls').onchange=e=>{cur=e.target.value;localStorage.setItem('ivyst-gv-cls',cur);render()};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+let ctab=localStorage.getItem('ivyst-gv-tab')||'hv';if(!['hv','bg','kq','bc'].includes(ctab))ctab='hv';tab=ctab;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=ctab=b.dataset.t;localStorage.setItem('ivyst-gv-tab',ctab);render()});
+document.querySelectorAll('.rail [data-r]').forEach(b=>b.onclick=()=>{tab=b.dataset.r==='lop'?ctab:b.dataset.r;render();scrollTo({top:0})});
 $('newcls').onclick=async()=>{const t=prompt('Tên lớp mới (ví dụ: Siêu tốc 01 – T3/T5):');if(!t)return;try{const j=await call('addClass',{ten:t});cur=j.cls.id;localStorage.setItem('ivyst-gv-cls',cur);await load()}catch(e){alert(e.message)}};
 $('delcls').onclick=async()=>{const c=D.classes.find(x=>x.id===cur);if(!c||!confirm(`Xoá lớp “${c.ten}” cùng toàn bộ tài khoản học viên và bài giao của lớp? (Điểm đã nộp vẫn giữ trong Google Sheet)`))return;await call('delClass',{id:cur});cur='';await load()};
 $('addhv').onclick=async()=>{const names=$('names').value.split(/\n/).map(s=>s.trim()).filter(Boolean);$('hve').textContent='';if(!names.length)return;
@@ -313,13 +386,40 @@ const NOPN=Object.fromEntries(GB.NOP.map(n=>[n.k,n.t]));
 function TI(a){const l=LB[a.bai];const k=(a.nop||'').split(',').filter(Boolean);
  return{ic:l&&!a.nop?l.ic:`<span class="ic sv">${GB.icon(k[0]==='web'&&l?'web':k[0]||'viet')}</span>`,title:a.ten||(l?l.title:a.bai),skill:l?l.skill:'Bài cô giao',kho:!!l}}
 const nowVN=()=>{const d=new Date(Date.now()+7*36e5);return d.toISOString().slice(0,16).replace('T',' ')};
+let SEL='',SUBS={},SUBL={};
+const WD=d=>{const[y,m,dd]=String(d).slice(0,10).split('-').map(Number);if(!dd)return'';const w=new Date(y,m-1,dd).getDay();return(w?'Thứ '+(w+1):'CN')+' '+String(dd).padStart(2,'0')+'.'+String(m).padStart(2,'0')+(String(d).length>10?' · '+String(d).slice(11,16):'')};
+const pctOK=r=>r&&r.phan_tram!=='';
 function renderAsg(hv,asg){const s=[...asg].sort((x,y)=>String(y.ngay_giao).localeCompare(String(x.ngay_giao))),now=nowVN();
- $('asglist').innerHTML=s.length?s.map(a=>{const t=TI(a),done=D.results.filter(r=>r.lop===cur&&r.bai===a.bai).length,fut=a.ngay_giao>now,ks=(a.nop||'').split(',').filter(Boolean);
+ if(SEL&&!asg.some(a=>a.id===SEL))SEL='';
+ document.querySelector('.allb').classList.toggle('on',!SEL);
+ $('asglist').innerHTML=s.length?s.map(a=>{const t=TI(a),rs=D.results.filter(r=>r.lop===cur&&r.bai===a.bai),ps=rs.filter(pctOK).map(r=>+r.phan_tram),fut=a.ngay_giao>now;
   const ic=t.ic.startsWith('<')?t.ic:`<span class="ic">${t.ic}</span>`;
-  return`<div class="lrow">${ic}<div class="t"><b>${E(t.title)}</b><span class="meta">${fut?`<span class="sched">⏰ Tự giao lúc ${GB.dt(a.ngay_giao)}</span> · `:`Giao ${GB.dt(a.ngay_giao)} · `}${a.han?'Hạn '+fmt(a.han):'Không hạn'}${ks.length?' · Nộp bằng: '+ks.map(k=>NOPN[k]).join(', '):t.kho?' · Làm trên web':''}</span>
-   <div class="st" style="color:${done?'#0d7a44':'var(--muted)'}">${done}/${hv.length} em đã nộp</div></div>
-   <button class="btn sm" data-sv="${a.id}">Xem bài nộp</button><button class="btn ghost sm" data-ed="${a.id}">Sửa</button><button class="link small" data-ua="${a.id}">Bỏ giao</button></div>`}).join('')
-  :'<div class="lrow"><div class="t"><b>Chưa giao bài nào</b><small>Bấm “＋ Giao bài mới” để giao bài cho cả lớp.</small></div></div>'}
+  return`<button class="ai${SEL===a.id?' on':''}" data-sel="${a.id}">${ic}<span class="x1"><span class="dd">${fut?'⏰ ':''}${E(WD(a.ngay_giao))}</span><span class="tt">${E(t.title)}</span><span class="pg"><i style="width:${hv.length?Math.round(rs.length/hv.length*100):0}%"></i></span><span class="av${ps.length?'':' n'}">${fut?'Tự giao đúng giờ':ps.length?`TB ${avg(ps)}% · ${rs.length} em làm`:rs.length?`${rs.length} em đã nộp · chờ chấm`:'Chưa có bài nộp'}</span></span><span class="nn">${rs.length}/${hv.length}</span></button>`}).join('')
+  :'<p class="muted small" style="margin:0 4px">Chưa giao bài nào. Bấm “＋ Giao bài mới”.</p>';
+ renderGrid(hv,asg)}
+/* bài nộp có ảnh/bài viết: tải 1 lần cho mỗi bài giao (dữ liệu nằm ở trang BaiNop) */
+function needSubs(list){list.filter(a=>a.nop&&!SUBS[a.id]&&!SUBL[a.id]).forEach(a=>{SUBL[a.id]=1;
+ call('gvSubs',{lop:a.lop,bai:a.bai}).then(j=>{SUBS[a.id]=j.subs||[];delete SUBL[a.id];if(tab==='bg')renderGrid()}).catch(()=>{SUBS[a.id]=[];delete SUBL[a.id]})})}
+function ring(p){const r=46,c=2*Math.PI*r,col=p>=80?'#13a35a':p>=50?'#e8a200':'#e5484d';
+ return`<div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="${r}" fill="none" stroke="#ecebe8" stroke-width="9"/><circle cx="56" cy="56" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}"/></svg><b>${p}%</b></div>`}
+function renderGrid(hv,asg){hv=hv||D.students.filter(h=>h.lop===cur);asg=asg||D.asg.filter(a=>a.lop===cur);
+ const A=SEL?asg.filter(a=>a.id===SEL):asg,a0=SEL&&A[0];needSubs(A);
+ const rs=D.results.filter(r=>r.lop===cur&&A.some(a=>a.bai===r.bai)&&hv.some(h=>h.id===r.hv)).sort((x,y)=>String(y.lan_cuoi).localeCompare(String(x.lan_cuoi)));
+ const wait=rs.filter(r=>!pctOK(r)).length;
+ let h='';
+ if(a0){const t=TI(a0),ks=(a0.nop||'').split(',').filter(Boolean);
+  h+=`<h2>${E(t.title)}</h2><p class="sub0">${a0.ngay_giao>nowVN()?'⏰ Tự giao lúc ':'Giao '}${E(WD(a0.ngay_giao))}${a0.han?' · Hạn '+fmt(a0.han):''}${ks.length?' · Nộp bằng: '+ks.map(k=>NOPN[k]).join(', '):''}</p>
+  <div class="acts"><button class="btn ghost sm" data-ed="${a0.id}">Sửa bài giao</button>${a0.nop?`<button class="btn ghost sm" data-sv="${a0.id}">Xem lần lượt từng em</button><a class="btn ghost sm" href="../bai/?id=${E(a0.id)}" target="_blank" rel="noopener">Xem như học viên ↗</a>`:''}<button class="link small" data-ua="${a0.id}">Bỏ giao</button></div>`}
+ else h+=`<h2>Tất cả bài nộp</h2>`;
+ h+=`<p class="sub0" style="margin-top:${a0?'-4px':'0'}">${rs.length} bài nộp${wait?` · <b style="color:var(--red)">${wait} chờ chấm</b>`:''} · bấm vào bài để xem và chấm</p>`;
+ h+=rs.length?`<div class="grid">${rs.map(r=>{const a=A.find(x=>x.bai===r.bai),st=hv.find(x=>x.id===r.hv),s=(SUBS[a.id]||[]).find(x=>x.hv===r.hv),t=TI(a);
+  const img=s&&(s.files||[]).find(f=>f.loai==='anh'),f0=s&&(s.files||[])[0];
+  const vis=img?`<img src="${GB.thumb(img.id,500)}" alt="" loading="lazy">`:pctOK(r)&&!a.nop?ring(+r.phan_tram):s&&s.viet?`<div class="txt">${E(s.viet.slice(0,400))}</div>`:pctOK(r)&&r.tong==10?`<b style="font-size:38px;color:#0d7a44">${E(r.dung)}<small style="font-size:16px;color:var(--muted)">/10</small></b>`:pctOK(r)?ring(+r.phan_tram):`<span style="color:#b9b6b2">${GB.icon(f0?f0.loai:s&&s.web?'web':'viet')}</span>`;
+  return`<button class="sc" ${a.nop?`data-sv="${a.id}|${r.hv}"`:`data-dt="${r.hv}|${a.bai}"`}>${!pctOK(r)?'<span class="bell">Chờ chấm</span>':''}<div class="vis">${vis}</div><div class="ft"><b>${E(st?st.ho_ten:'')}</b><small>${SEL?'':E(t.title)+' · '}${E(GB.dt(r.lan_cuoi))}</small>${pctOK(r)?`<div class="row"><span class="pct ${cl(+r.phan_tram)}">${r.tong==10&&a.nop?E(r.dung)+'/10':E(r.dung)+'/'+E(r.tong)}</span><span class="small muted">${pctOK(r)?+r.phan_tram+'%':''}</span></div>`:''}</div></button>`}).join('')}</div>`
+  :`<div class="miss muted">${asg.length?'Chưa có bài nộp.':'Lớp chưa có bài giao. Bấm “＋ Giao bài mới” để bắt đầu.'}</div>`;
+ if(a0){const miss=hv.filter(x=>!rs.some(r=>r.hv===x.id));if(miss.length)h+=`<div class="miss"><b>Chưa nộp (${miss.length})</b>${a0.han&&a0.han<GB.localDate()?' <span class="pct r">quá hạn</span>':''}<br><span class="muted">${miss.map(x=>E(x.ho_ten)).join(' · ')}</span></div>`}
+ $('bgr').innerHTML=h}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b)return;SEL=b.dataset.sel;renderAsg(D.students.filter(h=>h.lop===cur),D.asg.filter(a=>a.lop===cur));if(innerWidth<1000)$('bgr').scrollIntoView({behavior:'smooth'})});
 let TF=null;
 function taskForm(a){a=a||null;const l=a&&LB[a.bai];
  TF={id:a?a.id:'',bai:l?a.bai:'',imgs:(a&&a.anh_hd?a.anh_hd.split(',').filter(Boolean):[]).map(id=>({id})),nop:new Set(a?(a.nop||'web').split(','):['anh'])};
@@ -358,7 +458,7 @@ async function tfSave(){const b=$('tfsave'),er=$('tferr');er.textContent='';
  try{const ids=[];for(let i=0;i<TF.imgs.length;i++){const m=TF.imgs[i];if(m.id){ids.push(m.id);continue}b.textContent=`Đang tải ảnh ${i+1}/${TF.imgs.length}…`;const p=await GB.photo(m.file);const f=await GB.upload(S.token,p);m.id=f.id;ids.push(f.id)}
   b.textContent='Đang giao…';
   await call('saveTask',{id:TF.id,lop:cur,bai:TF.bai,ten,link:TF.bai?'':$('tflink').value.trim(),huong_dan:$('tfhd').value,nop,anh_hd:ids,ngay,gio,han});
-  $('mod').hidden=true;await load()}
+  $('mod').hidden=true;SUBS={};await load()}
  catch(x){er.textContent=/Không có thao tác/.test(x.message)?'Máy chủ chưa có bản mới: cô dán Code.gs mới vào Apps Script, chạy setup rồi triển khai phiên bản mới (xem server/HUONG-DAN.md).':x.message;b.disabled=false;b.textContent=TF.id?'Lưu thay đổi':'Giao cho cả lớp'}}
 /* ===== Xem và chấm bài nộp ===== */
 async function subsModal(id,only){const a=D.asg.find(x=>x.id===id);if(!a)return;const t=TI(a),hv=D.students.filter(h=>h.lop===a.lop);
@@ -380,7 +480,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.kp){const l=LB[d.kp];TF.bai=l.id;$('tften').value=l.title;TF.nop.add('web');document.querySelector('[data-nk="web"]').setAttribute('aria-pressed','true');$('tfkb').hidden=true;tfChip()}
  else if(d.ri!=null&&TF){TF.imgs.splice(+d.ri,1);tfThumbs()}
  else if(d.gr){const[id,h]=d.gr.split('|'),a=D.asg.find(x=>x.id===id);b.disabled=true;b.textContent='Đang lưu…';
-  await call('gradeTask',{hv:h,bai:a.bai,diem:$('gd-'+h).value,nhan_xet:$('gn-'+h).value});b.textContent='✓ Đã lưu';
+  await call('gradeTask',{hv:h,bai:a.bai,diem:$('gd-'+h).value,nhan_xet:$('gn-'+h).value});b.textContent='✓ Đã lưu';delete SUBS[id];
   D=await call('gvData');render();setTimeout(()=>{b.disabled=false;b.textContent='Lưu'},1500)}
  }catch(x){alert(x.message);b.disabled=false}});
 start();
