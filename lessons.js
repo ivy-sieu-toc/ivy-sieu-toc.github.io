@@ -122,7 +122,7 @@ window.ST_LESSONS = [
   { id: "tuan-06/grammar", skill: "Tuần 6 · Festivals", ic: "🧩", title: "Tuần 6 · Grammar", sub: "Relative clauses (who, which, that, whose, when, where) · Reduced relative clauses (V-ing / V3)" },
   { id: "tuan-06/nghe", skill: "Tuần 6 · Festivals", ic: "🎧", title: "Tuần 6 · Listening 1", sub: "Summer Festival · Summer Music Festival: Form completion" },
   { id: "tuan-06/nghe2", skill: "Tuần 6 · Festivals", ic: "🎧", title: "Tuần 6 · Listening 2", sub: "Festival information: Table, Notes, nghe chi tiết" },
-  { id: "tuan-06/nghe3", skill: "Tuần 6 · Festivals", ic: "🎧", title: "Tuần 6 · Listening 3", sub: "Beechen Festival · Matthews Island Holidays: Table, Notes, MCQ" },
+  { id: "tuan-06/nghe3", skill: "Tuần 6 · Festivals", ic: "🎧", title: "Tuần 6 · Listening 3", sub: "Beechen Festival: Table, Notes" },
   { id: "tuan-06/doc", skill: "Tuần 6 · Festivals", ic: "📖", title: "Tuần 6 · Reading", sub: "The Diversity in Global Traditions · Christmas Magic · Matching names, TFNG, YNNG, Gap-filling" },
   { id: "tuan-06/noi", skill: "Tuần 6 · Festivals", ic: "🗣️", title: "Tuần 6 · Speaking", sub: "Part 1: Festivals & celebrations · Part 2: An important festival in your country" },
   { id: "tuan-06/viet", skill: "Tuần 6 · Festivals", ic: "✍️", title: "Tuần 6 · Writing", sub: "Writing Task 2 – Problem & Solution: Traditional celebrations" },
