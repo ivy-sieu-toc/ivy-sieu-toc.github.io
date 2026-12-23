@@ -6,11 +6,13 @@
     vocab: { ic: "📚", vi: "Từ vựng", en: "Vocabulary" },
     grammar: { ic: "🧩", vi: "Ngữ pháp", en: "Grammar" },
     nghe: { ic: "🎧", vi: "Nghe", en: "Listening" },
+    nghe2: { ic: "🎧", vi: "Nghe 2", en: "Listening 2" },
+    nghe3: { ic: "🎧", vi: "Nghe 3", en: "Listening 3" },
     doc: { ic: "📖", vi: "Đọc", en: "Reading" },
     noi: { ic: "🗣️", vi: "Nói", en: "Speaking" },
     viet: { ic: "✍️", vi: "Viết", en: "Writing" }
   };
-  const ORDER = ["vocab", "grammar", "nghe", "doc", "noi", "viet"];
+  const ORDER = ["vocab", "grammar", "nghe", "nghe2", "nghe3", "doc", "noi", "viet"];
   /* bài lẻ (thư mục riêng ở gốc site) gắn vào tuần có topic + dạng bài tương ứng */
   const EXTRA = {
     5: [{ id: "nghe-job-details", sk: "nghe", ic: "💼", t: "Job Details", s: "Cambridge 18 · Test 4 · Part 1 · Notes + chép chính tả" },
@@ -48,6 +50,7 @@
 
   /* ---------- khung trang ---------- */
   function shell(W, skill) {
+    if (W.nghe2) Object.assign(SK.nghe, { vi: "Nghe 1", en: "Listening 1" }); /* tuần có nhiều bài Nghe */
     const s = skill ? SK[skill] : null, base = skill ? "../" : "./", gv = GV() ? "#ivy-gv-check" : "";
     document.documentElement.style.setProperty("--acc", W.color || "#0e6672");
     if (W.color2) document.documentElement.style.setProperty("--acc2", W.color2);
