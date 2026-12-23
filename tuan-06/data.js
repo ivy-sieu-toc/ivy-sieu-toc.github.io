@@ -186,24 +186,14 @@ window.LT_WEEK = {
   },
 
   nghe3: {
-    sub: "Beechen Festival · Matthews Island Holidays: Table, Notes, MCQ",
-    goal: "Hoàn thành bảng, ghi chú; MCQ.",
+    sub: "Beechen Festival: Table, Notes",
+    goal: "Hoàn thành bảng, ghi chú về lễ hội.",
     note: "Nghe tối đa 2 lần trước khi nộp.",
     sections: [
-      { type: "gap", title: "A. Beechen Festival – Table & note completion", inst: "Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.<br><iframe src='https://www.youtube.com/embed/URRhIV_OW-s' title='Audio Beechen Festival' loading='lazy' allowfullscreen referrerpolicy='strict-origin-when-cross-origin' style='width:100%;max-width:480px;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px'></iframe><br><a href='https://www.youtube.com/watch?v=URRhIV_OW-s' target='_blank' rel='noopener'>Không nghe được? Mở trên YouTube</a>",
+      { type: "gap", title: "Beechen Festival – Table & note completion", inst: "Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.<br><iframe src='https://www.youtube.com/embed/URRhIV_OW-s' title='Audio Beechen Festival' loading='lazy' allowfullscreen referrerpolicy='strict-origin-when-cross-origin' style='width:100%;max-width:480px;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px'></iframe><br><a href='https://www.youtube.com/watch?v=URRhIV_OW-s' target='_blank' rel='noopener'>Không nghe được? Mở trên YouTube</a>",
         paras: [
           "<div style='overflow-x:auto'><table class='tbl'><tr><th>Date</th><th>Time</th><th>Activity</th><th>Place</th><th>Comments</th></tr><tr><td>June 19th</td><td>7 p.m.</td><td>concert</td><td>the [[theatre|theater]]</td><td></td></tr><tr><td>June 20th</td><td>[[4.30]] p.m.</td><td>tour</td><td>meet at the [[station]]</td><td>includes a visit to an old flour mill</td></tr><tr><td>June 21st</td><td>all day</td><td>children's [[cooking]] competition</td><td>Beechen Community Centre</td><td>bring a [[plate]]</td></tr><tr><td>June 21st</td><td>evening</td><td>fireworks</td><td>by the [[river]]</td><td></td></tr></table></div>",
           "<ul class='notes'><li>This year, activities end by [[11.15]] p.m.</li><li>There won't be any [[parking]] in the town centre this year.</li><li>The festival's web address is www.[[events]].com.</li><li>Festival organisers would like to receive [[feedback]] online.</li></ul>"
-        ] },
-      { type: "mcq", title: "B. Matthews Island Holidays – Multiple choice", inst: "Choose the correct letter, <b>A, B</b> or <b>C</b>.<br><a href='https://e-learning.youpass.vn/practice/listening/7463' target='_blank' rel='noopener'><b>🎧 Mở audio (YouPass, tab mới)</b></a>", items: [
-        { q: "According to the speaker, the company", o: ["has been in business for longer than most of its competitors.", "arranges holidays to more destinations than its competitors.", "has more customers than its competitors."], a: 0, ex: "Công ty có nhiều năm kinh nghiệm hơn hầu hết các công ty cùng loại." },
-        { q: "Where can customers meet the tour manager before travelling to the Isle of Man?", o: ["Liverpool", "Heysham", "Luton"], a: 1, ex: "Tour bắt đầu ở Heysham; Luton và Liverpool là hai cách đi khác." },
-        { q: "How many lunches are included in the price of the holiday?", o: ["three", "four", "five"], a: 0, ex: "Chỉ có bữa trưa vào ba ngày có chuyến đi chung." },
-        { q: "Customers have to pay extra for", o: ["guaranteeing themselves a larger room.", "booking at short notice.", "transferring to another date."], a: 2, ex: "Đổi ngày đi phải trả một khoản phí nhỏ." }
-      ] },
-      { type: "gap", title: "C. Timetable for Isle of Man holiday – Table completion", inst: "Cùng audio phần B. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.",
-        paras: [
-          "<div style='overflow-x:auto'><table class='tbl'><tr><th></th><th>Activity</th><th>Notes</th></tr><tr><td>Day 1</td><td>Arrive</td><td>Introduction by manager. Hotel dining room has view of the [[river]]</td></tr><tr><td>Day 2</td><td>Tynwald Exhibition and Peel</td><td>Tynwald may have been founded in [[1422]], not 979.</td></tr><tr><td>Day 3</td><td>Trip to Snaefell</td><td>Travel along promenade in a tram; train to Laxey; train to the [[top]] of Snaefell</td></tr><tr><td>Day 4</td><td>Free day</td><td>Company provides a [[pass]] for local transport and heritage sites.</td></tr><tr><td>Day 5</td><td>Take the [[steam]] railway train from Douglas to Port Erin</td><td>Free time, then coach to Castletown – former [[capital]] has old castle.</td></tr><tr><td>Day 6</td><td>Leave</td><td>Leave the island by ferry or plane</td></tr></table></div>"
         ] }
     ]
   },
