@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23BB0000%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22Arial%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>IVY</text></svg>">
-<link rel="stylesheet" href="st.css?v=20261218b">
+<link rel="stylesheet" href="st.css?v=20261218b"><link rel="stylesheet" id="flcss" href="luyen-tap/flow.css?v=1">
 <style>
 header.hero{background:var(--red);color:#fff}
 header.hero .wrap{padding-top:18px;padding-bottom:20px}
@@ -62,20 +62,18 @@ a.item:hover{background:#fff6f6}
 .stats div{background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 16px rgba(38,38,46,.05);font-size:13px;color:var(--muted)}
 .stats b{display:block;font-size:22px;color:var(--ink);line-height:1.2}
 /* tuần */
-.wk{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(38,38,46,.05);margin:0 0 10px;overflow:hidden}
-.wk summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer}
-.wk summary::-webkit-details-marker{display:none}
-.wk .num{flex:none;width:46px;height:46px;border-radius:13px;color:#fff;display:grid;place-items:center;font-size:22px;position:relative}
-.wk .num i{position:absolute;bottom:-5px;right:-5px;background:#fff;color:var(--ink);font-style:normal;font-weight:800;font-size:11px;border-radius:999px;padding:0 6px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.wk b{display:block;font-size:15.5px;line-height:1.3}.wk small{color:var(--muted);font-size:13px}
-.wk .cnt{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:var(--muted);text-align:right}
-.wk .cnt em{font-style:normal;color:#0d7a44}
-.wk summary:after{content:"▾";color:var(--muted);margin-left:6px;transition:transform .2s}
-.wk[open] summary:after{transform:rotate(180deg)}
-.wk .body{border-top:1px solid var(--line)}
-.wk .body .item{padding-left:22px}
-.wk.rev summary{cursor:default}.wk.rev summary:after{content:""}
-.wk.rev .num{background:#d9d4cf}
+.wkrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.wkrow .flab{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:72px}
+.wkb{position:relative;width:40px;height:46px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer}
+.wkb:hover{border-color:var(--red)}.wkb:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.wkb.rev{background:transparent;color:var(--muted);border-style:dashed}
+.wkb.on{background:var(--red);border-color:var(--red);border-style:solid;color:#fff}
+.wkb i{position:absolute;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;background:#0d7a44;color:#fff;font:800 11px/19px system-ui,sans-serif;text-align:center}
+.wkhead{display:flex;gap:14px;align-items:center;margin:18px 0 0}
+.wkhead .num{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.wkhead h3{margin:0;font-size:20px;line-height:1.25}.wkhead small{color:var(--muted);font-size:14px}
+.fcardx .item{padding:12px 0}.fcardx .item:last-child{padding-bottom:0}
+@media(max-width:560px){.wkrow{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.wkrow .flab{grid-column:1/-1}.wkb{width:100%;height:44px}.fcardx .item{flex-wrap:wrap}.fcardx .item .go,.fcardx .item .tag{display:inline-block;margin-left:0}.fcardx .item>div{flex:1}}
 /* luyện thi */
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .skc{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(38,38,46,.06);padding:16px 18px;display:flex;flex-direction:column}
@@ -97,7 +95,7 @@ button.skc:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
 .note{font-size:13px;color:var(--muted);margin:8px 2px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 footer a{color:var(--muted)}
-@media(max-width:560px){.item .go{display:none}header.hero .logo .box{font-size:22px;padding:6px 6px 6px 11px}header.hero .logo .name{font-size:23px}.acc .hi{display:none}nav.tabs button{font-size:13px;padding:13px 7px 11px;gap:4px}.wk .cnt{display:none}}
+@media(max-width:560px){.item .go{display:none}header.hero .logo .box{font-size:22px;padding:6px 6px 6px 11px}header.hero .logo .name{font-size:23px}.acc .hi{display:none}nav.tabs button{font-size:13px;padding:13px 7px 11px;gap:4px}}
 </style>
 </head>
 <body>
@@ -164,11 +162,9 @@ footer a{color:var(--muted)}
  </form>
 </div></div>
 
-<script src="config.js?v=20261221o"></script><script src="lessons.js?v=20261223d"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261224b"></script><script src="giao-bai.js?v=20261221a"></script>
+<script src="config.js?v=20261221o"></script><script src="lessons.js?v=20261223d"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261224c"></script><script src="luyen-tap/lt.js?v=9"></script><script src="giao-bai.js?v=20261221a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),W=window.LT_WEEKS||[];
-/* bài lẻ gắn theo tuần (giống luyen-tap/lt.js) */
-const EXTRA={5:['nghe-job-details','noi-work-study'],9:['nghe-transport'],14:['doc-here-today']};
 const GV=()=>location.hash==='#ivy-gv-check'||!!ST.get('gv'),href=id=>id+'/'+(location.hash==='#ivy-gv-check'?'#ivy-gv-check':'');
 const today=()=>new Date().toISOString().slice(0,10),dmy=d=>String(d||'').slice(0,10).split('-').reverse().join('/');
 let ASG=null; /* danh sách bài cô giao (null = chưa tải) */
@@ -212,17 +208,21 @@ function renderTodo(){const m=mode();
   return`<a class="item" href="${aHref(a)}">${l.ic}<div><b>${E(l.title)}</b><small>${E(l.skill||'')}${a.han?' · Hạn '+dmy(a.han):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${status(a)}</a>`}).join('')
   :'<div class="item"><span class="muted">Cô chưa giao bài nào. Khi cô giao, bài sẽ hiện ở đây và chuông 🔔 sẽ báo.</span></div>'}
 
-/* ---- Luyện tập theo tuần ---- */
-function renderWeeks(){const m=mode();
- $('wkhint').innerHTML=m==='open'?'Khoá 16 tuần: mỗi tuần 1 chủ đề với Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết.'
-  :m==='hv'?ST.MO?'Khoá 16 tuần. Mọi bài đều mở, em làm tuần nào trước cũng được. Bài cô giao nằm ở mục 📌 Bài cần làm.':'Khoá 16 tuần. Bài cô đã giao mở được ngay; bài có 🔒 cô sẽ mở khi giao.':'Khoá 16 tuần. Em đăng nhập để làm bài cô giao.';
- const open=[...document.querySelectorAll('.wk[open]')].map(d=>d.dataset.n);
- $('weeks').innerHTML=W.map(w=>{
-  if(w.review||!w.ready)return`<div class="wk rev"><summary><span class="num">📝<i>${w.n}</i></span><div><b>Tuần ${w.n} · ${E(w.topic)}</b><small>${E(w.sub||'')}</small></div></summary></div>`;
-  const p='tuan-'+String(w.n).padStart(2,'0')+'/',ls=L.filter(l=>l.id.startsWith(p)).concat((EXTRA[w.n]||[]).map(id=>LB[id]).filter(Boolean));
-  const g=ls.filter(l=>asgOf(l.id)).length,d=ls.filter(l=>(asgOf(l.id)||{}).kq).length;
-  const cnt=m==='hv'&&(g||!ST.MO)?(g?`${g}/${ls.length} bài đã giao${d?`<br><em>✓ ${d} đã nộp</em>`:''}`:'Chưa giao'):`${ls.length} bài`;
-  return`<details class="wk" data-n="${w.n}"${open.includes(String(w.n))?' open':''}><summary><span class="num" style="background:${w.color||'#888'}">${w.ic||'📘'}<i>${w.n}</i></span><div><b>Tuần ${w.n} · ${E(w.topic)}</b><small>${E(w.grammar||'')}</small></div><span class="cnt">${cnt}</span></summary><div class="body">${ls.map(row).join('')}</div></details>`}).join('')}
+/* ---- Luyện tập theo tuần: chọn Tuần → Kỹ năng → Phần (luồng ở luyen-tap/lt.js) ---- */
+let WK=+localStorage.getItem('ivyst-wk')||1,WS={};try{WS=JSON.parse(localStorage.getItem('ivyst-wks'))||{}}catch(e){}
+/* điểm bài cô giao lấy từ máy chủ, để đổi máy vẫn thấy đã làm */
+const kqOf=id=>{const k=(asgOf(id)||{}).kq;return k&&k.tong!==''?{d:k.dung,t:k.tong}:null};
+function renderWeeks(){const m=mode(),lock=m==='open'||(m==='hv'&&ST.MO)?'':m==='hv'?'Cô sẽ mở phần này khi giao bài.':'Em đăng nhập để làm bài.';
+ $('wkhint').innerHTML=m==='anon'?'Em đăng nhập để làm bài.':'Chọn tuần, chọn kỹ năng, rồi làm lần lượt từng phần từ trái sang phải.'+(m==='hv'?' Bài cô giao nằm ở mục 📌 Bài cần làm.':'');
+ const w=W.find(x=>x.n===WK)||W[0],on=x=>!x.review&&x.ready;
+ $('weeks').innerHTML=`<div class="wkrow" role="group" aria-label="Tuần"><span class="flab">Tuần</span>${W.map(x=>{let ok=false;if(on(x)){const g=['nen','nghe','doc','noi','viet'].map(k=>LT.prog(x.n,k,kqOf));ok=g.every(y=>y.d===y.t)}
+  return`<button type="button" class="wkb${x===w?' on':''}${on(x)?'':' rev'}" data-n="${x.n}" title="${E(x.topic)}" aria-label="Tuần ${x.n}: ${E(x.topic)}"${x===w?' aria-current="true"':''}>${x.n}${ok?'<i>✓</i>':''}</button>`}).join('')}</div>
+ <div class="wkhead"><span class="num" style="background:${on(w)?w.color:'#8b8a90'}">${w.ic||'📝'}</span><div><h3>Tuần ${w.n} · ${E(w.topic)}</h3><small>${E(on(w)?w.grammar||'':w.sub||'')}</small></div></div><div id="flow"></div>`;
+ $('weeks').querySelectorAll('.wkb').forEach(b=>b.onclick=()=>{WK=+b.dataset.n;localStorage.setItem('ivyst-wk',WK);renderWeeks();$('weeks').querySelector('.wkb.on').focus()});
+ if(!on(w)){$('flow').innerHTML='<p class="note">Tuần này ôn lại các tuần trước: em chọn tuần cũ ở trên, bấm Vocabulary Test của từng kỹ năng để kiểm tra lại từ vựng.</p>';return}
+ const s=WS[w.n]||{};
+ LT.picker($('flow'),{n:w.n,k:s.k,p:s.p,lock,extra:kqOf,item:y=>LB[y.id]?row(y.t?Object.assign({},LB[y.id],{title:y.t}):LB[y.id]):row({id:y.id,ic:y.ic,title:y.t,sub:y.s}),
+  onpick:(k,p)=>{WS[w.n]={k,p};localStorage.setItem('ivyst-wks',JSON.stringify(WS))}})}
 
 /* ---- Luyện thi cuối khóa (4KN) ---- */
 const SKS=[{k:'Writing',ic:'✍️',d:['Task 1: Chart with time (biểu đồ có xu hướng)','Task 2: Opinion · Problem – Cause – Solution · Advantages – Disadvantages']},

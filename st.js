@@ -63,7 +63,7 @@
     /* Bài học viên được mở: mọi bài khi ST.MO, nếu không thì chỉ bài cô đã giao (trang tuần/khoá mở khi có bài bên trong được giao) */
     allowed(id, ids) {
       ids = ids || [];
-      return ST.MO || ids.indexOf(id) >= 0 || ids.some((x) => x.indexOf(id + "/") === 0) || (id === "luyen-tap" && ids.some((x) => /^tuan-/.test(x)));
+      return ST.MO || ids.indexOf(id) >= 0 || ids.some((x) => x.indexOf(id + "/") === 0) || (/^luyen-(tap|ky-nang)$/.test(id) && ids.some((x) => /^tuan-/.test(x)));
     },
     /* Khoá trang bài: chỉ giáo viên, hoặc học viên được mở bài này (ST.allowed), mới vào được */
     guard() {
