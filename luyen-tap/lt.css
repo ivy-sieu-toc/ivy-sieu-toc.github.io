@@ -179,3 +179,15 @@ body:not(.done):not(.gvm) .mdl-lock::after{content:" – nộp bài rồi mới 
 .txt ul.notes{margin:0 0 12px;padding-left:20px}
 .timer{position:fixed;right:14px;top:60px;z-index:20;background:#26262e;color:#fff;font:700 16px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .timer.low{background:#c0392b}.timer.over{background:#c0392b}
+
+/* nghe gõ lại, shadowing */
+.say.inl{position:static;flex:none;width:44px;height:44px;margin-top:-6px}
+.dt{flex:1;line-height:2}
+.dt.sh{font-weight:600;font-size:17px;line-height:1.6}
+.dt .hn{color:var(--bad);text-decoration:underline;text-underline-offset:4px}.dt .hy{color:var(--ok)}
+.rec.shr{margin-left:94px}
+@media(max-width:560px){.rec.shr{margin-left:0}}
+.btn.nxt{display:inline-flex;align-items:center;text-decoration:none;color:#fff}
+.passage .pl+*{margin-left:0}
+details.goal>summary{cursor:pointer}
+[hidden]{display:none!important}
