@@ -77,6 +77,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "4 phút 14 giây" },
     sub: "Present simple · Present continuous · Present perfect · Pronouns",
     goal: "3 thì hiện tại; đại từ; câu S + V + O.",
     sections: [

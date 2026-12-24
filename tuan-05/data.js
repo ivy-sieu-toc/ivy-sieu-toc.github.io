@@ -76,6 +76,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 43 giây" },
     sub: "Comparatives & superlatives · Articles a/an/the · Wh-questions",
     goal: "Các dạng so sánh; mạo từ với tên nghề.",
     sections: [

@@ -74,6 +74,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 41 giây" },
     sub: "Past simple · Past continuous · Past perfect · Cách đọc đuôi -ed",
     goal: "Quá khứ đơn (-ed), quá khứ tiếp diễn, quá khứ hoàn thành.",
     sections: [

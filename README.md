@@ -17,6 +17,7 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 ## Luyện tập theo tuần (`luyen-tap/`, `tuan-XX/`)
 - Mỗi tuần: `tuan-XX/data.js` (toàn bộ nội dung + đáp án), trang tuần `tuan-XX/`, 6 bài `tuan-XX/{vocab,grammar,nghe,doc,noi,viet}/` (mã bài = `tuan-XX/vocab`…).
 - Bộ dựng chung: `luyen-tap/lt.js`, `luyen-tap/lt.css`; danh sách tuần: `luyen-tap/weeks.js` (`ready: true` khi tuần đã có bài); bản đồ khoá: `luyen-tap/`.
+- Video bài giảng Ngữ pháp: `tuan-XX/grammar/video.mp4`, khai báo `grammar.video` trong data.js; cách làm và sửa: `tools/video-ngu-phap/README.md`.
 - Ô trống trong data: `[[đáp án|cách viết khác]]`. Audio Nghe ở `tuan-XX/a/`, phát âm từ vựng ở `tuan-XX/vocab/v/` (giọng Kokoro, en-GB).
 
 ## Speaking Mock Test (`noi-work-study/`)

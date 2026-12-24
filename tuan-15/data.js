@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 46 giây" },
     sub: "Reported speech (say/tell, lùi thì, đổi đại từ & trạng từ) · Comparatives & superlatives of adjectives and adverbs",
     goal: "Câu tường thuật; so sánh tính từ, trạng từ.",
     sections: [

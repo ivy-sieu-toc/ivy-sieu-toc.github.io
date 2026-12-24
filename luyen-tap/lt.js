@@ -117,6 +117,7 @@ ${extraHtml(W, null, "../")}
     let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>${W.exam ? "" : extraHtml(W, skill, "../../")}
 <div class="card who"><label for="name">Họ và tên</label><input class="name" id="name" type="text" autocomplete="name" placeholder="Nhập họ tên"><span class="msg">Làm xong bấm <b>Nộp bài</b> ở cuối trang (nộp 1 lần).</span></div>
 <div class="score" id="score"></div>`;
+    if (S.video) html += videoCard(S.video);
     const body = secs.map((sec, i) => renderSec(sec, "s" + i)).join("");
     if (S.passages) {
       const ps = S.passages;
@@ -135,7 +136,7 @@ ${extraHtml(W, null, "../")}
     const showP = (i) => { m.querySelectorAll(".ptabs button").forEach((x) => x.classList.toggle("on", x.dataset.p === String(i))); m.querySelectorAll(".pp").forEach((p) => p.hidden = p.dataset.p !== String(i)); };
     m.querySelectorAll(".ptabs button").forEach((b) => b.onclick = () => showP(b.dataset.p));
     m.querySelectorAll("section[data-sp]").forEach((s) => s.addEventListener("focusin", () => showP(s.dataset.sp)));
-    wireFlash(m, W); wireAudio(m); wireSpeak(m, saved, save, id); wireEssay(m, saved, save);
+    wireFlash(m, W); wireAudio(m); wireVideo(m, saved, save); wireSpeak(m, saved, save, id); wireEssay(m, saved, save);
     const nameEl = document.getElementById("name");
     nameEl.value = saved.name || ""; nameEl.addEventListener("input", () => { saved.name = nameEl.value; save(); });
     if (window.ST) { ST.guard(); ST.fillName("#name"); }
@@ -170,7 +171,7 @@ ${extraHtml(W, null, "../")}
       saved.done = true; saved.res = { dung: g.dung, tong: g.tong, marks: g.marks }; save();
       lock(saved.res, true);
       document.getElementById("score").scrollIntoView({ behavior: "smooth" });
-      if (window.ST) ST.report(id, { dung: g.dung, tong: g.tong, chi_tiet: `${saved.name} – ${W.exam ? W.exam.title : "Tuần " + W.n + " " + SK[skill].en} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
+      if (window.ST) ST.report(id, { dung: g.dung, tong: g.tong, chi_tiet: `${saved.name} – ${W.exam ? W.exam.title : "Tuần " + W.n + " " + SK[skill].en} – ${g.dung}/${g.tong}\n` + (S.video ? `Video bài giảng: đã xem ${saved.vid || 0}%\n` : "") + g.lines.join("\n") });
     };
     document.getElementById("redo").onclick = () => {
       if (!confirm("Làm lại để luyện thêm? Điểm đã gửi cho cô vẫn giữ nguyên, bài làm trên trang sẽ được xoá.")) return;
@@ -316,6 +317,28 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
   }
 
   /* ---------- âm thanh ---------- */
+  /* ---------- video bài giảng (data.js: video: { src, poster, vtt, time }) ---------- */
+  function videoCard(v) {
+    return `<section class="card vid" id="video"><h2 class="sec">🎬 Xem video bài giảng trước</h2><p class="inst">Em xem hết video (${E(v.time)}) rồi làm bài luyện tập bên dưới. Có thể tua lại, đổi tốc độ và bật phụ đề (CC).</p>
+<video controls playsinline preload="none" poster="${E(v.poster)}" src="${E(v.src)}"><track kind="captions" srclang="vi" label="Phụ đề" src="${E(v.vtt)}"></video>
+<div class="vbar"><div class="rate">${[0.75, 1, 1.25].map((r) => `<button type="button" data-rate="${r}" class="${r === 1 ? "on" : ""}">${r}×</button>`).join("")}</div><span class="msg" id="vst" role="status"></span><button class="btn" type="button" id="vgo">Làm bài luyện tập ↓</button></div></section>`;
+  }
+  function wireVideo(m, saved, save) {
+    const c = m.querySelector("#video"); if (!c) return;
+    const v = c.querySelector("video"), st = c.querySelector("#vst");
+    const show = () => { st.textContent = saved.vid >= 95 ? "✓ Em đã xem xong video" : saved.vid ? `Đã xem ${saved.vid}%` : ""; };
+    /* % thời lượng đã thật sự phát, tua qua thì không tính */
+    let base = saved.vid || 0, last = 0;
+    const count = () => {
+      if (!v.duration) return; let s = 0; for (let i = 0; i < v.played.length; i++) s += v.played.end(i) - v.played.start(i);
+      const p = Math.min(100, Math.max(base, Math.round(100 * s / v.duration)));
+      if (p !== saved.vid) { saved.vid = p; show(); if (p - last >= 5 || p >= 95) { last = p; save(); } }
+    };
+    v.addEventListener("timeupdate", count); v.addEventListener("pause", () => { count(); save(); }); v.addEventListener("ended", () => { count(); save(); });
+    c.querySelectorAll("[data-rate]").forEach((b) => b.onclick = () => { v.playbackRate = +b.dataset.rate; c.querySelectorAll("[data-rate]").forEach((x) => x.classList.toggle("on", x === b)); });
+    c.querySelector("#vgo").onclick = () => { v.pause(); c.nextElementSibling.scrollIntoView({ behavior: "smooth" }); };
+    show();
+  }
   function player(src) {
     return `<div class="player"><audio controls preload="metadata" src="${E(src)}"></audio><div class="rate">${[0.75, 0.9, 1].map((r) => `<button type="button" data-rate="${r}" class="${r === 1 ? "on" : ""}">${r}×</button>`).join("")}</div></div>`;
   }

@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 20 giây" },
     sub: "Conditionals (type 0, 1, 2, 3, mixed) · Modal verbs: should, may, might, must, have to",
     goal: "Câu điều kiện; should, might, must.",
     sections: [

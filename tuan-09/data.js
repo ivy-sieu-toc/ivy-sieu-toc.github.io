@@ -73,6 +73,7 @@ window.LT_WEEK = {
   },
 
   grammar: {
+    video: { src: "video.mp4?v=1", poster: "poster.jpg?v=1", vtt: "vi.vtt?v=1", time: "3 phút 44 giây" },
     sub: "Future: be going to · present continuous · will/won't · To V / V-ing / bare V",
     goal: "will / be going to / hiện tại tiếp diễn; to V, V-ing, bare V.",
     sections: [
