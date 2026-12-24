@@ -8,6 +8,7 @@ Web tĩnh (GitHub Pages) luyện IELTS: https://ivy-sieu-toc.github.io
 | Trang giáo viên / quản trị | `giao-vien/` |
 | Bài: Transport Survey · Job Details · Here today, gone tomorrow · Speaking Mock Test | `nghe-transport/` · `nghe-job-details/` · `doc-here-today/` · `noi-work-study/` |
 | Danh mục bài | `lessons.js` |
+| Báo cáo theo tuần (trang giáo viên) | `bao-cao-tuan.js` (cách tính và hệ số ghi ở đầu file) |
 | Kết nối máy chủ, phiên đăng nhập, gửi điểm | `st.js`, `config.js` |
 | Máy chủ Google Sheet + Apps Script | `server/Code.gs`, cài theo `server/HUONG-DAN.md` |
 

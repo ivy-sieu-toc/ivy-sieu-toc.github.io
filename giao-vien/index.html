@@ -214,12 +214,16 @@ input[hidden]{display:none!important}
    <p class="muted small">Dưới mỗi điểm là ngày giờ nộp gần nhất (giờ Việt Nam). “Trễ” là nộp lần đầu sau hạn. Bấm vào ô điểm để xem bài làm chi tiết.</p>
   </div>
   <div id="t-bc" hidden>
+   <div class="bv" role="group" aria-label="Kiểu báo cáo"><button data-bv="tuan" class="on">Theo tuần</button><button data-bv="khoa">Toàn khoá</button></div>
+   <div id="bt"></div>
+   <div id="bcall" hidden>
    <div class="row gap" style="margin:0 0 12px"><label class="small" style="margin:0">Thời gian <select id="bcr"><option value="0">Toàn khoá</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label><span class="sp"></span><button class="btn ghost sm" id="bccsv">⬇ Tải Excel (CSV)</button></div>
    <div class="kpis" id="bckpi"></div>
    <div class="card"><h3>Khối lượng &amp; chất lượng theo học viên</h3><div id="bchv"></div></div>
    <div class="card"><h3>Theo bài được giao</h3><div id="bcbai"></div></div>
    <div class="card"><h3>Theo kỹ năng</h3><div id="bcsk"></div></div>
    <p class="muted small">Khối lượng = số bài đã nộp / số bài được giao. Chất lượng = điểm trung bình các bài đã nộp. Xếp loại: ≥80% Tốt · 50–79% Khá · &lt;50% Cần cố gắng.</p>
+   </div>
   </div>
   <div id="t-tl" hidden>
    <div class="card">
@@ -301,7 +305,7 @@ function render(){
   <label class="small">Hạn nộp <input type="date" data-han="${l.id}" value="${a?E(a.han):today}"></label>
   <button class="btn sm" data-as="${l.id}">${a?'Cập nhật':'Giao bài'}</button>${a?`<button class="btn ghost sm" data-ua="${a.id}">Bỏ giao</button>`:''}
   <button class="link small" data-cp="${l.id}">Copy link</button></div>`}).join('');
- if(tab==='bc')renderBc(c,hv,asg);
+ if(tab==='bc'){renderBc(c,hv,asg);if(window.BCT)BCT.render()}
  // kết quả
  const cols=[...asg].sort((x,y)=>String(x.ngay_giao).localeCompare(String(y.ngay_giao))).map(a=>Object.assign({id:a.bai,a},TI(a)));
  const tu=L.filter(l=>!asg.some(a=>a.bai===l.id)&&D.results.some(r=>r.lop===cur&&r.bai===l.id)&&hv.some(h=>D.results.some(r=>r.hv===h.id&&r.bai===l.id))).map(l=>Object.assign({tu:1},TI({bai:l.id}),{id:l.id,a:{bai:l.id}})),nAsg=cols.length;cols.push(...tu); /* bài học viên tự làm, cô chưa giao: hiện sau cùng, không tính vào TB */
@@ -505,5 +509,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  }catch(x){alert(x.message);b.disabled=false}});
 start();
 </script>
+<script src="../bao-cao-tuan.js?v=20261222a"></script>
 </body>
 </html>
