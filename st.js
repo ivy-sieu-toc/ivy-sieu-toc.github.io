@@ -2,12 +2,35 @@
 (function () {
   const KEY = "ivyst-session";
   const ROOT = (document.currentScript && document.currentScript.src || "").replace(/st\.js.*$/, "");
+  /* Xem thử: giáo viên vào web với vai học viên. Chỉ trong tab này (sessionStorage), không gửi gì lên máy chủ thay học viên.
+     { lop: id lớp, ten, ma_lop, hv: phiên học viên mẫu | null (chưa bấm Đăng nhập) } */
+  const XK = "ivyst-xem";
+  const raw = (role) => { try { return JSON.parse(localStorage.getItem(KEY + role) || "null"); } catch (e) { return null; } };
+  const setXem = (x) => { try { x ? sessionStorage.setItem(XK, JSON.stringify(x)) : sessionStorage.removeItem(XK); } catch (e) {} };
+  const xem = () => { try { const x = JSON.parse(sessionStorage.getItem(XK) || "null"); return x && raw("gv") ? x : null; } catch (e) { return null; } };
+  /* mở lại trang giáo viên là hết xem thử (kể cả khi bấm nút Back của trình duyệt) */
+  if (/\/giao-vien\//.test(location.pathname)) { setXem(null); addEventListener("pageshow", () => setXem(null)); }
   const ST = {
-    ROOT,
+    ROOT, xem,
+    xemStart(c) { setXem({ lop: c.id, ten: c.ten, ma_lop: c.ma_lop, hv: null }); try { localStorage.setItem(KEY.replace("session", "tab"), "todo"); } catch (e) {} location.href = ROOT; },
+    async xemCall(x, action, data) {
+      const gv = raw("gv").token;
+      if (action === "hvLogin") return { token: "xem", id: "gv-xem", ho_ten: "Học viên xem thử", lop: x.ten };
+      if (action === "aiStatus") return ST.send(action, data);
+      try {
+        if (action === "task") return await ST.send("task", { token: gv, id: data.id });
+        if (action === "hvData") {
+          const j = await ST.send("gvData", { token: gv }), now = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 16).replace("T", " ");
+          return { ho_ten: "Học viên xem thử", lop: x.ten, asg: j.asg.filter((a) => a.lop === x.lop && !(a.ngay_giao > now)).map((a) => Object.assign({}, a, { kq: null, np: null })) };
+        }
+      } catch (e) { throw new Error(/hết hạn/.test(e.message) ? "Phiên giáo viên đã hết hạn. Cô bấm “Về trang giáo viên” ở cuối trang để vào lại." : e.message); }
+      throw new Error("Cô đang xem thử nên bài không được gửi.");
+    },
     api: () => window.ST_API || "",
-    get(role) { try { const s = JSON.parse(localStorage.getItem(KEY + (role || "")) || "null"); return s; } catch (e) { return null; } },
-    set(role, s) { try { s ? localStorage.setItem(KEY + (role || ""), JSON.stringify(s)) : localStorage.removeItem(KEY + (role || "")); if (!s && role === "hv") localStorage.removeItem(KEY + "asg"); } catch (e) {} },
-    async call(action, data) {
+    get(role) { const x = xem(); if (x && role === "hv") return x.hv; if (x && role === "gv") return null; try { const s = JSON.parse(localStorage.getItem(KEY + (role || "")) || "null"); return s; } catch (e) { return null; } },
+    set(role, s) { const x = xem(); if (x && role === "hv") { x.hv = s; return setXem(x); } if (x && role === "asg") return; try { s ? localStorage.setItem(KEY + (role || ""), JSON.stringify(s)) : localStorage.removeItem(KEY + (role || "")); if (!s && role === "hv") localStorage.removeItem(KEY + "asg"); } catch (e) {} },
+    async call(action, data) { const x = xem(); return x ? ST.xemCall(x, action, data || {}) : ST.send(action, data); },
+    async send(action, data) {
       const url = ST.api();
       if (!url) throw new Error("Web chưa nối máy chủ (config.js chưa có URL).");
       let r;
@@ -22,6 +45,7 @@
     /* Trang bài gọi khi học viên nộp: ST.report("nghe-transport", {dung, tong, chi_tiet}) */
     async report(bai, res) {
       const s = ST.get("hv"); if (!s || !ST.api()) return null;
+      if (xem()) { toast(`Xem thử: ${res.dung}/${res.tong}. Điểm không gửi vào bảng điểm.`); return null; }
       const box = toast("Đang gửi điểm cho cô…");
       try { const j = await ST.call("report", Object.assign({ token: s.token, bai }, res)); box.done(`✓ Đã gửi điểm cho cô: ${res.dung}/${res.tong} (${j.phan_tram}%)`); return j; }
       catch (e) { box.fail("Chưa gửi được điểm: " + e.message + " Em chụp 📷 Ảnh kết quả gửi cô nhé."); return null; }
@@ -82,9 +106,16 @@
     };
   }
   window.ST = ST;
+  /* thanh báo đang xem thử, có ở mọi trang */
+  function xemBar() {
+    const x = xem(); if (!x || document.getElementById("stXem")) return;
+    const d = document.createElement("div"); d.id = "stXem";
+    d.innerHTML = '<style>#stXem{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;gap:6px 14px;align-items:center;justify-content:center;background:#26262E;color:#fff;padding:8px 14px;font:14px/1.4 system-ui,sans-serif}#stXem a{flex:none;background:#fff;color:#BB0000;font-weight:700;text-decoration:none;border-radius:999px;padding:6px 14px}body{padding-bottom:64px!important}#stToast{bottom:74px!important}@media print{#stXem{display:none}}</style><span>👀 Xem thử vai học viên · <b>' + ST.esc(x.ten) + '</b>. Bài làm không gửi đi.</span><a href="' + ROOT + 'giao-vien/">Về trang giáo viên</a>';
+    document.body.appendChild(d);
+  }
   /* Đáp án (#ivy-gv-check) chỉ dành cho tài khoản giáo viên */
   if (location.hash === "#ivy-gv-check" && ST.api() && !ST.get("gv")) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   /* Mọi trang bài đều được khoá, kể cả trang chưa gọi ST.guard() */
-  const auto = () => { if (ST.pageId() && !/^(giao-vien|bai)$/.test(ST.pageId())) ST.guard(); };
+  const auto = () => { xemBar(); if (ST.pageId() && !/^(giao-vien|bai)$/.test(ST.pageId())) ST.guard(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else setTimeout(auto, 0);
 })();

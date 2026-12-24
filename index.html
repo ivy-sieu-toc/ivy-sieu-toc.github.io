@@ -164,7 +164,7 @@ footer a{color:var(--muted)}
  </form>
 </div></div>
 
-<script src="config.js?v=20261221o"></script><script src="lessons.js?v=20261223d"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261221a"></script><script src="giao-bai.js?v=20261221a"></script>
+<script src="config.js?v=20261221o"></script><script src="lessons.js?v=20261223d"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261224a"></script><script src="giao-bai.js?v=20261221a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),W=window.LT_WEEKS||[];
 /* bài lẻ gắn theo tuần (giống luyen-tap/lt.js) */
@@ -266,7 +266,7 @@ function view(){renderAcc();renderAll();
  const saved=localStorage.getItem('ivyst-tab');setTab(['todo','week','exam'].includes(saved)?saved:(mode()==='open'?'week':'todo'));
  if(mode()==='hv')loadMine()}
 addEventListener('hashchange',view);
-function openLogin(){$('mod').hidden=false;$('lc').focus()}
+function openLogin(){$('mod').hidden=false;const x=ST.xem&&ST.xem();if(x){$('lc').value=x.ma_lop;$('lu').value='hocvien';$('lp').value='0000';$('le').textContent='Xem thử: thông tin đã điền sẵn, cô bấm Vào lớp.'}$('lc').focus()}
 $('li2').onclick=openLogin;
 async function loadMine(){const s=ST.get('hv');
  try{const j=await ST.call('hvData',{token:s.token});ASG=j.asg||[];renderAll();renderBell(true)}
