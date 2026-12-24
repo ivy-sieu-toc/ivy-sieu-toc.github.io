@@ -28,6 +28,7 @@ header.top .wrap,main.wrap{max-width:1280px}
 .banner::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
 .banner .kick{display:inline-block;background:#fff;color:var(--red);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-radius:8px;padding:4px 10px}
 .banner h1{font-size:34px;margin:12px 0 4px;letter-spacing:-.01em}
+.banner .xemhv{position:relative;z-index:1;margin-top:14px;background:#fff;color:var(--red)}
 .banner p{margin:0;opacity:.88;font-size:15px}.banner .code{background:rgba(255,255,255,.16);color:#fff}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .tabs button{border:1.5px solid transparent;background:#fff;font:inherit;font-weight:700;font-size:15px;color:#4a4b55;padding:9px 20px;cursor:pointer;border-radius:999px;box-shadow:0 3px 12px rgba(38,38,46,.06)}
@@ -176,7 +177,7 @@ input[hidden]{display:none!important}
  <div class="mainc">
   <div id="clshead">
    <div class="crumb"><span class="muted">Lớp của tôi ›</span><select id="cls" aria-label="Chọn lớp"></select><span class="sp"></span><button class="btn ghost sm" id="newcls">＋ Lớp mới</button></div>
-   <div class="banner" id="banner"><span class="kick">IELTS Siêu tốc</span><h1 id="bnt">Lớp của tôi</h1><p id="clsinfo"></p></div>
+   <div class="banner" id="banner"><span class="kick">IELTS Siêu tốc</span><h1 id="bnt">Lớp của tôi</h1><p id="clsinfo"></p><button class="btn sm xemhv" id="xemhv" title="Mở web đúng như học viên lớp này thấy, từ bước đăng nhập">👀 Vào vai học viên</button></div>
    <div class="tabs" role="tablist"><button data-t="hv" class="on">Học viên</button><button data-t="bg">Giao bài</button><button data-t="kq">Bảng điểm</button><button data-t="bc">Báo cáo</button></div>
   </div>
 
@@ -245,7 +246,7 @@ input[hidden]{display:none!important}
 </main>
 <div class="modal" id="mod" hidden><div class="mbox"><button class="x" id="mx">✕</button><div id="mbody"></div></div></div>
 <div class="print" id="print"></div>
-<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261221a"></script><script src="../giao-bai.js?v=20261221a"></script>
+<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261224a"></script><script src="../giao-bai.js?v=20261221a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l]));
 let S=ST.get('gv'),D=null,cur=localStorage.getItem('ivyst-gv-cls')||'',tab='hv';
@@ -280,6 +281,7 @@ function render(){
  document.querySelectorAll('.rail [data-r]').forEach(b=>b.classList.toggle('on',inCls?b.dataset.r==='lop':b.dataset.r===tab));
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  ['hv','bg','kq','bc','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
+ $('xemhv').hidden=!c;
  $('delcls').hidden=!c||(!S.admin&&GVS(c).length>1);
  if(S.admin)renderGv();
  if(tab==='tl')renderTl();
@@ -372,6 +374,7 @@ let ctab=localStorage.getItem('ivyst-gv-tab')||'hv';if(!['hv','bg','kq','bc'].in
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=ctab=b.dataset.t;localStorage.setItem('ivyst-gv-tab',ctab);render()});
 document.querySelectorAll('.rail [data-r]').forEach(b=>b.onclick=()=>{tab=b.dataset.r==='lop'?ctab:b.dataset.r;render();scrollTo({top:0})});
 $('newcls').onclick=async()=>{const t=prompt('Tên lớp mới (ví dụ: Siêu tốc 01 – T3/T5):');if(!t)return;try{const j=await call('addClass',{ten:t});cur=j.cls.id;localStorage.setItem('ivyst-gv-cls',cur);await load()}catch(e){alert(e.message)}};
+$('xemhv').onclick=()=>{const c=D.classes.find(x=>x.id===cur);if(c)ST.xemStart(c)};
 $('delcls').onclick=async()=>{const c=D.classes.find(x=>x.id===cur);if(!c||!confirm(`Xoá lớp “${c.ten}” cùng toàn bộ tài khoản học viên và bài giao của lớp? (Điểm đã nộp vẫn giữ trong Google Sheet)`))return;await call('delClass',{id:cur});cur='';await load()};
 $('addhv').onclick=async()=>{const names=$('names').value.split(/\n/).map(s=>s.trim()).filter(Boolean);$('hve').textContent='';if(!names.length)return;
  $('addhv').disabled=true;try{const j=await call('addStudents',{lop:cur,names});$('names').value='';await load();$('hve').textContent=`✓ Đã tạo ${j.added.length} tài khoản.`}catch(e){$('hve').textContent=e.message}$('addhv').disabled=false};
