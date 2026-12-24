@@ -15,6 +15,8 @@ header.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding
 .top .wk{font-weight:700;font-size:14px;opacity:.95}
 .hero{background:var(--acc);color:#fff}
 .hero .wrap{padding-top:22px;padding-bottom:18px}
+.hero .back{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-bottom:14px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px}
+.hero .back:hover,.hero .back:focus-visible{background:#fff;color:var(--acc)}
 .hero .kick{font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin:0}
 .hero h1{font-size:clamp(26px,4.2vw,40px);line-height:1.12;margin:4px 0 6px}
 .hero p{margin:0;max-width:70ch;opacity:.92}
@@ -164,7 +166,7 @@ textarea.essay{display:block;width:100%;min-height:300px;font:16px/1.7 "Source S
 .sk small{color:var(--muted);font-size:14px;display:block}
 .sk .st{margin-top:8px;font-weight:700;font-size:13px;color:var(--ok)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.tabs,.home,.bar,.say,.rec{display:none!important}}
+@media print{.tabs,.back,.home,.bar,.say,.rec{display:none!important}}
 body:not(.done):not(.gvm) .mdl{display:none}
 body:not(.done):not(.gvm) .mdl-lock::after{content:" – nộp bài rồi mới mở được";font-weight:400;color:var(--muted)}
 .rule table.mini,.rules table.mini,table.mini{border-collapse:collapse;margin:6px 0}table.mini th,table.mini td{border:1px solid #ddd;padding:4px 10px;text-align:left}
