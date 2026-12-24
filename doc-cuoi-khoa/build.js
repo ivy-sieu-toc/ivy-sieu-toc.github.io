@@ -94,7 +94,7 @@ fs.writeFileSync(path.join(D, "index.html"), head("Luyện thi Reading cuối kh
 <script src="../config.js?v=20261219b"></script><script src="../st.js?v=20261219b"></script>
 <script>
 (function(){const L=${JSON.stringify(list)},E=ST.esc,s=ST.get("hv"),gv=!!ST.get("gv")||location.hash==="#ivy-gv-check",p=(n)=>String(n).padStart(2,"0");
-function draw(){const asg=(ST.get("asg")||{}).ids;const vis=(n)=>gv||!s||!asg||asg.indexOf("doc-cuoi-khoa/d"+p(n))>=0;
+function draw(){const asg=(ST.get("asg")||{}).ids;const vis=(n)=>gv||ST.MO||!s||!asg||asg.indexOf("doc-cuoi-khoa/d"+p(n))>=0;
 document.getElementById("list").innerHTML='<section style="margin:24px 0 8px"><p class="kick"><a href="../luyen-thi/'+location.hash+'">Luyện thi cuối khóa</a> · Reading</p><h1 style="font-size:clamp(28px,4.5vw,40px)">Luyện đề Reading cuối khóa</h1><p class="msg">13 đề theo 13 chủ đề của khóa, soạn theo dạng đề IELTS Cambridge: mỗi đề 1 bài đọc (khoảng 450–650 từ), 13 câu, làm trong 20 phút. Bài đọc bên trái, câu hỏi bên phải, nộp bài là có điểm và đáp án ngay.</p></section><div class="cards">'+L.filter(x=>vis(x.n)).map(x=>'<a class="chip" href="d'+p(x.n)+'/'+location.hash+'"><span class="i">📖</span><span><b>Đề '+x.n+' · '+E(x.title)+'</b><br><small>Tuần '+x.week+' · '+E(x.topic)+'</small><br><small>'+E(x.types.join(" · "))+'</small></span></a>').join("")+'</div>';}
 if(s&&ST.api()&&!gv)ST.call("hvData",{token:s.token}).then(draw,draw);else draw();})();
 </script>`));

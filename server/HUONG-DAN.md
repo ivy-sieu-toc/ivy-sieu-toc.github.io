@@ -5,7 +5,7 @@ Làm **một lần**, khoảng 10 phút. Tài khoản, mật khẩu và điểm 
 Cách vận hành (giống web IVY Teen và IVY IELTS Vocab):
 - **Quản trị** (cô) cấp tài khoản cho từng giáo viên.
 - **Giáo viên** tạo lớp, dán danh sách học viên → web cấp tên đăng nhập + mật khẩu → in phiếu hoặc gửi Zalo → giao bài, xem bảng điểm.
-- **Học viên** đăng nhập bằng mã lớp + tên đăng nhập + mật khẩu, chỉ thấy bài được giao. Nộp bài là điểm tự về bảng điểm của cô.
+- **Học viên** đăng nhập bằng mã lớp + tên đăng nhập + mật khẩu, làm được mọi bài; bài cô giao hiện riêng ở mục Bài cần làm (muốn chỉ mở bài đã giao: đổi `MO: true` thành `false` trong `st.js`). Nộp bài là điểm tự về bảng điểm của cô.
 
 ## Bước 1 – Tạo Google Sheet
 1. Mở <https://sheets.new> bằng Gmail của trung tâm.
