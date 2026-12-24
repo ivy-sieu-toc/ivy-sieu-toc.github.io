@@ -49,6 +49,8 @@
   const first = (k) => alts(k)[0];
 
   /* ---------- khung trang ---------- */
+  /* Nút quay lại trang cấp trên (luôn về đúng trang đó, không phụ thuộc lịch sử trình duyệt) */
+  const back = (href, label) => `<a class="back" href="${href}${GV() ? "#ivy-gv-check" : ""}">← Quay lại ${E(label)}</a>`;
   function shell(W, skill) {
     if (W.nghe2) Object.assign(SK.nghe, { vi: "Nghe 1", en: "Listening 1" }); /* tuần có nhiều bài Nghe */
     const s = skill ? SK[skill] : null, base = skill ? "../" : "./", gv = GV() ? "#ivy-gv-check" : "";
@@ -62,6 +64,7 @@
       document.body.innerHTML = `
 <header class="top"><div class="wrap"><a class="logo" href="${ROOT()}${gv}"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><span class="sp"></span><a class="wk" style="color:#fff" href="${ROOT()}${X.back}${gv}">${E(X.backLabel)}</a></div></header>
 <section class="hero"><div class="wrap">
+ ${back(ROOT() + X.back, X.backLabel)}
  <p class="kick">${E(X.kick)}</p>
  <h1>${E(X.h1)}</h1>
  <p>${E(X.sub || "")}</p>
@@ -76,6 +79,7 @@ ${X.min ? `<div class="timer" id="timer" role="timer" aria-live="off"></div>` : 
     document.body.innerHTML = `
 <header class="top"><div class="wrap"><a class="logo" href="${ROOT()}${gv}"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><span class="sp"></span><a class="wk" style="color:#fff" href="${ROOT()}luyen-tap/${gv}">Luyện tập 14 tuần</a></div></header>
 <section class="hero"><div class="wrap">
+ ${s ? back(base, "Tuần " + W.n) : back(ROOT() + "luyen-tap/", "danh sách tuần")}
  <p class="kick">Tuần ${W.n} · ${E(W.topic)}</p>
  <h1>${s ? s.ic + " " + s.en + " – " + s.vi : "Tuần " + W.n + ": " + E(W.topic)}</h1>
  <p>${s ? E((W[skill] && W[skill].sub) || "") : "Ngữ pháp: " + E(W.grammarTitle || "")}</p>
@@ -391,7 +395,7 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
     const gv = GV() ? "#ivy-gv-check" : "";
     document.title = "Luyện tập 14 tuần | IVY Siêu tốc";
     document.body.innerHTML = `<header class="top"><div class="wrap"><a class="logo" href="${ROOT()}${gv}"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a></div></header>
-<section class="hero" style="background:var(--red)"><div class="wrap"><p class="kick">IELTS Siêu tốc · 4 tháng</p><h1>Luyện tập theo tuần</h1><p>Mỗi tuần 6 bài: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết – bám theo outcomes của tuần.</p></div></section>
+<section class="hero" style="--acc:var(--red)"><div class="wrap">${back(ROOT(), "trang chủ")}<p class="kick">IELTS Siêu tốc · 4 tháng</p><h1>Luyện tập theo tuần</h1><p>Mỗi tuần 6 bài: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết – bám theo outcomes của tuần.</p></div></section>
 <main class="wrap"><div class="skills">${weeks.map((w) => w.review || !w.ready ? `<div class="sk" style="border-top-color:#bbb;opacity:.75"><span class="ic">${w.review ? "📝" : w.ic}</span><b>Tuần ${w.n}: ${E(w.topic)}</b><small>${E(w.review ? w.sub || "" : w.grammar)}</small>${w.review ? "" : '<div class="st" style="color:var(--muted)">Đang soạn…</div>'}</div>`
       : `<a class="sk" style="border-top-color:${w.color}" href="../tuan-${pad(w.n)}/${gv}"><span class="ic">${w.ic}</span><b>Tuần ${w.n}: ${E(w.topic)}</b><small>${E(w.grammar)}</small></a>`).join("")}</div></main><a class="home" href="${ROOT()}${gv}">⚡ IVY Siêu tốc</a>`;
     if (GV()) document.body.classList.add("gvm");
