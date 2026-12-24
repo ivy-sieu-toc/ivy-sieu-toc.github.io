@@ -164,7 +164,7 @@ footer a{color:var(--muted)}
  </form>
 </div></div>
 
-<script src="config.js?v=20261221o"></script><script src="lessons.js?v=20261223d"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261224a"></script><script src="giao-bai.js?v=20261221a"></script>
+<script src="config.js?v=20261221o"></script><script src="lessons.js?v=20261223d"></script><script src="luyen-tap/weeks.js?v=20261219a"></script><script src="st.js?v=20261224b"></script><script src="giao-bai.js?v=20261221a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),W=window.LT_WEEKS||[];
 /* bài lẻ gắn theo tuần (giống luyen-tap/lt.js) */
@@ -183,11 +183,12 @@ function status(a){if(a.np&&a.np.diem!=='')return`<span class="tag ok">✓ ${E(a
  if(a.kq&&a.kq.phan_tram!=='')return`<span class="tag ok">✓ ${E(a.kq.dung)}/${E(a.kq.tong)}</span>`;
  if(a.np||a.kq)return'<span class="tag ok">✓ Đã nộp</span>';
  return a.han&&a.han<today()?'<span class="tag late">Quá hạn</span>':'<span class="tag todo">Chưa làm</span>'}
-/* 1 dòng bài: mở nếu là GV/không có máy chủ/đã được giao; còn lại khoá */
+/* 1 dòng bài: mở nếu là GV/không có máy chủ/đã được giao/đang mở hết (ST.MO); còn lại khoá */
 function row(l){const m=mode(),a=asgOf(l.id);
  const inner=`<span class="ic">${l.ic}</span><div><b>${E(l.title)}</b><small>${E(l.sub||'')}${a&&a.han?' · Hạn '+dmy(a.han):''}</small></div>`;
  if(m==='open')return`<a class="item" href="${href(l.id)}">${inner}<span class="go">${GV()?'Xem':'Làm bài'}</span></a>`;
  if(a)return`<a class="item" href="${aHref(a)}">${inner}${status(a)}</a>`;
+ if(m==='hv'&&ST.MO)return`<a class="item" href="${href(l.id)}">${inner}<span class="go">Làm bài</span></a>`;
  return`<div class="item locked" title="Cô chưa giao bài này">${inner}<span class="tag lock">🔒 ${m==='anon'?'Đăng nhập':'Chưa giao'}</span></div>`}
 
 /* ---- Tab ---- */
@@ -214,13 +215,13 @@ function renderTodo(){const m=mode();
 /* ---- Luyện tập theo tuần ---- */
 function renderWeeks(){const m=mode();
  $('wkhint').innerHTML=m==='open'?'Khoá 16 tuần: mỗi tuần 1 chủ đề với Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết.'
-  :m==='hv'?'Khoá 16 tuần. Bài cô đã giao mở được ngay; bài có 🔒 cô sẽ mở khi giao.':'Khoá 16 tuần. Em đăng nhập để làm bài cô giao.';
+  :m==='hv'?ST.MO?'Khoá 16 tuần. Mọi bài đều mở, em làm tuần nào trước cũng được. Bài cô giao nằm ở mục 📌 Bài cần làm.':'Khoá 16 tuần. Bài cô đã giao mở được ngay; bài có 🔒 cô sẽ mở khi giao.':'Khoá 16 tuần. Em đăng nhập để làm bài cô giao.';
  const open=[...document.querySelectorAll('.wk[open]')].map(d=>d.dataset.n);
  $('weeks').innerHTML=W.map(w=>{
   if(w.review||!w.ready)return`<div class="wk rev"><summary><span class="num">📝<i>${w.n}</i></span><div><b>Tuần ${w.n} · ${E(w.topic)}</b><small>${E(w.sub||'')}</small></div></summary></div>`;
   const p='tuan-'+String(w.n).padStart(2,'0')+'/',ls=L.filter(l=>l.id.startsWith(p)).concat((EXTRA[w.n]||[]).map(id=>LB[id]).filter(Boolean));
   const g=ls.filter(l=>asgOf(l.id)).length,d=ls.filter(l=>(asgOf(l.id)||{}).kq).length;
-  const cnt=m==='hv'?(g?`${g}/${ls.length} bài đã giao${d?`<br><em>✓ ${d} đã nộp</em>`:''}`:'Chưa giao'):`${ls.length} bài`;
+  const cnt=m==='hv'&&(g||!ST.MO)?(g?`${g}/${ls.length} bài đã giao${d?`<br><em>✓ ${d} đã nộp</em>`:''}`:'Chưa giao'):`${ls.length} bài`;
   return`<details class="wk" data-n="${w.n}"${open.includes(String(w.n))?' open':''}><summary><span class="num" style="background:${w.color||'#888'}">${w.ic||'📘'}<i>${w.n}</i></span><div><b>Tuần ${w.n} · ${E(w.topic)}</b><small>${E(w.grammar||'')}</small></div><span class="cnt">${cnt}</span></summary><div class="body">${ls.map(row).join('')}</div></details>`}).join('')}
 
 /* ---- Luyện thi cuối khóa (4KN) ---- */
@@ -232,7 +233,7 @@ const EXP='Luyện thi cuối khóa · ';
 let EXK=localStorage.getItem('ivyst-exk')||'Writing';
 function renderExam(){const m=mode(),ex=L.filter(l=>l.skill.startsWith(EXP));
  $('sk').innerHTML=SKS.map(s=>{const ls=ex.filter(l=>l.skill.slice(EXP.length).startsWith(s.k)),g=ls.filter(l=>asgOf(l.id)).length;
-  return`<button type="button" class="skc${EXK===s.k?' on':''}" data-k="${s.k}" aria-pressed="${EXK===s.k}"><h3><span class="ic">${s.ic}</span>${s.k}</h3><ul>${s.d.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${ls.length?`<span class="meta">${ls.length} đề${m==='hv'?` · ${g} đề cô đã giao`:''} · Xem danh sách →</span>`:'<span class="soon">Đang soạn</span>'}</button>`}).join('');
+  return`<button type="button" class="skc${EXK===s.k?' on':''}" data-k="${s.k}" aria-pressed="${EXK===s.k}"><h3><span class="ic">${s.ic}</span>${s.k}</h3><ul>${s.d.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${ls.length?`<span class="meta">${ls.length} đề${m==='hv'&&(g||!ST.MO)?` · ${g} đề cô đã giao`:''} · Xem danh sách →</span>`:'<span class="soon">Đang soạn</span>'}</button>`}).join('');
  $('sk').querySelectorAll('.skc').forEach(b=>b.onclick=()=>{EXK=b.dataset.k;localStorage.setItem('ivyst-exk',EXK);renderExam();$('grp').scrollIntoView({behavior:'smooth',block:'start'})});
  const sx=ex.filter(l=>l.skill.slice(EXP.length).startsWith(EXK)),groups=[...new Set(sx.map(l=>l.skill))],op=[...document.querySelectorAll('#grp details[open]')].map(d=>d.dataset.g);
  $('grp').innerHTML=!groups.length?`<h2>Danh sách đề ${E(EXK)}</h2><p class="muted">Đề ${E(EXK)} đang soạn.</p>`:`<h2>Danh sách đề ${E(EXK)}</h2>`+groups.map((g,i)=>{const ls=ex.filter(l=>l.skill===g),n=ls.filter(l=>asgOf(l.id)).length;

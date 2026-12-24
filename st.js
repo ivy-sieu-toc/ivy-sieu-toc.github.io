@@ -12,6 +12,8 @@
   if (/\/giao-vien\//.test(location.pathname)) { setXem(null); addEventListener("pageshow", () => setXem(null)); }
   const ST = {
     ROOT, xem,
+    /* true = mở hết: học viên đăng nhập là làm được mọi bài, kể cả bài cô chưa giao. false = chỉ mở bài cô đã giao. */
+    MO: true,
     xemStart(c) { setXem({ lop: c.id, ten: c.ten, ma_lop: c.ma_lop, hv: null }); try { localStorage.setItem(KEY.replace("session", "tab"), "todo"); } catch (e) {} location.href = ROOT; },
     async xemCall(x, action, data) {
       const gv = raw("gv").token;
@@ -58,12 +60,12 @@
       let p = location.pathname; if (base && p.indexOf(base) === 0) p = p.slice(base.length);
       return p.replace(/index\.html$/, "").replace(/^\/+|\/+$/g, "");
     },
-    /* Học viên chỉ vào được bài cô đã giao (trang tuần/khoá mở khi có bài bên trong được giao) */
+    /* Bài học viên được mở: mọi bài khi ST.MO, nếu không thì chỉ bài cô đã giao (trang tuần/khoá mở khi có bài bên trong được giao) */
     allowed(id, ids) {
       ids = ids || [];
-      return ids.indexOf(id) >= 0 || ids.some((x) => x.indexOf(id + "/") === 0) || (id === "luyen-tap" && ids.some((x) => /^tuan-/.test(x)));
+      return ST.MO || ids.indexOf(id) >= 0 || ids.some((x) => x.indexOf(id + "/") === 0) || (id === "luyen-tap" && ids.some((x) => /^tuan-/.test(x)));
     },
-    /* Khoá trang bài: chỉ giáo viên, hoặc học viên được giao bài này, mới mở được */
+    /* Khoá trang bài: chỉ giáo viên, hoặc học viên được mở bài này (ST.allowed), mới vào được */
     guard() {
       if (ST._guarded) return; ST._guarded = true;
       if (!ST.api() || ST.get("gv")) return;
@@ -75,13 +77,13 @@
       const lock = (h, t, btn) => { d.innerHTML = box("🔒", h, t, btn); if (!d.parentNode) document.body.appendChild(d); };
       if (!s) return lock("Bài dành cho học viên IVY Siêu tốc", "Em đăng nhập bằng mã lớp, tên đăng nhập và mật khẩu trên phiếu cô phát.", "🔑 Đăng nhập");
       const cached = (ST.get("asg") || {}).ids;
-      if (!(cached && ST.allowed(id, cached))) { d.innerHTML = box("⏳", "Đang kiểm tra bài được giao…", "", ""); document.body.appendChild(d); }
+      if (!ST.allowed(id, cached)) { d.innerHTML = box("⏳", "Đang kiểm tra bài được giao…", "", ""); document.body.appendChild(d); }
       ST.call("hvData", { token: s.token }).then((j) => {
         if (ST.allowed(id, j.asg.map((a) => a.bai))) { d.remove(); }
         else lock("Bài này chưa được giao cho em", "Em chỉ làm được các bài cô đã giao. Xem danh sách bài của em ở trang chủ nhé.", "← Bài cô giao");
       }).catch((e) => {
         if (/đăng nhập lại|không còn/.test(e.message)) { ST.set("hv", null); lock("Em đăng nhập lại nhé", "Phiên đăng nhập đã hết hạn.", "🔑 Đăng nhập"); }
-        else if (!(cached && ST.allowed(id, cached))) lock("Chưa kiểm tra được bài", e.message, "← Về trang chủ");
+        else if (!ST.allowed(id, cached)) lock("Chưa kiểm tra được bài", e.message, "← Về trang chủ");
       });
     },
     /* Điền sẵn tên học viên vào ô tên của trang bài */

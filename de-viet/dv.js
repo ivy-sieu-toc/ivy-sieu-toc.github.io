@@ -24,7 +24,7 @@
     const s = ST.get("hv");
     if (s && ST.api() && !GV() && !home.loaded) { home.loaded = 1; app.innerHTML = '<p class="msg">Đang tải bài được giao…</p>'; ST.call("hvData", { token: s.token }).then(home, home); return; }
     const asg = (ST.get("asg") || {}).ids;
-    const vis = (t) => GV() || !ST.api() || !s || !asg || asg.indexOf("de-viet/" + t.id) >= 0;
+    const vis = (t) => GV() || ST.MO || !ST.api() || !s || !asg || asg.indexOf("de-viet/" + t.id) >= 0;
     const groups = [["set", 1, "Bộ đề cuối khóa · Writing Task 1", "Biểu đồ có xu hướng · 20 phút · ≥ 150 từ"], ["set", 2, "Bộ đề cuối khóa · Writing Task 2", "Đề theo chủ đề từng tuần · 40 phút · ≥ 250 từ"], ["extra", 1, "Đề luyện thêm · Task 1", "Làm sau khi xong bộ đề"], ["extra", 2, "Đề luyện thêm · Task 2", "Làm sau khi xong bộ đề"]];
     const setAll = T.filter((t) => t.group === "set"), setDone = setAll.filter((t) => (load(t.id) || {}).done).length;
     let h = `<section class="hero"><p class="kick"><a href="../luyen-thi/${location.hash}">Luyện thi cuối khóa</a> · Writing</p><h1>Luyện đề Writing</h1>

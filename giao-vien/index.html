@@ -246,7 +246,7 @@ input[hidden]{display:none!important}
 </main>
 <div class="modal" id="mod" hidden><div class="mbox"><button class="x" id="mx">✕</button><div id="mbody"></div></div></div>
 <div class="print" id="print"></div>
-<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261224a"></script><script src="../giao-bai.js?v=20261221a"></script>
+<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261224b"></script><script src="../giao-bai.js?v=20261221a"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l]));
 let S=ST.get('gv'),D=null,cur=localStorage.getItem('ivyst-gv-cls')||'',tab='hv';
@@ -301,8 +301,9 @@ function render(){
  if(tab==='bc')renderBc(c,hv,asg);
  // kết quả
  const cols=[...asg].sort((x,y)=>String(x.ngay_giao).localeCompare(String(y.ngay_giao))).map(a=>Object.assign({id:a.bai,a},TI(a)));
+ const tu=L.filter(l=>!asg.some(a=>a.bai===l.id)&&D.results.some(r=>r.lop===cur&&r.bai===l.id)&&hv.some(h=>D.results.some(r=>r.hv===h.id&&r.bai===l.id))).map(l=>Object.assign({tu:1},TI({bai:l.id}),{id:l.id,a:{bai:l.id}})),nAsg=cols.length;cols.push(...tu); /* bài học viên tự làm, cô chưa giao: hiện sau cùng, không tính vào TB */
  $('kqlist').innerHTML=!hv.length?'<p class="muted">Lớp chưa có học viên.</p>':!cols.length?'<p class="muted">Chưa giao bài nào. Vào tab Giao bài nhé.</p>':
-  `<div style="overflow-x:auto"><table><tr><th>Học viên</th>${cols.map(l=>`<th class="c">${E(l.title)}</th>`).join('')}<th class="c">TB</th></tr>${hv.map(h=>{const rs=cols.map(l=>D.results.find(r=>r.hv===h.id&&r.bai===l.id));const got=rs.filter(r=>r&&r.phan_tram!=='');
+  `<div style="overflow-x:auto"><table><tr><th>Học viên</th>${cols.map(l=>`<th class="c">${E(l.title)}${l.tu?'<small class="muted" style="display:block;font-weight:500">Tự làm</small>':''}</th>`).join('')}<th class="c">TB</th></tr>${hv.map(h=>{const rs=cols.map(l=>D.results.find(r=>r.hv===h.id&&r.bai===l.id));const got=rs.slice(0,nAsg).filter(r=>r&&r.phan_tram!=='');
    return `<tr><td>${E(h.ho_ten)}</td>${rs.map((r,i)=>`<td class="c">${r&&r.phan_tram===''?`<button class="pct b" data-sv="${cols[i].a.id}|${h.id}" title="${E(r.lan_cuoi)}">Đã nộp</button>`:r?`<button class="pct ${cl(+r.phan_tram)}" ${cols[i].a.nop?`data-sv="${cols[i].a.id}|${h.id}"`:`data-dt="${h.id}|${cols[i].id}"`} title="${E(r.lan_cuoi)}${+r.so_lan>1?' · nộp '+r.so_lan+' lần':''}">${E(r.dung)}/${E(r.tong)}</button>`:'<span class="pct n">–</span>'}${r?nopLuc(r,cols[i].a):''}</td>`).join('')}<td class="c"><b>${got.length?Math.round(got.reduce((s,r)=>s+ +r.phan_tram,0)/got.length)+'%':'–'}</b></td></tr>`}).join('')}</table></div>`;
 }
 /* giờ nộp (giờ Việt Nam, máy chủ ghi): hiện lần nộp gần nhất; "trễ" xét theo lần nộp đầu (lan_dau, máy chủ bản cũ không trả nên chỉ xét khi nộp 1 lần) */
