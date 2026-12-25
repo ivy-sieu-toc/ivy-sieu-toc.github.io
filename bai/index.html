@@ -63,7 +63,7 @@ textarea#viet{min-height:180px;font-size:16px;line-height:1.6}
  <span class="sp"></span><a class="back" href="../">← Bài của em</a>
 </div></header>
 <main class="wrap" id="main"><div class="card"><p class="muted">Đang mở bài…</p></div></main>
-<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261223d"></script><script src="../st.js?v=20261224b"></script><script src="../giao-bai.js?v=20261221a"></script><script src="../ghi-am.js?v=1"></script>
+<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261225a"></script><script src="../st.js?v=20261224b"></script><script src="../giao-bai.js?v=20261221a"></script><script src="../ghi-am.js?v=1"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,LB=Object.fromEntries((window.ST_LESSONS||[]).map(l=>[l.id,l]));
 const ID=new URLSearchParams(location.search).get('id')||'';
@@ -85,7 +85,7 @@ const kho=()=>LB[A.bai]&&!/^rieng\//.test(A.bai)?LB[A.bai]:null;
 const today=()=>GB.localDate();
 const locked=()=>!hv||(NP&&NP.diem!=='');
 function render(){const l=kho(),late=A.han&&A.han<today()&&!NP;
- const link=l?'../'+l.id+'/':A.link;
+ const link=l?'../'+(l.url||l.id+'/'):A.link;
  const onlyWeb=has('web')&&!['anh','video','ghiam','viet'].some(has);
  const needForm=!(onlyWeb&&l);
  $('main').innerHTML=`
@@ -96,7 +96,7 @@ function render(){const l=kho(),late=A.han&&A.han<today()&&!NP;
   ${A.huong_dan?`<h3 class="sec">Hướng dẫn</h3><div class="hd">${GB.linkify(A.huong_dan)}</div>`:''}
   ${A.anh_hd?`<h3 class="sec">Ảnh hướng dẫn</h3>${GB.files(A.anh_hd.split(',').filter(Boolean).map(id=>({id,loai:'anh'})))}`:''}
   ${link?`<a class="open" href="${E(link)}" ${l?'':'target="_blank" rel="noopener"'}>${GB.icon('web')}<span><b>${l?'Làm bài trên web':'Mở link bài tập'}</b><small>${E(l?l.title+' · '+l.skill:A.link)}</small></span><span class="go">Mở ${l?'':'↗'}</span></a>`:''}
-  ${l&&has('web')?`<p class="note">${KQ?`✓ Em đã làm bài trên web: <b>${E(KQ.dung)}/${E(KQ.tong)}</b> (${E(KQ.phan_tram)}%).`:'Làm xong bấm <b>Nộp bài</b> ở cuối trang bài, điểm tự gửi cho cô.'}</p>`:''}
+  ${l&&has('web')?`<p class="note">${KQ?`✓ Em đã làm bài trên web: <b>${E(KQ.dung)}/${E(KQ.tong)}</b> (${E(KQ.phan_tram)}%).`:'Làm xong bấm <b>'+(l.url?'Chấm bài':'Nộp bài')+'</b> ở cuối trang bài, điểm tự gửi cho cô.'}</p>`:''}
  </div>
  ${NP&&(NP.diem!==''||NP.nhan_xet)?`<div class="card fb"><h3 class="sec" style="margin-top:0">Cô chấm</h3>${NP.diem!==''?`<div class="sc">${E(NP.diem)}<small>/10</small></div>`:''}${NP.nhan_xet?`<div class="hd" style="margin-top:8px">${GB.linkify(NP.nhan_xet)}</div>`:''}</div>`:''}
  ${needForm?`<div class="card"><h3 class="sec" style="margin-top:0">Bài làm của em</h3><div id="parts"></div>

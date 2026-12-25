@@ -46,6 +46,7 @@
   /* ---------- luồng học: Tuần → Kỹ năng → Phần (làm lần lượt) ---------- */
   const FL = { nen: { ic: "📚", t: "Từ vựng & Ngữ pháp" }, nghe: { ic: "🎧", t: "Listening" }, doc: { ic: "📖", t: "Reading" }, noi: { ic: "🗣️", t: "Speaking" }, viet: { ic: "✍️", t: "Writing" } };
   const EN = { nghe: "Listening", doc: "Reading", noi: "Speaking", viet: "Writing" }, MAIN = { nghe: "Bài nghe", doc: "Bài đọc", noi: "Luyện nói", viet: "Bài viết" };
+  const knId = (n, k, p) => "tuan-" + pad(n) + "/" + k + "-" + p;
   const url = (p, q) => ROOT() + p + (q ? "?" + q : "") + (GV() ? "#ivy-gv-check" : "");
   /* các phần của 1 kỹ năng trong 1 tuần: {p, ic, t, c: số lượng, d: việc cần làm, id | list: bài có sẵn, kn: trang luyện-kỹ-năng, plus: không tính vào tiến độ} */
   function parts(n, k) {
@@ -53,7 +54,7 @@
     if (k === "nen") return [
       { p: "vocab", ic: "📚", t: "Từ vựng của tuần", c: "30 từ", d: "Học 30 từ theo chủ đề của tuần rồi làm bài tập.", id: pre + "vocab" },
       { p: "grammar", ic: "🧩", t: "Ngữ pháp", c: "", d: "Xem lại lý thuyết ngắn rồi làm bài tập ngữ pháp của tuần.", id: pre + "grammar" }];
-    const S = P[k]; if (!S) return []; const L = [], kn = (p, o) => L.push(Object.assign({ p, kn: 1 }, o));
+    const S = P[k]; if (!S) return []; const L = [], kn = (p, o) => L.push(Object.assign({ p, kn: 1, aid: knId(n, k, p) }, o)); /* aid: mã bài khi cô giao riêng phần này */
     kn("tu", { ic: "📗", t: "Từ vựng", c: S.tu + " từ", d: `Học các từ sẽ gặp trong phần ${EN[k]} tuần này: nghe, xem nghĩa, kiểm tra nhanh.` });
     if (S.pre) kn("pre", { ic: { nghe: "🎧", doc: "🔎", viet: "✏️" }[k], t: "Pre-" + EN[k], c: S.pre + " câu", d: { nghe: "Nghe từ và câu ngắn, gõ lại đúng chính tả để quen âm trước khi nghe bài dài.", doc: "Đoán nghĩa từ trong câu và tập scanning trước khi đọc cả bài.", viet: "Luyện dùng từ và sắp ý vào dàn bài trước khi viết." }[k] });
     if (S.shadow) kn("shadow", { ic: "🎙️", t: "Shadowing", c: S.shadow + " câu", d: "Nghe giọng mẫu, nói theo và ghi âm từng câu." });
@@ -74,7 +75,7 @@
   const knLoad = () => { try { return JSON.parse(localStorage.getItem(KNP()) || "{}") || {}; } catch (e) { return {}; } };
   function knSave(n, k, p, dung, tong) { const d = knLoad(), id = n + "/" + k + "/" + p, o = d[id] || { d: -1, n: 0 }; d[id] = { d: Math.max(o.d, dung), t: tong, n: o.n + 1 }; try { localStorage.setItem(KNP(), JSON.stringify(d)); } catch (e) {} }
   function partDone(n, k, x, extra) {
-    if (x.kn) { const o = knLoad()[n + "/" + k + "/" + x.p]; return o ? { d: o.d, t: o.t } : null; }
+    if (x.kn) { const o = knLoad()[n + "/" + k + "/" + x.p]; return o ? { d: o.d, t: o.t } : extra ? extra(x.aid) : null; }
     if (!x.id) return null;
     if (extra && extra(x.id)) return extra(x.id);
     try { const d = JSON.parse(localStorage.getItem("ivyst-lt-w" + pad(n) + "-" + x.id.split("/")[1] + who()) || "null"); if (d && d.done && d.res) return { d: d.res.dung, t: d.res.tong }; if (d && d.redo) return {}; } catch (e) {}
@@ -176,10 +177,12 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
     saved.v = saved.v || {};
     const items = []; let N = 0; const secs = S.sections || [];
+    const knAsg = () => kn && window.ST && ((ST.get("asg") || {}).ids || []).includes(knId(W.n, kn.k, kn.p));
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
 
     function build() {
     let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>
+${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <b>Chấm bài</b> ở cuối trang, điểm tự gửi cho cô. Làm lại thì cô thấy điểm cao nhất.</div>` : ""}
 <div class="card who"${kn ? " hidden" : ""}><label for="name">Họ và tên</label><input class="name" id="name" type="text" autocomplete="name" placeholder="Nhập họ tên"><span class="msg">Làm xong bấm <b>Nộp bài</b> ở cuối trang (nộp 1 lần).</span></div>
 <div class="score" id="score"></div>`;
     const body = secs.map((sec, i) => renderSec(sec, "s" + i)).join("");
@@ -230,13 +233,24 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
       });
       return { dung, tong, marks, lines };
     }
+    /* phần luyện kỹ được cô giao: gửi điểm về Bảng điểm, làm lại nhiều lần thì giữ điểm cao nhất. Tự luyện (cô chưa giao) thì không gửi. */
+    async function sendKn(g) {
+      const s = window.ST && ST.api() && ST.get("hv"); if (!s) return;
+      const aid = knId(W.n, kn.k, kn.p), say = (t) => { document.getElementById("msg").textContent = t; };
+      let a; try { a = (await ST.call("hvData", { token: s.token })).asg.find((x) => x.bai === aid); }
+      catch (e) { if (knAsg()) say("Chưa gửi được điểm cho cô. Em kiểm tra mạng rồi tải lại trang để gửi lại nhé."); return; }
+      if (!a) return;
+      const q = a.kq && a.kq.phan_tram !== "" ? a.kq : null;
+      if (q && Math.round(100 * g.dung / g.tong) <= +q.phan_tram) return say(`Điểm cao nhất đã gửi cô: ${q.dung}/${q.tong}.`);
+      ST.report(aid, { dung: g.dung, tong: g.tong, chi_tiet: `${s.ho_ten} – Tuần ${W.n} ${SK[skill].en} · ${SK[skill].vi} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
+    }
     document.getElementById("submit").onclick = () => {
       if (kn) {
         const left = items.filter((it) => it.empty && it.empty()).length;
         if (left && !confirm(`Còn ${left} câu chưa làm. Em vẫn chấm bài chứ?`)) return;
         const g = grade(); saved.done = true; saved.res = { dung: g.dung, tong: g.tong, marks: g.marks }; save();
         if (!GV()) knSave(W.n, kn.k, kn.p, g.dung, g.tong);
-        lock(saved.res, true); document.getElementById("score").scrollIntoView({ behavior: "smooth" }); return;
+        lock(saved.res, true); sendKn(g); document.getElementById("score").scrollIntoView({ behavior: "smooth" }); return;
       }
       const empty = items.filter((it) => it.empty && it.empty()).length;
       if (!(saved.name || "").trim()) { document.getElementById("msg").textContent = "Em nhập họ tên trước khi nộp nhé."; nameEl.focus(); return; }
@@ -265,7 +279,7 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
       };
       tick();
     }
-    if (saved.done) { grade(); lock(saved.res, false); }
+    if (saved.done) { const g = grade(); lock(saved.res, false); if (kn && knAsg()) sendKn(g); }
     else if (saved.redo) {
       const b = document.getElementById("submit");
       b.textContent = "✅ Chấm lại (luyện thêm)";
@@ -566,5 +580,5 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
       : `<a class="sk" style="border-top-color:${w.color}" href="../tuan-${pad(w.n)}/${gv}"><span class="ic">${w.ic}</span><b>Tuần ${w.n}: ${E(w.topic)}</b><small>${E(w.grammar)}</small></a>`).join("")}</div></main><a class="home" href="${ROOT()}${gv}">⚡ IVY Siêu tốc</a>`;
     if (GV()) document.body.classList.add("gvm");
   }
-  window.LT = { page, hub, course, kn, picker, prog, slug, norm };
+  window.LT = { parts, FL, page, hub, course, kn, picker, prog, slug, norm };
 })();

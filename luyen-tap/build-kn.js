@@ -152,6 +152,14 @@ for (const n of weeks) {
 const ltf = path.join(__dirname, "lt.js"), lt = fs.readFileSync(ltf, "utf8");
 const re = /(\/\* >>> KN_PLAN[^\n]*\n)[\s\S]*?(  \/\* <<< KN_PLAN \*\/)/;
 if (re.test(lt)) fs.writeFileSync(ltf, lt.replace(re, (_, a, b) => a + "  const KN_PLAN = " + JSON.stringify(PLAN) + ";\n" + b));
+/* lessons.js: mỗi phần luyện kỹ là 1 bài giao riêng được (mã tuan-XX/<kỹ năng>-<phần>, mở bằng url) */
+const lsf = path.join(ROOT, "lessons.js"), ls = fs.readFileSync(lsf, "utf8"), EN = { nghe: "Listening", doc: "Reading", noi: "Speaking", viet: "Writing" };
+const KNL = Object.keys(PLAN).flatMap((n) => { const w = LES.find((l) => l.id === `tuan-${pad(n)}/vocab`).skill;
+  return Object.keys(EN).flatMap((k) => { const e = EN[k], S = PLAN[n][k];
+    return [["tu", "📗", e + " – Từ vựng", " từ"], ["pre", "✏️", "Pre-" + e, " câu"], ["shadow", "🎙️", e + " – Shadowing", " câu"], ["post", "📝", "Post-" + e, " câu"], ["test", "🧪", e + " – Vocabulary Test", " câu"]].filter((x) => S[x[0]])
+      .map(([p, ic, t, u]) => `  { id: "tuan-${pad(n)}/${k}-${p}", url: "luyen-ky-nang/?t=${n}&k=${k}&p=${p}", skill: ${JSON.stringify(w)}, ic: "${ic}", title: "Tuần ${n} · ${t}", sub: "${S[p]}${u}" }`); }); });
+const lre = /(\/\* >>> Phần luyện kỹ[^\n]*\n)[\s\S]*?(  \/\* <<< Phần luyện kỹ \*\/)/;
+fs.writeFileSync(lsf, ls.replace(lre, (_, a, b) => a + KNL.join(",\n") + "\n" + b));
 const ai = process.argv.indexOf("--audio"); if (ai > 0) fs.writeFileSync(process.argv[ai + 1], JSON.stringify(AUDIO, null, 1));
 for (const n in PLAN) console.log(n, JSON.stringify(PLAN[n]).replace(/"thi":\[.*?\]/, "thi"));
 console.log("audio:", AUDIO.length);
