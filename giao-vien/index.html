@@ -275,24 +275,37 @@ async function recs(hv,bai){const el=$('recs');if(!el)return;el.innerHTML='<p cl
 async function start(){
  if(!ST.api())return show('noapi');
  if(!S)return show('login');
- show('app');$('who').textContent=(S.admin?'🗝️ ':'👩‍🏫 ')+(S.ho_ten||'Giáo viên');$('tabgv').hidden=!S.admin;await load();
+ show('app');$('who').textContent=(S.admin?'🗝️ ':'👩‍🏫 ')+(S.ho_ten||'Giáo viên');$('tabgv').hidden=!S.admin;await first();
 }
 $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';
  try{const j=await ST.call('gvLogin',{ten_dn:$('lu').value,pass:$('lp').value});S={token:j.token,ho_ten:j.ho_ten,admin:j.admin};ST.set('gv',S);start()}catch(x){$('le').textContent=x.message}};
 $('chpw').onclick=async()=>{if(S.admin)return alert('Mật khẩu quản trị đổi ở ô B2 trang HuongDan của Google Sheet.');const cu=prompt('Mật khẩu hiện tại:');if(!cu)return;const moi=prompt('Mật khẩu mới (ít nhất 6 ký tự):');if(!moi)return;try{await call('changePass',{cu,moi});alert('Đã đổi mật khẩu.')}catch(x){alert(x.message)}};
 $('out').onclick=()=>{ST.set('gv',null);S=null;start()};
-async function load(){D=await call('gvData');if(!D.classes.find(c=>c.id===cur))cur=(D.classes[0]||{}).id||'';render()}
+/* lần tải đầu: hiện trạng thái, tự thử lại, hỏng thì có nút tải lại (Tài liệu vẫn mở được khi chưa có dữ liệu lớp) */
+let LD='';
+async function first(){if(LD==='tai')return;LD='tai';D=null;render();
+ for(let i=0;i<3;i++){let t;
+  try{const d=await Promise.race([call('gvData'),new Promise((_,no)=>{t=setTimeout(()=>no(new Error('Máy chủ trả lời quá lâu.')),25000)})]);clearTimeout(t);LD='';return use(d)}
+  catch(x){clearTimeout(t);if(!S){LD='';return}LD=x.message;if(i<2){LD='tai';await new Promise(ok=>setTimeout(ok,1500*(i+1)))}else LD=x.message}}
+ render()}
+function waiting(){$('cls').innerHTML=`<option value="">${LD==='tai'?'Đang tải…':'Chưa tải được'}</option>`;$('xemhv').hidden=true;$('delcls').hidden=true;$('newcls').disabled=true;
+ $('bnt').textContent=LD==='tai'?'Đang tải lớp…':'Chưa tải được lớp';
+ $('clsinfo').innerHTML=LD==='tai'?'⏳ Đang lấy danh sách lớp từ Google Sheet, cô chờ vài giây nhé.':`${E(LD)} <button class="btn sm" id="relo">🔄 Tải lại</button>`;
+ if($('relo'))$('relo').onclick=first}
+async function load(){use(await call('gvData'))}
+function use(d){D=d;$('newcls').disabled=false;if(!D.classes.find(c=>c.id===cur))cur=(D.classes[0]||{}).id||'';render()}
 const GVS=c=>String(c.gv||'').split(',').filter(Boolean),gvTen=c=>GVS(c).map(g=>D.gvNames[g]).filter(Boolean).join(', ');
 function render(){
+ const inCls=!['tl','gv'].includes(tab);$('clshead').hidden=!inCls;
+ document.querySelectorAll('.rail [data-r]').forEach(b=>b.classList.toggle('on',inCls?b.dataset.r==='lop':b.dataset.r===tab));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ ['hv','bg','kq','bc','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
+ if(!D){waiting();if(tab==='tl')renderTl();else $('t-'+tab).hidden=true;return}
  $('cls').innerHTML=D.classes.length?D.classes.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${E(c.ten)}${S.admin?' · '+E(gvTen(c)||'chưa gán GV'):''}</option>`).join(''):'<option value="">(chưa có lớp)</option>';
  const c=D.classes.find(x=>x.id===cur);
  const nhv=c?D.students.filter(h=>h.lop===c.id).length:0;
  $('bnt').textContent=c?c.ten:'Lớp của tôi';
  $('clsinfo').innerHTML=c?`${nhv} học viên · Mã lớp <span class="code">${E(c.ma_lop)}</span>${gvTen(c)?' · '+E(gvTen(c)):''}${c.ngay_tao?' · Tạo '+E(String(c.ngay_tao).slice(0,10).split('-').reverse().join('/')):''}`:'';
- const inCls=!['tl','gv'].includes(tab);$('clshead').hidden=!inCls;
- document.querySelectorAll('.rail [data-r]').forEach(b=>b.classList.toggle('on',inCls?b.dataset.r==='lop':b.dataset.r===tab));
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
- ['hv','bg','kq','bc','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
  $('xemhv').hidden=!c;
  $('delcls').hidden=!c||(!S.admin&&GVS(c).length>1);
  if(S.admin)renderGv();
