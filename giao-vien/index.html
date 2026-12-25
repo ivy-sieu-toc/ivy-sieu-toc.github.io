@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../st.css?v=20261218b">
+<link rel="stylesheet" href="../st.css?v=20261218b"><link rel="stylesheet" id="flcss" href="../luyen-tap/flow.css?v=1">
 <style>
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
 .bar select{min-width:200px}
@@ -105,6 +105,14 @@ details.tlg .lrow:first-of-type{border-top:1px solid var(--line)}
 .slip b{font-size:16px}
 .pct.b{background:#e6efff;color:#1d4ed8}
 .mbox.wide{max-width:880px;padding:26px 28px}
+/* giao từng phần theo tuần */
+.btn.part{padding:12px;font-size:15px;border-radius:999px;width:100%}
+.pf .fchip:disabled{opacity:.6;cursor:default;border-color:#E8E2DE}.pf .fchip .st{color:#0d7a44;font-weight:700}
+.pf .wks .fchip{min-width:44px;justify-content:center;padding:6px 8px}
+.pf .fchip[aria-pressed="true"] b::before{content:"✓ "}
+.pf .plus{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.pf .plus .fchip b{font-size:14px;font-weight:600}.pf .plus .flab{width:100%}
+.pfs{margin:16px 0 0}.pfs .chip{margin:0 6px 6px 0}
 /* giao bài mới */
 .tf h2{font-size:24px;margin:0;line-height:1.2}
 .tf-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-right:30px;margin-bottom:6px}.tf-h h2{flex:1}
@@ -203,6 +211,7 @@ input[hidden]{display:none!important}
    <aside class="bgl">
     <button class="allb on" data-sel=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 5h13L21 13v5.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5V13z"/></svg><b>Tất cả bài nộp</b></button>
     <button class="btn newt" id="newtask">＋ Giao bài mới</button>
+    <button class="btn ghost part" id="newpart">☑ Giao từng phần theo tuần</button>
     <h3 class="lh">Bài đã giao</h3>
     <div id="asglist"></div>
     <details class="quick"><summary>Giao nhanh bài có sẵn trên web</summary><div id="bglist"></div></details>
@@ -249,9 +258,9 @@ input[hidden]{display:none!important}
 </main>
 <div class="modal" id="mod" hidden><div class="mbox"><button class="x" id="mx">✕</button><div id="mbody"></div></div></div>
 <div class="print" id="print"></div>
-<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261219z2"></script><script src="../st.js?v=20261224b"></script><script src="../giao-bai.js?v=20261221a"></script>
+<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261225a"></script><script src="../luyen-tap/weeks.js?v=20261219a"></script><script src="../st.js?v=20261224b"></script><script src="../luyen-tap/lt.js?v=10"></script><script src="../giao-bai.js?v=20261221a"></script>
 <script>
-const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l]));
+const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),PATH=l=>l.url||l.id+'/';
 let S=ST.get('gv'),D=null,cur=localStorage.getItem('ivyst-gv-cls')||'',tab='hv';
 const SITE=ST.ROOT;
 function show(id){['login','noapi','app'].forEach(x=>$(x).hidden=x!==id)}
@@ -296,7 +305,7 @@ function render(){
  // giao bài
  renderAsg(hv,asg);
  const today=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
- $('bglist').innerHTML=L.map(l=>{const a=asg.find(x=>x.bai===l.id);const done=D.results.filter(r=>r.lop===cur&&r.bai===l.id).length;
+ $('bglist').innerHTML=L.filter(l=>!l.url).map(l=>{const a=asg.find(x=>x.bai===l.id);const done=D.results.filter(r=>r.lop===cur&&r.bai===l.id).length;
   return `<div class="lrow"><span class="ic">${l.ic}</span><div class="t"><b>${E(l.title)}</b><small>${E(l.skill)} · ${E(l.sub)}</small>${a?`<div class="st">✓ Đã giao${a.han?' · hạn '+fmt(a.han):''} · ${done}/${hv.length} em đã nộp</div>`:''}</div>
   <label class="small">Hạn nộp <input type="date" data-han="${l.id}" value="${a?E(a.han):today}"></label>
   <button class="btn sm" data-as="${l.id}">${a?'Cập nhật':'Giao bài'}</button>${a?`<button class="btn ghost sm" data-ua="${a.id}">Bỏ giao</button>`:''}
@@ -321,7 +330,7 @@ const khHtml=k=>k.ok?`<span class="pct g" style="cursor:default">✓ Đã kích 
 function khTong(hv,kh){const n=kh.filter(k=>k.ok).length,cu=D.vao_tu&&hv.some((h,i)=>!kh[i].ok&&String(h.ngay_tao)<D.vao_tu);
  return `<b>${n}/${hv.length} em đã kích hoạt tài khoản</b>`+(!D.vao_tu&&n<hv.length?'<br><span class="muted">“Chưa rõ”: em chưa nộp bài nào. Để biết em đã đăng nhập chưa, cô dán Code.gs mới vào Apps Script và triển khai phiên bản mới.</span>':cu?`<br><span class="muted">Web ghi nhận đăng nhập từ ${E(ngayVN(D.vao_tu))}. Em đã vào trước ngày đó mà chưa nộp bài sẽ chuyển sang “Đã kích hoạt” ở lần mở web tới.</span>`:'')}
 const SKN={vocab:'Vocabulary',grammar:'Grammar',nghe:'Listening',doc:'Reading',noi:'Speaking',viet:'Writing'};
-const skillOf=l=>{const m=/\/(\w+)$/.exec(l.id);if(m&&SKN[m[1]])return SKN[m[1]];if(/^nghe-/.test(l.id))return 'Listening';if(/^doc-/.test(l.id))return 'Reading';if(/^noi-/.test(l.id))return 'Speaking';if(/^viet-/.test(l.id))return 'Writing';return l.skill||'Khác'};
+const skillOf=l=>{const m=/\/([a-z]+)[\w-]*$/.exec(l.id);if(m&&SKN[m[1]])return SKN[m[1]];if(/^nghe-/.test(l.id))return 'Listening';if(/^doc-/.test(l.id))return 'Reading';if(/^noi-/.test(l.id))return 'Speaking';if(/^viet-/.test(l.id))return 'Writing';return l.skill||'Khác'};
 const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null;
 const bar=(p,cls)=>`<div class="pbar"><i class="${cls||''}" style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
 const rank=p=>p==null?'<span class="muted">–</span>':p>=80?'<span class="pct g">Tốt</span>':p>=50?'<span class="pct y">Khá</span>':'<span class="pct r">Cần cố gắng</span>';
@@ -357,7 +366,7 @@ function renderTl(){const q=($('tlq').value||'').trim().toLowerCase().normalize(
  const groups=[...new Set(list.map(l=>l.skill))];
  $('tllist').innerHTML=!list.length?'<div class="card"><p class="muted">Không thấy bài nào.</p></div>':groups.map((g,i)=>{const ls=list.filter(l=>l.skill===g);
   return `<details class="card flush tlg" ${q||i<4?'open':''}><summary><b>${E(g)}</b> <span class="muted small">· ${ls.length} bài</span></summary>${ls.map(l=>`<div class="lrow"><span class="ic">${l.ic||'📄'}</span><div class="t"><b>${E(l.title)}</b><small>${E(l.sub||'')}</small></div>
-   <a class="btn sm" href="${SITE}${E(l.id)}/" target="_blank" rel="noopener">👀 Xem như học viên</a><a class="btn ghost sm" href="${SITE}${E(l.id)}/#ivy-gv-check" target="_blank" rel="noopener">🔑 Đáp án</a></div>`).join('')}</details>`}).join('');}
+   <a class="btn sm" href="${SITE}${E(PATH(l))}" target="_blank" rel="noopener">👀 Xem như học viên</a><a class="btn ghost sm" href="${SITE}${E(PATH(l))}#ivy-gv-check" target="_blank" rel="noopener">🔑 Đáp án</a></div>`).join('')}</details>`}).join('');}
 $('tlq').oninput=renderTl;
 $('tlreset').onclick=()=>{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/-gv($|-)/.test(k)&&k!=='ivyst-gv-cls')ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));$('tlreset').textContent=`✓ Đã xoá ${ks.length} bài làm thử`;setTimeout(()=>$('tlreset').textContent='🔄 Xoá bài làm thử',2500)};
 function renderGv(){const T=D.teachers||[];
@@ -466,7 +475,7 @@ const nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 function tfKho(){const q=nm($('tfkq').value.trim());const ls=L.filter(l=>!q||nm(l.skill+' '+l.title+' '+l.sub+' '+l.id).includes(q)).slice(0,80);
  $('tfkl').innerHTML=ls.length?ls.map(l=>`<button type="button" data-kp="${E(l.id)}"><span>${l.ic||'📄'}</span><span><b>${E(l.title)}</b><small>${E(l.skill)}${l.sub?' · '+E(l.sub):''}</small></span></button>`).join(''):'<p class="muted small" style="padding:8px 12px;margin:0">Không thấy bài.</p>'}
 function tfChip(){const l=LB[TF.bai];$('tfchip').innerHTML=l?`<span class="chip">Bài trên web: ${E(l.title)} <button type="button" id="tfkx" title="Bỏ chọn">✕</button></span>`:'';
- $('tflink').disabled=!!l;if(l)$('tflink').value=SITE+l.id+'/';
+ $('tflink').disabled=!!l;if(l)$('tflink').value=SITE+PATH(l);
  if($('tfkx'))$('tfkx').onclick=()=>{TF.bai='';$('tflink').value='';tfChip()}}
 function tfThumbs(){$('tfth').innerHTML=TF.imgs.map((m,i)=>`<span><img src="${m.url||GB.thumb(m.id,300)}" alt=""><button type="button" data-ri="${i}" title="Bỏ ảnh">✕</button></span>`).join('')}
 async function tfSave(){const b=$('tfsave'),er=$('tferr');er.textContent='';
@@ -480,6 +489,51 @@ async function tfSave(){const b=$('tfsave'),er=$('tferr');er.textContent='';
   await call('saveTask',{id:TF.id,lop:cur,bai:TF.bai,ten,link:TF.bai?'':$('tflink').value.trim(),huong_dan:$('tfhd').value,nop,anh_hd:ids,ngay,gio,han});
   $('mod').hidden=true;SUBS={};await load()}
  catch(x){er.textContent=/Không có thao tác/.test(x.message)?'Máy chủ chưa có bản mới: cô dán Code.gs mới vào Apps Script, chạy setup rồi triển khai phiên bản mới (xem server/HUONG-DAN.md).':x.message;b.disabled=false;b.textContent=TF.id?'Lưu thay đổi':'Giao cho cả lớp'}}
+/* ===== Giao từng phần theo tuần: Tuần → Kỹ năng → Phần, chọn nhiều phần rồi giao một lượt (mỗi phần là 1 bài giao) ===== */
+let PF=null;
+const PFW=(window.LT_WEEKS||[]).filter(w=>w.ready&&!w.review);
+const pfAsg=id=>D.asg.find(a=>a.lop===cur&&a.bai===id);
+/* phần chính của kỹ năng, và bài luyện thêm / đề cuối khóa (plus) */
+function pfParts(n,k){const main=[],plus=[];
+ LT.parts(n,k).forEach(x=>{if(!x.list)return main.push({id:x.aid||x.id,ic:x.ic,t:x.t,c:x.c,p:x.p});
+  x.list.forEach(y=>LB[y.id]?plus.push({id:y.id,ic:y.ic,t:y.t}):L.filter(l=>l.id.startsWith(y.id+'/')).forEach(l=>plus.push({id:l.id,ic:l.ic,t:l.title})))});
+ return{main,plus}}
+function partForm(){const w=+localStorage.getItem('ivyst-gv-wk');
+ PF={lop:cur,n:PFW.some(x=>x.n===w)?w:PFW[0].n,k:'nen',sel:new Set()};
+ modal(`<div class="tf pf"><div class="tf-h"><h2>Giao từng phần theo tuần</h2></div><p class="muted" style="margin:0">Chọn tuần, chọn kỹ năng, rồi bấm những phần cô muốn giao. Có thể chọn phần ở nhiều kỹ năng, nhiều tuần.</p>
+ <div id="pfb"></div><div class="pfs" id="pfs" aria-live="polite"></div>
+ <div class="g2"><label>Hạn nộp <span class="opt">(bỏ trống = không có hạn)</span><input type="date" id="pfhan" value="${GB.localDate(7)}"></label></div>
+ <div class="row gap" style="margin-top:14px"><button class="btn lg" id="pfsave"></button><span class="err" id="pferr"></span></div></div>`,true);
+ pfDraw();$('pfsave').onclick=pfSave}
+function pfDraw(){const w=PFW.find(x=>x.n===PF.n),{main,plus}=pfParts(PF.n,PF.k),free=main.filter(x=>!pfAsg(x.id));
+ const n=k=>{const g=pfParts(PF.n,k);return[...g.main,...g.plus].filter(x=>PF.sel.has(x.id)).length};
+ const ch=x=>{const a=pfAsg(x.id),on=PF.sel.has(x.id);return`<button type="button" class="fchip${on?' on':''}" data-pfp="${E(x.id)}" aria-pressed="${on}"${a?' disabled':''}><span aria-hidden="true">${x.ic}</span> <b>${E(x.t)}</b>${a?`<small class="st">Đã giao${a.han?' · hạn '+fmt(a.han):''}</small>`:x.c?`<small>${E(x.c)}</small>`:''}</button>`};
+ $('pfb').innerHTML=`<div class="flow"><div class="frow wks" role="group" aria-label="Tuần"><span class="flab">Tuần</span>${PFW.map(x=>`<button type="button" class="fchip${x.n===PF.n?' on':''}" data-pfw="${x.n}" title="${E(x.topic)}" aria-label="Tuần ${x.n}: ${E(x.topic)}"${x.n===PF.n?' aria-current="true"':''}><b>${x.n}</b></button>`).join('')}</div>
+ <p style="margin:10px 0 12px"><b>${w.ic} Tuần ${w.n} · ${E(w.topic)}</b></p>
+ <div class="frow" role="group" aria-label="Kỹ năng"><span class="flab">Kỹ năng</span>${Object.keys(LT.FL).map(k=>`<button type="button" class="fchip${k===PF.k?' on':''}" data-pfk="${k}"${k===PF.k?' aria-current="true"':''}><span aria-hidden="true">${LT.FL[k].ic}</span> <b>${E(LT.FL[k].t)}</b>${n(k)?`<small>${n(k)} đã chọn</small>`:''}</button>`).join('')}</div>
+ <div class="fbox" role="group" aria-label="Phần"><span class="flab">Phần</span>${main.map(ch).join('')}${free.length>1?`<button type="button" class="link small" data-pfall="1">${free.every(x=>PF.sel.has(x.id))?'Bỏ chọn cả kỹ năng':'Chọn cả kỹ năng'}</button>`:''}${plus.length?`<div class="plus"><span class="flab">Luyện thêm và đề cuối khóa</span>${plus.map(ch).join('')}</div>`:''}</div></div>`;
+ /* Post- chỉ mở sau khi học viên nộp bài chính */
+ const has=id=>PF.sel.has(id)||pfAsg(id),lack=[...PF.sel].filter(id=>/-post$/.test(id)&&!has(id.replace('-post','')));
+ $('pfs').innerHTML=(PF.sel.size?`<p class="lbl" style="margin-top:0">Sẽ giao ${PF.sel.size} phần</p>`+[...PF.sel].map(id=>`<span class="chip">${E(LB[id].title)} <button type="button" data-pfx="${E(id)}" aria-label="Bỏ ${E(LB[id].title)}">✕</button></span>`).join(''):'')
+  +(lack.length?`<p class="small" style="margin:4px 0 0;color:#8a5a00">${lack.map(id=>E(LB[id].title)).join(', ')} chỉ mở khi em đã nộp bài chính (${lack.map(id=>E(LB[id.replace('-post','')].title)).join(', ')}). Cô nên giao kèm.</p>`:'');
+ $('pfsave').textContent=PF.sel.size?`Giao ${PF.sel.size} phần cho cả lớp`:'Giao cho cả lớp';$('pfsave').disabled=!PF.sel.size}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!PF||PF.busy)return;const d=b.dataset;let q;
+ if(d.pfw){PF.n=+d.pfw;localStorage.setItem('ivyst-gv-wk',PF.n);q=`[data-pfw="${d.pfw}"]`}
+ else if(d.pfk){PF.k=d.pfk;q=`[data-pfk="${d.pfk}"]`}
+ else if(d.pfp){PF.sel.has(d.pfp)?PF.sel.delete(d.pfp):PF.sel.add(d.pfp);q=`[data-pfp="${d.pfp}"]`}
+ else if(d.pfx)PF.sel.delete(d.pfx);
+ else if(d.pfall){const f=pfParts(PF.n,PF.k).main.filter(x=>!pfAsg(x.id)),all=f.every(x=>PF.sel.has(x.id));f.forEach(x=>all?PF.sel.delete(x.id):PF.sel.add(x.id));q='[data-pfall]'}
+ else return;
+ pfDraw();if(q&&$('pfb').querySelector(q))$('pfb').querySelector(q).focus()});
+async function pfSave(){const P=PF,b=$('pfsave'),er=$('pferr'),han=$('pfhan').value,ids=[...P.sel];er.textContent='';
+ if(han&&han<GB.localDate())return er.textContent='Hạn nộp đang ở trước hôm nay.';
+ P.busy=true;b.disabled=true;$('pfb').inert=$('pfs').inert=true;let err='',i=0;
+ try{for(;i<ids.length;i++){b.textContent=`Đang giao ${i+1}/${ids.length}…`;await call('assign',{lop:P.lop,bai:ids[i],han});P.sel.delete(ids[i])}}catch(x){err=x.message}
+ try{await load()}catch(x){err=err||x.message}
+ P.busy=false;if(PF!==P||!$('pfb')||!b.isConnected)return;
+ $('pfb').inert=$('pfs').inert=false;
+ if(!err){$('mod').hidden=true;PF=null;return}
+ pfDraw();er.textContent=(i?`Đã giao ${i}/${ids.length} phần. `:'')+err+' Cô bấm lại để giao phần còn lại.'}
 /* ===== Xem và chấm bài nộp ===== */
 async function subsModal(id,only){const a=D.asg.find(x=>x.id===id);if(!a)return;const t=TI(a),hv=D.students.filter(h=>h.lop===a.lop);
  modal(`<h2 style="margin:0 30px 2px 0;font-size:22px">${E(t.title)}</h2><p class="muted small" style="margin:0 0 10px">Giao ${GB.dt(a.ngay_giao)}${a.han?' · Hạn '+fmt(a.han):''}</p><div id="subs"><p class="muted">Đang tải bài nộp…</p></div>`,true);
@@ -494,6 +548,7 @@ async function subsModal(id,only){const a=D.asg.find(x=>x.id===id);if(!a)return;
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  try{
  if(b.id==='newtask')taskForm();
+ else if(b.id==='newpart')partForm();
  else if(d.ed)taskForm(D.asg.find(x=>x.id===d.ed));
  else if(d.sv){const[id,h]=d.sv.split('|');subsModal(id,h)}
  else if(d.nk){const on=!TF.nop.has(d.nk);on?TF.nop.add(d.nk):TF.nop.delete(d.nk);b.setAttribute('aria-pressed',on)}

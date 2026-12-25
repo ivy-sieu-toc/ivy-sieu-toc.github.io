@@ -71,6 +71,9 @@ Bật (làm 1 lần sau khi dán `Code.gs` mới):
 
 Có `GEMINI_KEY` thì mỗi câu ở bài Nói theo tuần được AI nghe lại: ghi bản chữ, sửa ngữ pháp + phát âm, chấm 4 tiêu chí, viết bản nâng cấp. Chưa có thì web dùng chữ trình duyệt nghe được (Chrome/Edge máy tính) và ước tính điểm.
 
+## Giao từng phần theo tuần
+Trang Giáo viên → tab **Giao bài** → **☑ Giao từng phần theo tuần**: chọn tuần, kỹ năng, bấm các phần muốn giao (Từ vựng, Pre-, bài chính, Post-, Vocabulary Test, đề cuối khóa…), chọn hạn nộp rồi giao một lượt. Dùng được với `Code.gs` đang chạy, không cần triển khai lại.
+
 ## Giao bài mới (bài tự soạn: ảnh, video, ghi âm, bài viết)
 Trang Giáo viên → tab **📌 Giao bài** → **＋ Giao bài mới**: tên bài, link (không bắt buộc), hướng dẫn (link bấm được), cách nộp (Ảnh bài làm · Video · Ghi âm · Viết câu trả lời · Làm trên web), ảnh hướng dẫn (tối đa 10), ngày giờ giao (bỏ trống giờ = giao ngay; chọn giờ sau thì bài tự hiện đúng giờ), hạn nộp. Nút **Chọn từ kho bài tập Siêu tốc** gắn một bài có sẵn trên web (điểm tự chấm).
 Học viên mở bài ở trang chủ → đọc hướng dẫn → nộp. Cô bấm **Xem bài nộp** để xem ảnh, video, nghe ghi âm, đọc bài viết, cho điểm /10 và nhận xét; học viên thấy điểm và nhận xét khi mở lại bài. Điểm vào **Bảng điểm** và **Báo cáo**.

@@ -22,8 +22,8 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 ## Luồng học Tuần → Kỹ năng → Phần (`luyen-ky-nang/`)
 - Trang chủ (tab Luyện tập theo tuần), trang tuần và đầu mỗi trang bài dùng chung bộ chọn trong `luyen-tap/lt.js` (`parts()`, `picker()`, `flowNav()`), CSS ở `luyen-tap/flow.css`.
 - Thứ tự: Từ vựng → Pre- (Speaking: Shadowing) → bài chính (`tuan-XX/nghe`…, mã bài không đổi) → Post- → Vocabulary Test → đề cuối khóa.
-- Phần luyện kỹ mở ở `luyen-ky-nang/?t=<tuần>&k=nghe|doc|noi|viet&p=tu|pre|shadow|post|test`: chấm tại chỗ, làm lại nhiều lần, chỉ lưu trên máy học viên (`ivyst-kn-<id>`), không gửi vào Bảng điểm. Post- chỉ mở sau khi nộp bài chính.
-- Nội dung nằm ở `tuan-XX/kn.js`, tạo tự động từ `tuan-XX/data.js` + từ bổ sung `luyen-tap/kn-src.js`: sửa xong chạy `node luyen-tap/build-kn.js` (cập nhật luôn khối `KN_PLAN` trong `lt.js`). Audio `tuan-XX/kn/`: `luyen-tap/kn-audio.py`.
+- Phần luyện kỹ mở ở `luyen-ky-nang/?t=<tuần>&k=nghe|doc|noi|viet&p=tu|pre|shadow|post|test`: chấm tại chỗ, làm lại nhiều lần, lưu trên máy học viên (`ivyst-kn-<id>`). Cô giao riêng phần nào (mã `tuan-XX/<kỹ năng>-<phần>`, vd `tuan-06/viet-pre`) thì phần đó gửi điểm cao nhất vào Bảng điểm; phần tự luyện không gửi. Post- chỉ mở sau khi nộp bài chính.
+- Nội dung nằm ở `tuan-XX/kn.js`, tạo tự động từ `tuan-XX/data.js` + từ bổ sung `luyen-tap/kn-src.js`: sửa xong chạy `node luyen-tap/build-kn.js` (cập nhật luôn khối `KN_PLAN` trong `lt.js` và khối "Phần luyện kỹ" trong `lessons.js`; bài có `url` thì mở theo `url` thay vì thư mục trùng mã). Audio `tuan-XX/kn/`: `luyen-tap/kn-audio.py`.
 
 ## Speaking Mock Test (`noi-work-study/`)
 - Đề + bài mẫu: `noi-work-study/data.js`; audio giám khảo `noi-work-study/a/` (Kokoro bf_emma). Luồng thi `app.js`, ước tính điểm khi chưa có AI `score.js`, mã hoá mp3 `lame.min.js` (lamejs 1.2.1).
