@@ -179,6 +179,12 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
     const items = []; let N = 0; const secs = S.sections || [];
     const knAsg = () => kn && window.ST && ((ST.get("asg") || {}).ids || []).includes(knId(W.n, kn.k, kn.p));
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+    /* bài viết cả bài (từ 150 từ): chặn dán, canh rời trang, chấm 4 tiêu chí IELTS (viet.js) */
+    const minW = (sec) => ((sec.checks || []).find((c) => c.wc) || {}).wc || 0;
+    const fi = kn ? -1 : secs.findIndex((x) => x.type === "essay" && minW(x) >= 150), full = fi < 0 ? null : secs[fi];
+    const vb = !full ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    if (vb) vb.catch(() => {});
+    let vguard = null;
 
     function build() {
     let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>
@@ -209,11 +215,11 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
     if (window.ST) { ST.guard(); ST.fillName("#name"); }
 
     function lock(res, report) {
-      document.body.classList.add("done");
+      document.body.classList.add("done"); if (vguard) vguard.refresh();
       m.querySelectorAll("input:not(.name),textarea,select").forEach((el) => el.disabled = true);
       m.querySelectorAll(".rec .b").forEach((b) => b.disabled = true);
       const pct = res.tong ? Math.round(100 * res.dung / res.tong) : 0;
-      document.getElementById("score").innerHTML = `<div class="big">${res.dung}<small> / ${res.tong}</small></div><p>${E(saved.name || "")} · ${pct}% · ${pct >= 80 ? "Rất tốt! 🎉" : pct >= 50 ? "Khá rồi, xem lại các câu sai nhé." : "Em xem lại đáp án và từ vựng rồi luyện lại nhé."}</p><div class="tally">${res.marks.map((x) => `<i class="${x ? "y" : "x"}"></i>`).join("")}</div>`;
+      document.getElementById("score").innerHTML = `<div class="big">${saved.ai ? "Band " + res.dung : `${res.dung}<small> / ${res.tong}</small>`}</div><p>${E(saved.name || "")} · ${saved.ai ? "" : pct + "% · "}${saved.ai ? "Chấm theo 4 tiêu chí IELTS Writing, xem nhận xét ở cuối bài viết." : pct >= 80 ? "Rất tốt! 🎉" : pct >= 50 ? "Khá rồi, xem lại các câu sai nhé." : "Em xem lại đáp án và từ vựng rồi luyện lại nhé."}</p><div class="tally">${res.marks.map((x) => `<i class="${x ? "y" : "x"}"></i>`).join("")}</div>`;
       document.getElementById("submit").disabled = true;
       document.getElementById("redo").hidden = false;
       document.getElementById("msg").textContent = report || kn ? "" : "Bài đã nộp.";
@@ -244,6 +250,32 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       if (q && Math.round(100 * g.dung / g.tong) <= +q.phan_tram) return say(`Điểm cao nhất đã gửi cô: ${q.dung}/${q.tong}.`);
       ST.report(aid, { dung: g.dung, tong: g.tong, chi_tiet: `${s.ho_ten} – Tuần ${W.n} ${SK[skill].en} · ${SK[skill].vi} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
     }
+    const detail = (dung, tong, lines) => `${saved.name} – ${W.exam ? W.exam.title : "Tuần " + W.n + " " + SK[skill].en} – ${dung}/${tong}\n` + lines.join("\n");
+    /* chấm cả bài bằng AI; send = gửi điểm band/9 cho cô (lần luyện thêm thì không gửi) */
+    async function gradeEssay(g, send, auto) {
+      if (!full) return;
+      try { await vb; } catch (e) { return; }
+      const box = m.querySelector("#s" + fi + "-e-ai"), essay = m.querySelector("#s" + fi + "-e").value, task = /\bgraph|chart\b/i.test(full.prompt) && /summarise/i.test(full.prompt) ? 1 : 2;
+      const log = saved.roi ? `<p class="vb-log">${E(VB.logText(saved.roi))}</p>` : "";
+      if (saved.ai) { box.innerHTML = `<div class="card">${VB.card(saved.ai, task)}${log}</div>`; return; }
+      if (!essay.trim()) return;
+      const ask = (t, b) => { box.innerHTML = `<div class="rule"><p style="margin:0 0 8px">${E(t)}</p><button class="btn" type="button">${E(b)}</button>${log}</div>`; box.querySelector("button").onclick = run; };
+      async function run() {
+        box.innerHTML = `<div class="rule">⏳ AI đang chấm bài theo 4 tiêu chí IELTS (khoảng 20–40 giây)…</div>`;
+        try {
+          const d = document.createElement("div"); d.innerHTML = full.prompt; d.querySelectorAll("svg").forEach((x) => x.remove());
+          const min = minW(full), words = (essay.match(/[A-Za-z0-9’']+/g) || []).length;
+          const ai = await VB.grade({ task, essay, words, prompt: d.textContent.replace(/\s+/g, " ").trim() + (min < 250 && task === 2 ? ` (Class exercise: the required minimum is ${min} words, NOT 250. Do not penalise length if the answer has at least ${min} words.)` : "") });
+          saved.ai = ai; const res = { dung: ai.overall, tong: 9, marks: g.marks };
+          if (send) { saved.res = res; save(); }
+          lock(res, true);
+          box.innerHTML = `<div class="card">${VB.card(ai, task)}${log}</div>`;
+          if (send && window.ST) ST.report(id, { dung: ai.overall, tong: 9, chi_tiet: detail(ai.overall, 9, g.lines) + "\n\n" + VB.text(ai, task) });
+        } catch (e) { ask("AI chưa chấm được: " + e.message, "Thử chấm lại"); }
+      }
+      if (!(await VB.ready())) { box.innerHTML = send ? `<div class="rule">✓ Bài đã gửi cô. Cô sẽ chấm và nhận xét.${log}</div>` : log; return; }
+      if (auto) run(); else ask("Bài này chưa được AI chấm.", "🤖 Chấm theo 4 tiêu chí IELTS");
+    }
     document.getElementById("submit").onclick = () => {
       if (kn) {
         const left = items.filter((it) => it.empty && it.empty()).length;
@@ -259,7 +291,8 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       saved.done = true; saved.res = { dung: g.dung, tong: g.tong, marks: g.marks }; save();
       lock(saved.res, true);
       document.getElementById("score").scrollIntoView({ behavior: "smooth" });
-      if (window.ST) ST.report(id, { dung: g.dung, tong: g.tong, chi_tiet: `${saved.name} – ${W.exam ? W.exam.title : "Tuần " + W.n + " " + SK[skill].en} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
+      if (window.ST) ST.report(id, { dung: g.dung, tong: g.tong, chi_tiet: detail(g.dung, g.tong, g.lines) });
+      gradeEssay(g, true, true);
     };
     document.getElementById("redo").onclick = () => {
       if (kn) { saved = { v: {}, lan: (saved.lan || 0) + 1 }; save(); scrollTo(0, 0); location.reload(); return; }
@@ -279,11 +312,11 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       };
       tick();
     }
-    if (saved.done) { const g = grade(); lock(saved.res, false); if (kn && knAsg()) sendKn(g); }
+    if (saved.done) { const g = grade(); lock(saved.res, false); if (kn && knAsg()) sendKn(g); gradeEssay(g, true, false); }
     else if (saved.redo) {
       const b = document.getElementById("submit");
       b.textContent = "✅ Chấm lại (luyện thêm)";
-      b.onclick = () => { const g = grade(); lock({ dung: g.dung, tong: g.tong, marks: g.marks }, false); document.getElementById("msg").textContent = "Lần luyện thêm – không gửi điểm cho cô."; };
+      b.onclick = () => { const g = grade(); lock({ dung: g.dung, tong: g.tong, marks: g.marks }, false); document.getElementById("msg").textContent = "Lần luyện thêm – không gửi điểm cho cô."; gradeEssay(g, false, true); };
     }
 
     }
@@ -385,7 +418,7 @@ ${it.model ? `<details class="model"><summary>Bài mẫu tham khảo (đọc sau
           items.push({ n, empty: () => !m.querySelector("#" + k).value.trim(), check() {
             let ok;
             if (c.wc) ok = wcount() >= c.wc; else if (c.use) ok = usedList().length >= c.use; else ok = !!(m.querySelector("#" + ck) || {}).checked;
-            return { ok, user: c.t, key: "", extra: ci === 0 ? `--- Bài viết (${wcount()} từ) ---\n${m.querySelector("#" + k).value}\n---` : "" };
+            return { ok, user: c.t, key: "", extra: ci === 0 ? `--- Bài viết (${wcount()} từ) ---\n${m.querySelector("#" + k).value}\n---${sec === full && saved.roi && window.VB ? "\n" + VB.logText(saved.roi) : ""}` : "" };
           }, mark(r) { const li = m.querySelector("#li-" + ck); if (li) li.style.color = r.ok ? "var(--ok)" : "var(--bad)"; } });
         });
         return `<div class="prompt">${sec.prompt}</div>
@@ -393,6 +426,7 @@ ${sec.outline ? `<details class="model" style="margin:0 0 10px"><summary>Dàn ý
 ${useful.length ? `<div class="rule used"><h3>Từ vựng/cấu trúc nên dùng (sáng lên khi em dùng)</h3><div class="phr" id="${k}-u">${useful.map((u) => `<span>${E(u)}</span>`).join("")}</div></div>` : ""}
 <textarea class="essay" id="${k}" data-k="${k}" placeholder="Viết bài ở đây…" spellcheck="true"></textarea>
 <div class="wc" id="${k}-wc"></div>
+${sec === full ? `<div id="${k}-ai"></div>` : ""}
 <h3 style="font-size:16px;margin:10px 0 0">Tự kiểm tra trước khi nộp</h3>
 <ul class="chk">${checks.map((c, ci) => { const ck = k + "-c" + ci; return c.wc || c.use ? `<li class="auto" id="li-${ck}">${E(c.t)} <span class="msg">(tự chấm)</span></li>` : `<li id="li-${ck}"><input type="checkbox" id="${ck}" data-k="${ck}"><label for="${ck}">${E(c.t)}</label></li>`; }).join("")}</ul>
 ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-lock">Bài mẫu</summary><div class="mdl">${sec.model.split("\n").map((p) => `<p style="margin:0 0 8px">${E(p)}</p>`).join("")}</div></details>` : ""}`;
@@ -415,6 +449,7 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
           m.querySelectorAll("#" + k + "-u span").forEach((s, i) => s.classList.toggle("y", usedWord(t, sec.useful[i])));
         };
         ta.addEventListener("input", up); setTimeout(up, 0);
+        if (sec === full) vb.then(() => { vguard = VB.guard({ ta, on: () => !document.body.classList.contains("done"), log: () => (saved.roi = saved.roi || { n: 0, t: 0, out: 0 }), save }); }, () => {});
       });
     }
     build();

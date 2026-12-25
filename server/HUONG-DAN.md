@@ -50,7 +50,7 @@ Cần `Code.gs` bản mới nhất (xem mục dưới, không cần chạy lại
 Khi `Code.gs` có bản mới: dán lại vào Apps Script → Lưu → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai**. URL giữ nguyên.
 
 ## Bật chấm Speaking bằng AI (bài Speaking Mock Test)
-_Cùng khoá này dùng để chấm bài **Đề Writing cuối khóa** (`de-viet/`): chỉ cần dán `Code.gs` bản mới nhất và triển khai phiên bản mới (bước 2 và 4)._
+_Cùng khoá này dùng để chấm bài **Đề Writing cuối khóa** (`de-viet/`) và bài **Viết theo tuần** từ 150 từ: chỉ cần dán `Code.gs` bản mới nhất và triển khai phiên bản mới (bước 2 và 4)._
 Chưa bật thì bài vẫn chạy, nhưng điểm chỉ là ước tính tự động. Bật để AI nghe giọng học viên và chấm 4 tiêu chí theo band descriptors (miễn phí trong hạn mức của Google).
 1. Vào <https://aistudio.google.com/apikey> bằng Gmail của trung tâm → **Create API key** → copy khoá.
 2. Apps Script: dán lại `Code.gs` bản mới nhất (như mục "Sửa mã máy chủ về sau") và **Lưu**.
