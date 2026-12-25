@@ -774,7 +774,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -830,6 +830,75 @@ window.LT_KN = {
       {
        "q": "burgers & pizza ↑ significantly, fried chicken ↓; fried chicken most popular at first, pizza at the end.",
        "a": "Overview"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "line graph / illustrate / amount / fast food / eat / per person / per week",
+       "vi": "Biểu đồ đường minh hoạ lượng đồ ăn nhanh mỗi người ăn mỗi tuần.",
+       "a": [
+        "The line graph illustrates the amount of fast food eaten per person per week.",
+        "The line graph illustrates the amount of fast food which was eaten per person per week.",
+        "The line graph illustrates the amount of fast food that was eaten per person per week."
+       ]
+      },
+      {
+       "cue": "overall / consumption / pizza / increase / significantly / over / period",
+       "vi": "Nhìn chung, lượng pizza tiêu thụ tăng đáng kể trong giai đoạn này.",
+       "a": [
+        "Overall, the consumption of pizza increased significantly over the period.",
+        "Overall, consumption of pizza increased significantly over the period."
+       ]
+      },
+      {
+       "cue": "in 1980 / people / eat / far more / fried chicken / pizza",
+       "vi": "Năm 1980, mọi người ăn nhiều gà rán hơn pizza rất nhiều.",
+       "a": [
+        "In 1980, people ate far more fried chicken than pizza."
+       ]
+      },
+      {
+       "cue": "amount / fried chicken / fall / steadily / over / next forty years",
+       "vi": "Lượng gà rán giảm đều trong bốn mươi năm tiếp theo.",
+       "a": [
+        "The amount of fried chicken fell steadily over the next forty years."
+       ]
+      },
+      {
+       "cue": "by 2020 / this figure / halve / 150 grams",
+       "vi": "Đến năm 2020, con số này đã giảm một nửa còn 150 gam.",
+       "a": [
+        "By 2020, this figure had halved to 150 grams.",
+        "By 2020, this figure halved to 150 grams."
+       ]
+      },
+      {
+       "cue": "by contrast / burger consumption / rise / from / 80 grams / 230 grams",
+       "vi": "Ngược lại, lượng burger tiêu thụ tăng từ 80 gam lên 230 gam.",
+       "a": [
+        "By contrast, burger consumption rose from 80 grams to 230 grams.",
+        "By contrast, the burger consumption rose from 80 grams to 230 grams."
+       ]
+      },
+      {
+       "cue": "pizza / overtake / fried chicken / between / 2000 / 2010",
+       "vi": "Pizza vượt gà rán trong khoảng từ năm 2000 đến 2010.",
+       "a": [
+        "Pizza overtook fried chicken between 2000 and 2010."
+       ]
+      },
+      {
+       "cue": "pizza / be / most popular / three fast foods / in 2020",
+       "vi": "Pizza là món phổ biến nhất trong ba loại đồ ăn nhanh vào năm 2020.",
+       "a": [
+        "Pizza was the most popular of the three fast foods in 2020.",
+        "Pizza was the most popular among the three fast foods in 2020."
+       ]
       }
      ]
     }

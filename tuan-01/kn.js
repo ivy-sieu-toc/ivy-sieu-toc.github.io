@@ -761,7 +761,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -790,6 +790,80 @@ window.LT_KN = {
       "I [[unwind]] by reading a book.",
       "Swimming helps me [[keep fit and healthy]].",
       "During my [[leisure time]], I watch movies."
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "my typical day / be / busy / but / well-organized",
+       "vi": "Một ngày bình thường của tôi bận rộn nhưng được sắp xếp hợp lý.",
+       "a": [
+        "My typical day is busy but well-organized.",
+        "My typical day is busy but well organized.",
+        "My typical day is busy but it is well-organized."
+       ]
+      },
+      {
+       "cue": "I / follow / same routine / every weekday",
+       "vi": "Tôi theo cùng một lịch sinh hoạt vào mọi ngày trong tuần.",
+       "a": [
+        "I follow the same routine every weekday."
+       ]
+      },
+      {
+       "cue": "my mother / always / get dressed / before / she / make / breakfast",
+       "vi": "Mẹ tôi luôn thay đồ trước khi làm bữa sáng.",
+       "a": [
+        "My mother always gets dressed before she makes breakfast.",
+        "My mother always gets dressed before she makes the breakfast."
+       ]
+      },
+      {
+       "cue": "this month / I / learn / how / cook / simple dishes",
+       "vi": "Tháng này tôi đang học cách nấu những món đơn giản.",
+       "a": [
+        "This month, I am learning how to cook simple dishes.",
+        "This month I'm learning how to cook simple dishes."
+       ]
+      },
+      {
+       "cue": "I / play / badminton / since / I / be / ten",
+       "vi": "Tôi chơi cầu lông từ khi lên mười (đến giờ vẫn chơi).",
+       "a": [
+        "I have played badminton since I was ten.",
+        "I've played badminton since I was ten.",
+        "I have been playing badminton since I was ten.",
+        "I've been playing badminton since I was ten."
+       ]
+      },
+      {
+       "cue": "listen / music / help / me / unwind / after school",
+       "vi": "Nghe nhạc giúp tôi thư giãn sau giờ học.",
+       "a": [
+        "Listening to music helps me unwind after school.",
+        "Listening to music helps me to unwind after school."
+       ]
+      },
+      {
+       "cue": "weekends / I / spend / quality time / with / my grandparents",
+       "vi": "Vào cuối tuần, tôi dành thời gian ý nghĩa bên ông bà.",
+       "a": [
+        "At weekends, I spend quality time with my grandparents.",
+        "At the weekends, I spend quality time with my grandparents.",
+        "On weekends, I spend quality time with my grandparents.",
+        "On the weekends, I spend quality time with my grandparents."
+       ]
+      },
+      {
+       "cue": "overall / my routine / give / me / great sense / satisfaction",
+       "vi": "Nhìn chung, lịch sinh hoạt này đem lại cho tôi cảm giác rất hài lòng.",
+       "a": [
+        "Overall, my routine gives me a great sense of satisfaction."
+       ]
+      }
      ]
     }
    ]

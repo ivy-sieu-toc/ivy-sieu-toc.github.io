@@ -751,7 +751,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -780,6 +780,77 @@ window.LT_KN = {
       "Different roles help you develop [[workplace skills]].",
       "One member [[conducts research]] for the group.",
       "We have a [[group project]] in our science class."
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "I / strongly / agree / teamwork / bring / many benefits",
+       "vi": "Tôi rất đồng ý rằng làm việc nhóm mang lại nhiều lợi ích.",
+       "a": [
+        "I strongly agree that teamwork brings many benefits.",
+        "I strongly agree teamwork brings many benefits.",
+        "I strongly agree that teamwork can bring many benefits."
+       ]
+      },
+      {
+       "cue": "group projects / allow / students / share / ideas",
+       "vi": "Dự án nhóm cho phép học sinh chia sẻ ý tưởng.",
+       "a": [
+        "Group projects allow students to share ideas.",
+        "Group projects allow students to share their ideas."
+       ]
+      },
+      {
+       "cue": "students / can / develop / communication skills / by / listen / others",
+       "vi": "Học sinh có thể phát triển kỹ năng giao tiếp bằng cách lắng nghe người khác.",
+       "a": [
+        "Students can develop communication skills by listening to others.",
+        "Students can develop their communication skills by listening to others."
+       ]
+      },
+      {
+       "cue": "in / workplace / employees / must / collaborate / their colleagues",
+       "vi": "Ở nơi làm việc, nhân viên phải hợp tác với đồng nghiệp.",
+       "a": [
+        "In the workplace, employees must collaborate with their colleagues."
+       ]
+      },
+      {
+       "cue": "if / workload / be / share / big projects / can / be / finish / faster",
+       "vi": "Nếu khối lượng công việc được chia sẻ, các dự án lớn có thể hoàn thành nhanh hơn.",
+       "a": [
+        "If the workload is shared, big projects can be finished faster.",
+        "If workload is shared, big projects can be finished faster."
+       ]
+      },
+      {
+       "cue": "admittedly / one person / might / dominate / group",
+       "vi": "Phải thừa nhận rằng một người có thể lấn át cả nhóm.",
+       "a": [
+        "Admittedly, one person might dominate the group.",
+        "Admittedly, one person might dominate a group."
+       ]
+      },
+      {
+       "cue": "this problem / can / be / avoid / if / team / set / clear rules",
+       "vi": "Vấn đề này có thể tránh được nếu nhóm đặt ra quy tắc rõ ràng.",
+       "a": [
+        "This problem can be avoided if the team sets clear rules.",
+        "This problem can be avoided if a team sets clear rules.",
+        "This problem can be avoided if the team sets the clear rules."
+       ]
+      },
+      {
+       "cue": "in conclusion / schools / should / give / students / more opportunities / work / teams",
+       "vi": "Tóm lại, trường học nên cho học sinh nhiều cơ hội làm việc nhóm hơn.",
+       "a": [
+        "In conclusion, schools should give students more opportunities to work in teams."
+       ]
+      }
      ]
     }
    ]

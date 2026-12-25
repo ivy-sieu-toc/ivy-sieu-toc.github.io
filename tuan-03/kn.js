@@ -860,7 +860,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -925,6 +925,81 @@ window.LT_KN = {
       {
        "q": "raise public awareness, avoid products from endangered animals, support zoos' breeding programmes",
        "a": "Body 2"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "many animal species / become / extinct / because / human activities",
+       "vi": "Nhiều loài động vật đang tuyệt chủng vì hoạt động của con người.",
+       "a": [
+        "Many animal species are becoming extinct because of human activities."
+       ]
+      },
+      {
+       "cue": "this essay / discuss / main causes / and / suggest / some solutions",
+       "vi": "Bài viết này sẽ bàn về các nguyên nhân chính và đề xuất vài giải pháp.",
+       "a": [
+        "This essay will discuss the main causes and suggest some solutions.",
+        "This essay will discuss the main causes and will suggest some solutions.",
+        "This essay discusses the main causes and suggests some solutions."
+       ]
+      },
+      {
+       "cue": "deforestation / destroy / habitats / many wild animals",
+       "vi": "Nạn phá rừng đã phá huỷ môi trường sống của nhiều động vật hoang dã.",
+       "a": [
+        "Deforestation has destroyed the habitats of many wild animals.",
+        "Deforestation has destroyed habitats of many wild animals."
+       ]
+      },
+      {
+       "cue": "as a result / number / tigers / decline / at / alarming rate / since 1990",
+       "vi": "Kết quả là số lượng hổ đã giảm ở mức báo động từ năm 1990.",
+       "a": [
+        "As a result, the number of tigers has declined at an alarming rate since 1990.",
+        "As a result, the number of tigers has been declining at an alarming rate since 1990."
+       ]
+      },
+      {
+       "cue": "elephants / be / kill / due / high demand / ivory",
+       "vi": "Voi bị giết do nhu cầu ngà voi cao.",
+       "a": [
+        "Elephants are killed due to the high demand for ivory.",
+        "Elephants are being killed due to the high demand for ivory.",
+        "Elephants are killed due to a high demand for ivory.",
+        "Elephants are killed due to high demand for ivory."
+       ]
+      },
+      {
+       "cue": "governments / should / set up / more protected areas",
+       "vi": "Chính phủ nên lập thêm nhiều khu bảo tồn.",
+       "a": [
+        "Governments should set up more protected areas.",
+        "The governments should set up more protected areas."
+       ]
+      },
+      {
+       "cue": "schools / should / raise / awareness / endangered species",
+       "vi": "Trường học nên nâng cao nhận thức về các loài có nguy cơ tuyệt chủng.",
+       "a": [
+        "Schools should raise awareness of endangered species.",
+        "Schools should raise awareness about endangered species.",
+        "Schools should raise the awareness of endangered species.",
+        "Schools should raise awareness of the endangered species."
+       ]
+      },
+      {
+       "cue": "if / we / not / act / now / more species / disappear",
+       "vi": "Nếu chúng ta không hành động ngay, nhiều loài nữa sẽ biến mất.",
+       "a": [
+        "If we do not act now, more species will disappear.",
+        "If we don't act now, more species will disappear."
+       ]
       }
      ]
     }

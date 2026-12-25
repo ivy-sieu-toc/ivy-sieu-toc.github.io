@@ -782,7 +782,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -842,6 +842,77 @@ window.LT_KN = {
       {
        "q": "parents should cook healthy meals, limit fast food, set an example",
        "a": "Solutions"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "children / today / be / less / fit / children / in / past",
+       "vi": "Trẻ em ngày nay kém khoẻ mạnh hơn trẻ em ngày xưa.",
+       "a": [
+        "Children today are less fit than children in the past."
+       ]
+      },
+      {
+       "cue": "first cause / be / unhealthy diet",
+       "vi": "Nguyên nhân đầu tiên là chế độ ăn không lành mạnh.",
+       "a": [
+        "The first cause is an unhealthy diet.",
+        "The first cause is unhealthy diet.",
+        "The first cause is the unhealthy diet."
+       ]
+      },
+      {
+       "cue": "many children / eat / fast food / instead / home-cooked meals",
+       "vi": "Nhiều trẻ em ăn đồ ăn nhanh thay vì bữa ăn nấu ở nhà.",
+       "a": [
+        "Many children eat fast food instead of home-cooked meals."
+       ]
+      },
+      {
+       "cue": "another reason / be / lack / physical activity",
+       "vi": "Một lý do khác là thiếu vận động.",
+       "a": [
+        "Another reason is a lack of physical activity.",
+        "Another reason is the lack of physical activity.",
+        "Another reason is lack of physical activity."
+       ]
+      },
+      {
+       "cue": "if / children / eat / too much / junk food / they / may / have / weight issues",
+       "vi": "Nếu ăn quá nhiều đồ ăn vặt, trẻ có thể gặp vấn đề về cân nặng.",
+       "a": [
+        "If children eat too much junk food, they may have weight issues."
+       ]
+      },
+      {
+       "cue": "parents / should / limit / screen time / and / encourage / outdoor play",
+       "vi": "Cha mẹ nên giới hạn thời gian dùng màn hình và khuyến khích chơi ngoài trời.",
+       "a": [
+        "Parents should limit screen time and encourage outdoor play.",
+        "Parents should limit the screen time and encourage outdoor play."
+       ]
+      },
+      {
+       "cue": "if / schools / offer / more sports clubs / students / be / more motivated / stay / active",
+       "vi": "Nếu trường học mở thêm câu lạc bộ thể thao, học sinh sẽ có động lực vận động hơn.",
+       "a": [
+        "If schools offer more sports clubs, students will be more motivated to stay active.",
+        "If schools offered more sports clubs, students would be more motivated to stay active.",
+        "If the schools offer more sports clubs, students will be more motivated to stay active."
+       ]
+      },
+      {
+       "cue": "in conclusion / regular exercise / and / healthy diet / can / solve / this problem",
+       "vi": "Tóm lại, tập thể dục thường xuyên và ăn uống lành mạnh có thể giải quyết vấn đề này.",
+       "a": [
+        "In conclusion, regular exercise and a healthy diet can solve this problem.",
+        "In conclusion, regular exercise and healthy diet can solve this problem."
+       ]
       }
      ]
     }

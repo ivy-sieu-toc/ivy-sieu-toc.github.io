@@ -806,7 +806,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -862,6 +862,82 @@ window.LT_KN = {
       {
        "q": "personal benefits – cheaper (no fuel, parking), healthier (walking to stops: study → lost 3 kg in 6 months), part of the community",
        "a": "Body"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "I / completely / agree / people / should / use / public transport",
+       "vi": "Tôi hoàn toàn đồng ý rằng mọi người nên dùng phương tiện công cộng.",
+       "a": [
+        "I completely agree that people should use public transport.",
+        "I completely agree people should use public transport."
+       ]
+      },
+      {
+       "cue": "main reason / be / public transport / reduce / traffic congestion",
+       "vi": "Lý do chính là phương tiện công cộng làm giảm ùn tắc giao thông.",
+       "a": [
+        "The main reason is that public transport reduces traffic congestion.",
+        "The main reason is that public transport can reduce traffic congestion.",
+        "The main reason is public transport reduces traffic congestion."
+       ]
+      },
+      {
+       "cue": "fewer vehicles / road / mean / cleaner air",
+       "vi": "Ít xe cộ trên đường hơn đồng nghĩa với không khí sạch hơn.",
+       "a": [
+        "Fewer vehicles on the road mean cleaner air.",
+        "Fewer vehicles on the road means cleaner air.",
+        "Fewer vehicles on the roads mean cleaner air.",
+        "Fewer vehicles on the roads means cleaner air."
+       ]
+      },
+      {
+       "cue": "commuters / waste / hours / sit / traffic / during / rush hour",
+       "vi": "Người đi làm lãng phí hàng giờ ngồi trong dòng xe kẹt vào giờ cao điểm.",
+       "a": [
+        "Commuters waste hours sitting in traffic during rush hour.",
+        "Commuters waste hours sitting in traffic during the rush hour."
+       ]
+      },
+      {
+       "cue": "passengers / not / have / pay / parking",
+       "vi": "Hành khách không phải trả tiền gửi xe.",
+       "a": [
+        "Passengers do not have to pay for parking.",
+        "Passengers don't have to pay for parking."
+       ]
+      },
+      {
+       "cue": "admittedly / private vehicles / be / more convenient / buses",
+       "vi": "Phải thừa nhận rằng xe cá nhân tiện hơn xe buýt.",
+       "a": [
+        "Admittedly, private vehicles are more convenient than buses."
+       ]
+      },
+      {
+       "cue": "governments / should / make / buses / more reliable",
+       "vi": "Chính phủ nên làm cho xe buýt đáng tin cậy hơn.",
+       "a": [
+        "Governments should make buses more reliable.",
+        "The governments should make buses more reliable.",
+        "Governments should make the buses more reliable."
+       ]
+      },
+      {
+       "cue": "in conclusion / choose / public transport / help / people / save / money",
+       "vi": "Tóm lại, chọn phương tiện công cộng giúp mọi người tiết kiệm tiền.",
+       "a": [
+        "In conclusion, choosing public transport helps people save money.",
+        "In conclusion, choosing public transport helps people to save money.",
+        "In conclusion, choosing public transport will help people save money.",
+        "In conclusion, choosing public transport will help people to save money."
+       ]
       }
      ]
     }
