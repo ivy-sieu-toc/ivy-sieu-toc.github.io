@@ -73,7 +73,7 @@ const HEAD = (title, up) => `<!doctype html>
 <header class="top"><div class="wrap"><a class="logo" href="${up}../"><span class="box">IVY</span><span class="name">SIÊU TỐC</span></a><a class="tag" href="${up}../luyen-thi/">🎯 Luyện thi cuối khóa</a></div></header>
 <main id="app" class="wrap"><p class="msg">Đang tải…</p></main>
 <script src="${up}../config.js?v=20261221o"></script><script src="${up}../st.js?v=20261219b"></script>
-<script src="${up}../viet.js?v=2"></script><script src="${up}data.js?v=${V}"></script><script src="${up}dv.js?v=${V}"></script>
+<script src="${up}../viet.js?v=3"></script><script src="${up}data.js?v=${V}"></script><script src="${up}dv.js?v=${V}"></script>
 `;
 for (const t of tests) {
   fs.mkdirSync(path.join(D, t.id), { recursive: true });
