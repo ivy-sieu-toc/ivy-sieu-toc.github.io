@@ -860,7 +860,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -927,6 +927,99 @@ window.LT_KN = {
         "In the future, more lectures will be recorded, but campus will remain essential.",
         "In the future, more lectures will be recorded, but campuses will remain essential.",
         "In the future, more lectures will be recorded, but the campus remains essential."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "some people / argue / online courses / be / better / traditional courses",
+       "vi": "Một số người cho rằng khoá học trực tuyến tốt hơn khoá học truyền thống.",
+       "a": [
+        "Some people argue that online courses are better than traditional courses."
+       ]
+      },
+      {
+       "cue": "I / largely / agree / this view / two reasons",
+       "vi": "Tôi phần lớn đồng ý với quan điểm này vì hai lý do.",
+       "a": [
+        "I largely agree with this view for two reasons."
+       ]
+      },
+      {
+       "cue": "online students / can / study / whenever / and / wherever / they / want",
+       "vi": "Học viên trực tuyến có thể học bất cứ khi nào và ở đâu họ muốn.",
+       "a": [
+        "Online students can study whenever and wherever they want."
+       ]
+      },
+      {
+       "cue": "this / be / useful / people / who / have / full-time job",
+       "vi": "Điều này hữu ích cho những người có công việc toàn thời gian.",
+       "a": [
+        "This is useful for people who have a full-time job."
+       ]
+      },
+      {
+       "cue": "secondly / online courses / be / often / cheaper / university courses",
+       "vi": "Thứ hai, khoá học trực tuyến thường rẻ hơn khoá học đại học.",
+       "a": [
+        "Secondly, online courses are often cheaper than university courses."
+       ]
+      },
+      {
+       "cue": "students / not / have / pay / accommodation",
+       "vi": "Sinh viên không phải trả tiền chỗ ở.",
+       "a": [
+        "Students do not have to pay for accommodation."
+       ]
+      },
+      {
+       "cue": "real classroom / students / can / ask / questions / immediately",
+       "vi": "Trong lớp học thật, học sinh có thể đặt câu hỏi ngay lập tức.",
+       "a": [
+        "In a real classroom, students can ask questions immediately."
+       ]
+      },
+      {
+       "cue": "teachers / can / notice / when / student / be / confused",
+       "vi": "Giáo viên có thể nhận ra khi một học sinh chưa hiểu bài.",
+       "a": [
+        "Teachers can notice when a student is confused."
+       ]
+      },
+      {
+       "cue": "medical students / need / practise / real hospitals",
+       "vi": "Sinh viên y khoa cần thực hành ở bệnh viện thật.",
+       "a": [
+        "Medical students need to practise in real hospitals.",
+        "Medical students need to practice in real hospitals."
+       ]
+      },
+      {
+       "cue": "many learners / find / it / difficult / stay / motivated / home",
+       "vi": "Nhiều người học thấy khó giữ động lực khi ở nhà.",
+       "a": [
+        "Many learners find it difficult to stay motivated at home."
+       ]
+      },
+      {
+       "cue": "campus life / help / young people / make friends / and / become / independent",
+       "vi": "Đời sống ở trường giúp người trẻ kết bạn và trở nên tự lập.",
+       "a": [
+        "Campus life helps young people make friends and become independent.",
+        "Campus life helps young people to make friends and become independent."
+       ]
+      },
+      {
+       "cue": "in conclusion / although / online courses / be / convenient / they / cannot / replace / universities",
+       "vi": "Tóm lại, mặc dù khoá học trực tuyến tiện lợi, chúng không thể thay thế trường đại học.",
+       "a": [
+        "In conclusion, although online courses are convenient, they cannot replace universities."
        ]
       }
      ]

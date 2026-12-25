@@ -840,7 +840,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -903,6 +903,104 @@ window.LT_KN = {
        "a": [
         "Pizza was the most popular of the three fast foods in 2020.",
         "Pizza was the most popular among the three fast foods in 2020."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "graph / compare / consumption / three kinds / fast food / between / 1980 / 2020",
+       "vi": "Biểu đồ so sánh lượng tiêu thụ ba loại đồ ăn nhanh từ 1980 đến 2020.",
+       "a": [
+        "The graph compares the consumption of three kinds of fast food between 1980 and 2020."
+       ]
+      },
+      {
+       "cue": "overall / fried chicken / become / less popular / while / other two foods / grow",
+       "vi": "Nhìn chung, gà rán kém phổ biến hơn, còn hai món kia tăng lên.",
+       "a": [
+        "Overall, fried chicken became less popular, while the other two foods grew.",
+        "Overall, fried chicken became less popular, while the other two foods grew in popularity."
+       ]
+      },
+      {
+       "cue": "at / beginning / period / fried chicken / be / most popular food",
+       "vi": "Vào đầu giai đoạn, gà rán là món phổ biến nhất.",
+       "a": [
+        "At the beginning of the period, fried chicken was the most popular food."
+       ]
+      },
+      {
+       "cue": "in 1980 / people / eat / only / 20 grams / pizza / week",
+       "vi": "Năm 1980, mọi người chỉ ăn 20 gam pizza mỗi tuần.",
+       "a": [
+        "In 1980, people ate only 20 grams of pizza a week.",
+        "In 1980, people ate only 20 grams of pizza per week.",
+        "In 1980, people ate only 20 grams of pizza each week.",
+        "In 1980, people ate only 20 grams of pizza every week."
+       ]
+      },
+      {
+       "cue": "figure / fried chicken / drop / from / 300 grams / 150 grams",
+       "vi": "Số liệu của gà rán giảm từ 300 gam xuống 150 gam.",
+       "a": [
+        "The figure for fried chicken dropped from 300 grams to 150 grams."
+       ]
+      },
+      {
+       "cue": "there / be / rapid increase / amount / pizza / eat / each week",
+       "vi": "Lượng pizza được ăn mỗi tuần tăng nhanh.",
+       "a": [
+        "There was a rapid increase in the amount of pizza eaten each week."
+       ]
+      },
+      {
+       "cue": "burger consumption / double / between / 1980 / 2000",
+       "vi": "Lượng burger tiêu thụ tăng gấp đôi từ năm 1980 đến 2000.",
+       "a": [
+        "Burger consumption doubled between 1980 and 2000."
+       ]
+      },
+      {
+       "cue": "in 2000 / fried chicken / be / still / more popular / burgers",
+       "vi": "Năm 2000, gà rán vẫn phổ biến hơn burger.",
+       "a": [
+        "In 2000, fried chicken was still more popular than burgers."
+       ]
+      },
+      {
+       "cue": "burgers / overtake / fried chicken / before / 2010",
+       "vi": "Burger vượt gà rán trước năm 2010.",
+       "a": [
+        "Burgers overtook fried chicken before 2010.",
+        "Burgers had overtaken fried chicken before 2010."
+       ]
+      },
+      {
+       "cue": "pizza / rise / 230 grams / in 2010 / and / 270 grams / in 2020",
+       "vi": "Pizza tăng lên 230 gam vào năm 2010 và 270 gam vào năm 2020.",
+       "a": [
+        "Pizza rose to 230 grams in 2010 and 270 grams in 2020.",
+        "Pizza rose to 230 grams in 2010 and to 270 grams in 2020."
+       ]
+      },
+      {
+       "cue": "in 2020 / people / eat / less / fried chicken / burgers",
+       "vi": "Năm 2020, mọi người ăn ít gà rán hơn burger.",
+       "a": [
+        "In 2020, people ate less fried chicken than burgers."
+       ]
+      },
+      {
+       "cue": "by / end / period / pizza / replace / fried chicken / most popular food",
+       "vi": "Đến cuối giai đoạn, pizza đã thay gà rán trở thành món phổ biến nhất.",
+       "a": [
+        "By the end of the period, pizza had replaced fried chicken as the most popular food.",
+        "By the end of the period, pizza replaced fried chicken as the most popular food."
        ]
       }
      ]

@@ -32,8 +32,10 @@ const sents = (t) => plain(t).split(/(?<=[.!?])\s+(?=[A-Z"“‘'])/).map((s) =>
 const blank = (s, m) => s.slice(0, m.index) + "[[" + m[0] + "]]" + s.slice(m.index + m[0].length);
 const parse = (t) => String(t || "").split("\n").filter((l) => l.trim()).map((l) => { const [w, p, m, ex] = l.split("|").map((x) => x.trim()); if (!ex || !find(w, ex)) throw new Error("Ví dụ không chứa từ: " + l); return { w, p, m, ex, x: 1 }; });
 /* câu viết từ gợi ý: từ trong gợi ý phải xuất hiện đúng thứ tự trong mọi đáp án (động từ bất quy tắc, be… thì bỏ qua) */
-const IRV = { ...IRR, become: "became|become", teach: "taught", choose: "chose|chosen|choosing", eat: "ate|eaten", can: "can|cannot", honour: "honor" };
-const parseCau = (t) => String(t || "").split("\n").filter((l) => l.trim()).map((l) => { const [cue, vi, ...a] = l.split("|").map((x) => x.trim()); if (!vi || !a.length) throw new Error("Thiếu nghĩa/đáp án: " + l);
+const IRV = { ...IRR, become: "became|become", teach: "taught", choose: "chose|chosen|choosing", eat: "ate|eaten", can: "can|cannot", honour: "honor", forget: "forgot", practise: "practic", use: "using" };
+/* "help [to/] keep" → "help to keep", "help keep" */
+const moRong = (s) => { const m = /\[([^\]]*)\]/.exec(s); return m ? m[1].split("/").flatMap((x) => moRong(s.slice(0, m.index) + x + s.slice(m.index + m[0].length))) : [s.replace(/\s+/g, " ").trim()]; };
+const parseCau = (t) => String(t || "").split("\n").filter((l) => l.trim()).map((l) => { const [cue, vi, ...a0] = l.split("|").map((x) => x.trim()), a = a0.flatMap(moRong); if (!vi || !a.length) throw new Error("Thiếu nghĩa/đáp án: " + l);
   a.forEach((s) => { let at = 0; const low = s.toLowerCase().replace(/[,.]/g, "").replace(/-/g, " "), skip = /^(be|not)$/;
     for (const w of cue.toLowerCase().split(/[\s/-]+/).filter((x) => x && !skip.test(x))) { const e = w.length > 3 ? w.slice(0, w.length - 1) : w, alt = [e].concat((IRV[w] || "").split("|").filter(Boolean)), hit = alt.map((x) => low.indexOf(x, at)).filter((i) => i >= 0); if (!hit.length) throw new Error(`Đáp án thiếu "${w}": ${s}`); at = Math.min(...hit) + 1; } });
   return { cue, vi, a }; });
@@ -150,7 +152,7 @@ for (const n of weeks) {
     if (O.length >= 3 && opts.length >= 3) secs.push({ type: "select", title: "B. Lập dàn ý – ý này thuộc phần nào?", inst: "Đọc đề, rồi chọn phần của bài viết phù hợp với từng ý. <br><b>Đề:</b> " + plain(essay.prompt), opts, items: shuffle(O, r).map((o) => ({ q: o.t, a: o.l })) });
     add("viet", "pre", { goal: "Có sẵn từ vựng và dàn ý trước khi viết.", sections: secs });
     const cau = parseCau(CAU[n]); /* bài riêng, không gộp vào "pre": Pre-Writing đã giao cho học viên */
-    if (cau.length) add("viet", "pre2", { goal: "Viết đúng những câu sẽ dùng trong bài viết của tuần.", sections: [{ type: "write", title: "Viết câu từ gợi ý", inst: "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.", items: cau }] });
+    if (cau.length) add("viet", "pre2", { goal: "Viết đúng những câu sẽ dùng trong bài viết của tuần.", sections: [[0, 8, "A. Viết câu từ gợi ý", "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ."], [8, 99, "B. Viết thêm câu cho từng phần của bài", "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài."]].map(([a, b, title, inst]) => ({ type: "write", title, inst, items: cau.slice(a, b) })).filter((x) => x.items.length) });
     if (essay.model) { const c = cloze(essay.model.split("\n"), V, 10, new Set(), r, 10); add("viet", "post", { goal: "Học cách dùng từ và nối ý từ bài mẫu.", sections: [{ type: "gap", title: "Hoàn thành bài mẫu", inst: "Điền từ trong khung vào bài mẫu, rồi đọc lại bài của em xem có thể dùng từ nào.", bank: shuffle(c.ans.map((x) => x.toLowerCase()), r), paras: c.paras }] }); }
   }
   for (const k in plan) { plan[k].test = 12; plan[k].main = k === "nghe" ? KE : [k]; }

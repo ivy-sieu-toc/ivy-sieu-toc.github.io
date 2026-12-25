@@ -779,7 +779,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -845,6 +845,100 @@ window.LT_KN = {
        "vi": "Cầu lông là môn phổ biến nhất vào đầu giai đoạn.",
        "a": [
         "Badminton was the most popular sport at the beginning of the period."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "graph / show / how / popularity / three sports / change / between / 2000 / 2020",
+       "vi": "Biểu đồ cho thấy mức độ phổ biến của ba môn thể thao thay đổi ra sao từ 2000 đến 2020.",
+       "a": [
+        "The graph shows how the popularity of three sports changed between 2000 and 2020.",
+        "The graph shows how the popularity of the three sports changed between 2000 and 2020."
+       ]
+      },
+      {
+       "cue": "overall / there / be / upward trend / popularity / football",
+       "vi": "Nhìn chung, mức độ phổ biến của bóng đá có xu hướng tăng.",
+       "a": [
+        "Overall, there was an upward trend in the popularity of football."
+       ]
+      },
+      {
+       "cue": "badminton / become / less popular / over / 20-year period",
+       "vi": "Cầu lông trở nên kém phổ biến hơn trong giai đoạn 20 năm.",
+       "a": [
+        "Badminton became less popular over the 20-year period."
+       ]
+      },
+      {
+       "cue": "in 2000 / badminton / be / more popular / football",
+       "vi": "Năm 2000, cầu lông phổ biến hơn bóng đá.",
+       "a": [
+        "In 2000, badminton was more popular than football."
+       ]
+      },
+      {
+       "cue": "there / be / significant decrease / number / badminton players",
+       "vi": "Số người chơi cầu lông giảm đáng kể.",
+       "a": [
+        "There was a significant decrease in the number of badminton players."
+       ]
+      },
+      {
+       "cue": "there / be / steady increase / percentage / football players",
+       "vi": "Tỉ lệ người chơi bóng đá tăng đều.",
+       "a": [
+        "There was a steady increase in the percentage of football players."
+       ]
+      },
+      {
+       "cue": "football / overtake / badminton / during / this period",
+       "vi": "Bóng đá vượt cầu lông trong giai đoạn này.",
+       "a": [
+        "Football overtook badminton during this period."
+       ]
+      },
+      {
+       "cue": "percentage / swimmers / change / very little / between / 2000 / 2020",
+       "vi": "Tỉ lệ người bơi thay đổi rất ít từ 2000 đến 2020.",
+       "a": [
+        "The percentage of swimmers changed very little between 2000 and 2020."
+       ]
+      },
+      {
+       "cue": "unlike / other two sports / swimming / not / change / significantly",
+       "vi": "Khác với hai môn còn lại, bơi lội không thay đổi đáng kể.",
+       "a": [
+        "Unlike the other two sports, swimming did not change significantly."
+       ]
+      },
+      {
+       "cue": "by / end / period / football / replace / badminton / top sport",
+       "vi": "Đến cuối giai đoạn, bóng đá đã thay cầu lông làm môn đứng đầu.",
+       "a": [
+        "By the end of the period, football had replaced badminton as the top sport.",
+        "By the end of the period, football replaced badminton as the top sport."
+       ]
+      },
+      {
+       "cue": "in 2020 / fewer teenagers / play / badminton / in 2000",
+       "vi": "Năm 2020, ít thanh thiếu niên chơi cầu lông hơn năm 2000.",
+       "a": [
+        "In 2020, fewer teenagers played badminton than in 2000."
+       ]
+      },
+      {
+       "cue": "football / be / the only sport / that / show / clear growth",
+       "vi": "Bóng đá là môn duy nhất cho thấy sự tăng trưởng rõ rệt.",
+       "a": [
+        "Football was the only sport that showed clear growth.",
+        "Football was the only sport that showed a clear growth."
        ]
       }
      ]
