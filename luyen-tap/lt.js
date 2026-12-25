@@ -182,7 +182,7 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
     /* bài viết cả bài (từ 150 từ): chặn dán, canh rời trang, chấm 4 tiêu chí IELTS (viet.js) */
     const minW = (sec) => ((sec.checks || []).find((c) => c.wc) || {}).wc || 0;
     const fi = kn ? -1 : secs.findIndex((x) => x.type === "essay" && minW(x) >= 150), full = fi < 0 ? null : secs[fi];
-    const vb = !full ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    const vb = !full ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=2"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     if (vb) vb.catch(() => {});
     let vguard = null;
 
