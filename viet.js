@@ -28,7 +28,7 @@
      Trình duyệt không cho web cấm mở tab, nên: máy tính viết ở toàn màn hình (ẩn thanh tab); rời trang thì ô viết bị che và được ghi lại. */
   function guard(o) {
     const ta = o.ta;
-    if (ST.get("gv")) return { arm() {}, refresh() {} }; /* giáo viên xem bài: không chặn */
+    if (location.hash === "#ivy-gv-check") return { arm() {}, refresh() {} }; /* cô mở bản đáp án: không chặn. Cô mở trang bình thường thì bị chặn như học viên để thử được */
     const gate = document.createElement("div"), note = document.createElement("div");
     gate.className = "vb-gate vb-off"; note.className = "vb-note"; note.setAttribute("role", "alert");
     ta.before(gate); ta.after(note);
