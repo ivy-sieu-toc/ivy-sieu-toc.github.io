@@ -284,9 +284,12 @@ $('out').onclick=()=>{ST.set('gv',null);S=null;start()};
 /* lần tải đầu: hiện trạng thái, tự thử lại, hỏng thì có nút tải lại (Tài liệu vẫn mở được khi chưa có dữ liệu lớp) */
 let LD='';
 async function first(){if(LD==='tai')return;LD='tai';D=null;render();
+ const cham=setTimeout(()=>{if(!D&&LD==='tai')$('clsinfo').textContent='⏳ Google Sheet đang trả lời chậm, có thể mất tới 1–2 phút. Cô cứ để trang mở, không cần tải lại. Tài liệu vẫn bấm được.'},12000);
+ try{
  for(let i=0;i<3;i++){let t;
-  try{const d=await Promise.race([call('gvData'),new Promise((_,no)=>{t=setTimeout(()=>no(new Error('Máy chủ trả lời quá lâu.')),25000)})]);clearTimeout(t);LD='';return use(d)}
-  catch(x){clearTimeout(t);if(!S){LD='';return}LD=x.message;if(i<2){LD='tai';await new Promise(ok=>setTimeout(ok,1500*(i+1)))}else LD=x.message}}
+  try{const d=await Promise.race([call('gvData'),new Promise((_,no)=>{t=setTimeout(()=>no(new Error('Google Sheet không trả lời sau 2 phút.')),120000)})]);clearTimeout(t);LD='';return use(d)}
+  catch(x){clearTimeout(t);if(!S){LD='';return}LD=x.message;if(i<2&&!/2 phút/.test(x.message)){LD='tai';await new Promise(ok=>setTimeout(ok,1500*(i+1)))}else{LD=x.message;break}}}
+ }finally{clearTimeout(cham)}
  render()}
 function waiting(){$('cls').innerHTML=`<option value="">${LD==='tai'?'Đang tải…':'Chưa tải được'}</option>`;$('xemhv').hidden=true;$('delcls').hidden=true;$('newcls').disabled=true;
  $('bnt').textContent=LD==='tai'?'Đang tải lớp…':'Chưa tải được lớp';
