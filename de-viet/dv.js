@@ -11,8 +11,6 @@
   const words = (s) => (String(s || "").match(/[A-Za-zÀ-ỹ0-9]+(?:['’.-][A-Za-zÀ-ỹ0-9]+)*/g) || []).length;
   const mmss = (sec) => { const a = Math.abs(Math.round(sec)); return (sec < 0 ? "+" : "") + Math.floor(a / 60) + ":" + String(a % 60).padStart(2, "0"); };
   const label = (t) => (t.group === "set" ? "Đề " + t.n : "Đề thêm " + t.n);
-  const band = (a) => { const f = a - Math.floor(a); return Math.floor(a) + (f < 0.25 ? 0 : f < 0.75 ? 0.5 : 1); };
-  const token = () => { const s = ST.get("hv") || ST.get("gv"); return s && s.token; };
 
   const CHECK = {
     1: ["Mở bài paraphrase đề (không chép nguyên câu đề)", "Có đoạn Overview nêu 2 đặc điểm chính (xu hướng chung, cao nhất/thấp nhất)", "Thân bài chia 2 đoạn theo nhóm hợp lý, có số liệu và năm cụ thể", "Có so sánh giữa các đối tượng (while, whereas, by contrast, similarly…)", "Không nêu ý kiến cá nhân, không giải thích nguyên nhân", "Ít nhất 150 từ, đã soát chính tả và chia thì"],
@@ -42,7 +40,7 @@
 
   /* ---------- trang làm bài ---------- */
   let AI = null;
-  async function checkAI() { if (!ST.api() || !token()) return (AI = false); try { AI = !!(await ST.call("aiStatus", {})).ai; } catch (e) { AI = false; } return AI; }
+  async function checkAI() { return (AI = await VB.ready()); }
 
   function page(id) {
     const t = T.find((x) => x.id === id); if (!t) { app.innerHTML = "<p>Không có đề này.</p>"; return; }
@@ -60,7 +58,7 @@
     <h1>${E(t.title)}</h1>
     <p class="msg">You should spend about ${t.task === 1 ? 20 : 40} minutes on this task.</p>
     <div class="prompt">${E(t.prompt)}${t.task === 2 ? "<p><i>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</i></p>" : ""}<p><b>Write at least ${MIN} words.</b></p></div>
-    ${t.img ? `<a class="chart" href="${E(imgURL)}" target="_blank" rel="noopener" title="Mở biểu đồ cỡ lớn"><img src="${E(imgURL)}" alt="Biểu đồ của đề"></a><p class="msg">Bấm vào biểu đồ để xem cỡ lớn.</p>` : ""}
+    ${t.img ? `<a class="chart" id="chart" href="${E(imgURL)}" title="Xem biểu đồ cỡ lớn"><img src="${E(imgURL)}" alt="Biểu đồ của đề"></a><p class="msg">Bấm vào biểu đồ để xem cỡ lớn.</p>` : ""}
     <div id="gvbox"></div>
   </section>
   <section class="card wcard">
@@ -75,6 +73,8 @@
 
     const ta = app.querySelector("#ta"), clock = app.querySelector("#clock"), acts = app.querySelector("#acts"), res = app.querySelector("#res"), warn = app.querySelector("#warn");
     ta.value = s.text || "";
+    const ch = app.querySelector("#chart"); if (ch) ch.onclick = (e) => { e.preventDefault(); VB.zoom(imgURL, "Biểu đồ của đề"); };
+    const guard = VB.guard({ ta, on: () => !!s.start && !s.done, log: () => (s.roi = s.roi || { n: 0, t: 0, out: 0 }), save: () => save(id, s) });
     const used = () => (s.done ? s.used : s.start ? (Date.now() - s.start) / 1000 : 0);
     const upd = () => {
       const n = words(ta.value); app.querySelector("#wc").textContent = n;
@@ -93,8 +93,8 @@
       const sb = app.querySelector("#startbox");
       ta.readOnly = s.done || !s.start;
       if (!s.start && !s.done) {
-        sb.innerHTML = `<div class="start"><p>Đọc kỹ đề, rồi bấm <b>Bắt đầu</b>: đồng hồ ${t.task === 1 ? 20 : 40} phút sẽ chạy như khi thi thật.</p><button class="b" id="go">⏱ Bắt đầu làm bài</button></div>`;
-        sb.querySelector("#go").onclick = () => { s.start = Date.now(); save(id, s); render(); ta.focus(); };
+        sb.innerHTML = `<div class="start"><p>Đọc kỹ đề, rồi bấm <b>Bắt đầu</b>: đồng hồ ${t.task === 1 ? 20 : 40} phút sẽ chạy như khi thi thật.</p><p>Em tự gõ bài, không dán chữ và không mở tab khác. Mỗi lần rời trang đều được ghi lại và gửi cô.</p><button class="b" id="go">⏱ Bắt đầu làm bài</button></div>`;
+        sb.querySelector("#go").onclick = () => { s.start = Date.now(); save(id, s); render(); guard.arm(); ta.focus(); };
         acts.innerHTML = "";
       } else sb.innerHTML = "";
       if (s.start && !s.done) acts.innerHTML = `<button class="b" id="sub">📨 Nộp bài</button><span class="msg">Bài được lưu tự động trên máy này.</span>`;
@@ -106,11 +106,11 @@
         warn.querySelector("#y").onclick = () => { s = { text: "", start: 0, done: false }; save(id, s); ta.value = ""; warn.innerHTML = ""; res.innerHTML = ""; render(); };
         warn.querySelector("#n").onclick = () => (warn.innerHTML = "");
       };
+      guard.refresh();
       if (s.done) showResult();
     }
 
     ta.addEventListener("input", () => { s.text = ta.value; save(id, s); upd(); warn.innerHTML = ""; });
-    ta.addEventListener("paste", (e) => { if (!GV()) { e.preventDefault(); warn.innerHTML = `<div class="warnbox"><p>Bài thi tự viết: không dán chữ từ nơi khác vào nhé.</p></div>`; } });
 
     function submit(force) {
       const n = words(ta.value);
@@ -129,8 +129,7 @@
 
     function detail() {
       const a = s.ai;
-      return `Writing Task ${t.task} · ${label(t)} · ${t.title}\nĐề: ${t.prompt}\nThời gian: ${mmss(s.used)} / ${LIM / 60} phút · Số từ: ${s.words}` +
-        (a ? `\nAI chấm: ${t.task === 1 ? "TA" : "TR"} ${a.ta} · CC ${a.cc} · LR ${a.lr} · GRA ${a.gra} → Band ${a.overall}` : "") + `\n\n${s.text}`;
+      return `Writing Task ${t.task} · ${label(t)} · ${t.title}\nĐề: ${t.prompt}\nThời gian: ${mmss(s.used)} / ${LIM / 60} phút · Số từ: ${s.words}` + (s.roi ? "\n" + VB.logText(s.roi) : "") + `\n\n--- Bài viết ---\n${s.text}\n---` + (a ? "\n\n" + VB.text(a, t.task) : "");
     }
     function report() {
       const a = s.ai;
@@ -141,9 +140,9 @@
       if (!s.done) return;
       res.innerHTML = `<div class="card"><p class="msg">⏳ AI đang chấm bài theo 4 tiêu chí IELTS (khoảng 20–40 giây)…</p></div>`;
       try {
-        const j = await ST.call("gradeW", { token: token(), task: t.task, prompt: t.prompt, essay: s.text, words: s.words, img: t.data ? "" : imgURL, data: t.data || "" });
-        const k = j.kq; k.overall = band((k.ta + k.cc + k.lr + k.gra) / 4);
-        s.ai = k; save(id, s); report();
+        const me = s, k = await VB.grade({ task: t.task, prompt: t.prompt, essay: s.text, words: s.words, img: t.data ? "" : imgURL, data: t.data || "" });
+        if (me !== s) return; /* em đã bấm Làm lại trong lúc chờ */
+        s.ai = k; delete s.aiErr; save(id, s); report();
       } catch (e) { s.aiErr = e.message; }
       showResult();
     }
@@ -152,17 +151,15 @@
       const a = s.ai;
       let h = "";
       if (a) {
-        const C = [["ta", t.task === 1 ? "Task Achievement" : "Task Response"], ["cc", "Coherence & Cohesion"], ["lr", "Lexical Resource"], ["gra", "Grammar Range & Accuracy"]];
-        h += `<div class="card"><h2>🤖 AI chấm thử: Band ${a.overall}</h2><p class="msg">Điểm tham khảo theo band descriptors, chấm chặt như thi thật. Cô sẽ xem lại bài của em.</p>
-<div class="crit">${C.map(([k, n]) => `<div><b>${a[k]}</b><span>${n}</span><small>${E(a[k + "_note"])}</small></div>`).join("")}</div>
-${a.tom_tat ? `<p><b>Nhận xét chung:</b> ${E(a.tom_tat)}</p>` : ""}
-${(a.errors || []).length ? `<h3>Lỗi cần sửa</h3><ul class="errs">${a.errors.map((x) => `<li><s>${E(x.sai)}</s> → <b>${E(x.dung)}</b> <small>${E(x.vi)}</small></li>`).join("")}</ul>` : ""}
-${a.better ? `<details><summary>Bài của em sau khi sửa (giữ ý của em)</summary><div class="essay">${P(a.better)}</div></details>` : ""}</div>`;
+        h += `<div class="card">${VB.card(a, t.task)}</div>`;
       } else if (s.aiErr) {
         h += `<div class="card"><p class="msg">AI chưa chấm được: ${E(s.aiErr)}</p><button class="b ghost" id="retry">Thử chấm lại</button></div>`;
+      } else if (AI) {
+        h += `<div class="card"><p>✓ Bài đã gửi cô. Bài này chưa được AI chấm.</p><button class="b" id="retry">🤖 Chấm theo 4 tiêu chí IELTS</button></div>`;
       } else if (AI === false) {
         h += `<div class="card"><p>✓ Bài đã gửi cô. Cô sẽ chấm và nhận xét.</p></div>`;
       }
+      if (s.roi) h += `<p class="msg">${E(VB.logText(s.roi))}</p>`;
       h += `<div class="card"><h2>Tự kiểm tra bài của em</h2><ul class="chk">${CHECK[t.task].map((c, i) => `<li><label><input type="checkbox" data-i="${i}" ${(s.chk || [])[i] ? "checked" : ""}> ${E(c)}</label></li>`).join("")}</ul></div>`;
       h += guide();
       if (next) h += `<p class="nextp"><a class="b" href="../${next.id}/${location.hash}">Đề tiếp theo: ${E(label(next))} · ${E(next.title)} →</a></p>`;

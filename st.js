@@ -19,6 +19,7 @@
       const gv = raw("gv").token;
       if (action === "hvLogin") return { token: "xem", id: "gv-xem", ho_ten: "Học viên xem thử", lop: x.ten };
       if (action === "aiStatus") return ST.send(action, data);
+      if (action === "gradeW") return ST.send(action, Object.assign({}, data, { token: gv })); /* chấm thử bằng tài khoản giáo viên, không ghi vào Sheet */
       try {
         if (action === "task") return await ST.send("task", { token: gv, id: data.id });
         if (action === "hvData") {
