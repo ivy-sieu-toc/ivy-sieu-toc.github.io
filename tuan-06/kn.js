@@ -745,7 +745,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -806,6 +806,85 @@ window.LT_KN = {
       {
        "q": "summary + recommendation",
        "a": "Conclusion"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "many festivals / be / now / dominate / by / shopping",
+       "vi": "Nhiều lễ hội hiện nay bị việc mua sắm lấn át.",
+       "a": [
+        "Many festivals are now dominated by shopping.",
+        "Many festivals are now being dominated by shopping."
+       ]
+      },
+      {
+       "cue": "this essay / discuss / some problems / and / offer / some solutions",
+       "vi": "Bài viết này sẽ bàn về một số vấn đề và đưa ra vài giải pháp.",
+       "a": [
+        "This essay will discuss some problems and offer some solutions.",
+        "This essay will discuss some problems and will offer some solutions.",
+        "This essay discusses some problems and offers some solutions."
+       ]
+      },
+      {
+       "cue": "one / main problems / be / financial pressure",
+       "vi": "Một trong những vấn đề chính là áp lực tài chính.",
+       "a": [
+        "One of the main problems is financial pressure.",
+        "One of the main problems is the financial pressure."
+       ]
+      },
+      {
+       "cue": "families / who / buy / expensive gifts / may / have / borrow / money",
+       "vi": "Những gia đình mua quà đắt tiền có thể phải vay tiền.",
+       "a": [
+        "Families who buy expensive gifts may have to borrow money.",
+        "The families who buy expensive gifts may have to borrow money."
+       ]
+      },
+      {
+       "cue": "Tet / be / time / when / people / honour / their ancestors",
+       "vi": "Tết là dịp mọi người tưởng nhớ tổ tiên.",
+       "a": [
+        "Tet is a time when people honour their ancestors.",
+        "Tet is the time when people honour their ancestors.",
+        "Tet is a time when people honor their ancestors.",
+        "Tet is the time when people honor their ancestors."
+       ]
+      },
+      {
+       "cue": "children / who / only / think / lucky money / forget / true meaning / Tet",
+       "vi": "Những đứa trẻ chỉ nghĩ đến tiền lì xì sẽ quên ý nghĩa thật sự của Tết.",
+       "a": [
+        "Children who only think about lucky money forget the true meaning of Tet.",
+        "Children who only think of lucky money forget the true meaning of Tet.",
+        "Children who only think about lucky money will forget the true meaning of Tet.",
+        "Children who only think of lucky money will forget the true meaning of Tet.",
+        "Children who only think about the lucky money forget the true meaning of Tet."
+       ]
+      },
+      {
+       "cue": "parents / should / teach / younger generation / how / preserve / cultural traditions",
+       "vi": "Cha mẹ nên dạy thế hệ trẻ cách gìn giữ truyền thống văn hoá.",
+       "a": [
+        "Parents should teach the younger generation how to preserve cultural traditions.",
+        "Parents should teach the younger generation how to preserve the cultural traditions."
+       ]
+      },
+      {
+       "cue": "in conclusion / families / should / set / budget / which / reduce / stress",
+       "vi": "Tóm lại, các gia đình nên đặt ngân sách, điều này sẽ giảm căng thẳng.",
+       "a": [
+        "In conclusion, families should set a budget, which will reduce stress.",
+        "In conclusion, families should set a budget, which would reduce stress.",
+        "In conclusion, families should set a budget, which reduces stress.",
+        "In conclusion, families should set a budget, which can reduce stress."
+       ]
       }
      ]
     }

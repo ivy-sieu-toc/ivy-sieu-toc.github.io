@@ -755,7 +755,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -812,6 +812,78 @@ window.LT_KN = {
       {
        "q": "addictive → less time for homework and sleep (sleep deprivation); isolation, less face-to-face communication; violent content / cyberbullying in online games",
        "a": "Disadvantages"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "play / video games / be / popular hobby / among / children",
+       "vi": "Chơi trò chơi điện tử là một sở thích phổ biến ở trẻ em.",
+       "a": [
+        "Playing video games is a popular hobby among children.",
+        "Playing video games is a popular hobby among the children."
+       ]
+      },
+      {
+       "cue": "one hand / games / help / children / relieve / stress",
+       "vi": "Một mặt, trò chơi giúp trẻ giảm căng thẳng.",
+       "a": [
+        "On the one hand, games help children relieve stress.",
+        "On the one hand, games help children to relieve stress.",
+        "On one hand, games help children relieve stress.",
+        "On one hand, games help children to relieve stress."
+       ]
+      },
+      {
+       "cue": "many games / require / players / work / teams",
+       "vi": "Nhiều trò chơi đòi hỏi người chơi phải làm việc theo nhóm.",
+       "a": [
+        "Many games require players to work in teams."
+       ]
+      },
+      {
+       "cue": "some games / be / design / teach / children / maths",
+       "vi": "Một số trò chơi được thiết kế để dạy toán cho trẻ.",
+       "a": [
+        "Some games are designed to teach children maths.",
+        "Some games are designed to teach children math."
+       ]
+      },
+      {
+       "cue": "other hand / video games / can / be / highly addictive",
+       "vi": "Mặt khác, trò chơi điện tử có thể rất dễ gây nghiện.",
+       "a": [
+        "On the other hand, video games can be highly addictive."
+       ]
+      },
+      {
+       "cue": "stay up / late / lead / sleep deprivation",
+       "vi": "Thức khuya dẫn đến thiếu ngủ.",
+       "a": [
+        "Staying up late leads to sleep deprivation.",
+        "Staying up late can lead to sleep deprivation."
+       ]
+      },
+      {
+       "cue": "children / may / miss out / face-to-face communication",
+       "vi": "Trẻ có thể bỏ lỡ việc giao tiếp trực tiếp.",
+       "a": [
+        "Children may miss out on face-to-face communication.",
+        "Children may miss out on the face-to-face communication."
+       ]
+      },
+      {
+       "cue": "in conclusion / screen time / should / be / limit / by / parents",
+       "vi": "Tóm lại, thời gian dùng màn hình nên được cha mẹ giới hạn.",
+       "a": [
+        "In conclusion, screen time should be limited by parents.",
+        "In conclusion, the screen time should be limited by parents.",
+        "In conclusion, screen time should be limited by the parents."
+       ]
       }
      ]
     }

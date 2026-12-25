@@ -792,7 +792,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -821,6 +821,83 @@ window.LT_KN = {
       "[[As a result]], many people live in small flats.",
       "One serious problem in cities is the [[lack of space]].",
       "Narrow streets lead to serious [[traffic congestion]]."
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "people / big cities / face / number / everyday problems",
+       "vi": "Người dân ở các thành phố lớn đối mặt với một số vấn đề hằng ngày.",
+       "a": [
+        "People in big cities face a number of everyday problems.",
+        "People in the big cities face a number of everyday problems.",
+        "People in big cities are facing a number of everyday problems."
+       ]
+      },
+      {
+       "cue": "one / most serious problems / be / lack / space",
+       "vi": "Một trong những vấn đề nghiêm trọng nhất là thiếu không gian.",
+       "a": [
+        "One of the most serious problems is the lack of space.",
+        "One of the most serious problems is a lack of space.",
+        "One of the most serious problems is lack of space."
+       ]
+      },
+      {
+       "cue": "many families / be / force / live / small apartments",
+       "vi": "Nhiều gia đình buộc phải sống trong các căn hộ nhỏ.",
+       "a": [
+        "Many families are forced to live in small apartments.",
+        "Many families are being forced to live in small apartments."
+       ]
+      },
+      {
+       "cue": "in addition / traffic congestion / make / residents / feel / stressed",
+       "vi": "Ngoài ra, ùn tắc giao thông khiến cư dân cảm thấy căng thẳng.",
+       "a": [
+        "In addition, traffic congestion makes residents feel stressed.",
+        "In addition, traffic congestion makes the residents feel stressed."
+       ]
+      },
+      {
+       "cue": "cost / living / be / lower / regional towns / than / big cities",
+       "vi": "Chi phí sinh hoạt ở các thị trấn thấp hơn ở thành phố lớn.",
+       "a": [
+        "The cost of living is lower in regional towns than in big cities.",
+        "The cost of living is lower in regional towns than big cities.",
+        "The cost of living is lower in the regional towns than in the big cities."
+       ]
+      },
+      {
+       "cue": "more people / relocate / fewer vehicles / there / be / city roads",
+       "vi": "Càng nhiều người chuyển đi thì càng ít xe cộ trên đường phố. (The more…, the fewer…)",
+       "a": [
+        "The more people relocate, the fewer vehicles there are on city roads.",
+        "The more people relocate, the fewer vehicles there will be on city roads.",
+        "The more people relocate, the fewer vehicles there are on the city roads.",
+        "The more people relocate, the fewer vehicles there will be on the city roads."
+       ]
+      },
+      {
+       "cue": "governments / should / create / more jobs / regional towns",
+       "vi": "Chính phủ nên tạo thêm việc làm ở các thị trấn.",
+       "a": [
+        "Governments should create more jobs in regional towns.",
+        "The governments should create more jobs in regional towns.",
+        "Governments should create more jobs in the regional towns."
+       ]
+      },
+      {
+       "cue": "in conclusion / authorities / should / encourage / people / move / smaller towns",
+       "vi": "Tóm lại, chính quyền nên khuyến khích người dân chuyển đến các thị trấn nhỏ hơn.",
+       "a": [
+        "In conclusion, the authorities should encourage people to move to smaller towns.",
+        "In conclusion, authorities should encourage people to move to smaller towns."
+       ]
+      }
      ]
     }
    ]

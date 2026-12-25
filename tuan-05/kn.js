@@ -768,7 +768,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -824,6 +824,77 @@ window.LT_KN = {
       {
        "q": "The line graph illustrates the proportion of graduates … who chose careers in IT, teaching and healthcare from 2005 to 2025.",
        "a": "Intro"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "line graph / illustrate / proportion / graduates / choose / three careers",
+       "vi": "Biểu đồ đường minh hoạ tỉ lệ sinh viên tốt nghiệp chọn ba nghề.",
+       "a": [
+        "The line graph illustrates the proportion of graduates choosing three careers.",
+        "The line graph illustrates the proportion of graduates who chose three careers.",
+        "The line graph illustrates the proportion of graduates that chose three careers."
+       ]
+      },
+      {
+       "cue": "overall / IT / become / most popular career / by 2025",
+       "vi": "Nhìn chung, đến năm 2025 IT đã trở thành nghề phổ biến nhất.",
+       "a": [
+        "Overall, IT had become the most popular career by 2025.",
+        "Overall, IT became the most popular career by 2025."
+       ]
+      },
+      {
+       "cue": "in 2005 / teaching / be / more popular / healthcare",
+       "vi": "Năm 2005, nghề dạy học phổ biến hơn ngành y tế.",
+       "a": [
+        "In 2005, teaching was more popular than healthcare."
+       ]
+      },
+      {
+       "cue": "figure / teaching / fall / steadily / over / period",
+       "vi": "Số liệu của nghề dạy học giảm đều trong giai đoạn này.",
+       "a": [
+        "The figure for teaching fell steadily over the period."
+       ]
+      },
+      {
+       "cue": "proportion / graduates / choose / IT / rise / dramatically",
+       "vi": "Tỉ lệ sinh viên tốt nghiệp chọn IT tăng mạnh.",
+       "a": [
+        "The proportion of graduates choosing IT rose dramatically.",
+        "The proportion of graduates who chose IT rose dramatically.",
+        "The proportion of graduates that chose IT rose dramatically."
+       ]
+      },
+      {
+       "cue": "IT / overtake / teaching / shortly / after / 2010",
+       "vi": "IT vượt nghề dạy học ngay sau năm 2010.",
+       "a": [
+        "IT overtook teaching shortly after 2010."
+       ]
+      },
+      {
+       "cue": "healthcare / also / increase / but / more gradually / IT",
+       "vi": "Ngành y tế cũng tăng nhưng từ từ hơn IT.",
+       "a": [
+        "Healthcare also increased, but more gradually than IT."
+       ]
+      },
+      {
+       "cue": "by 2025 / IT / reach / 38% / compare / only 15% / teaching",
+       "vi": "Đến năm 2025, IT đạt 38%, so với chỉ 15% của nghề dạy học.",
+       "a": [
+        "By 2025, IT had reached 38%, compared with only 15% for teaching.",
+        "By 2025, IT had reached 38%, compared to only 15% for teaching.",
+        "By 2025, IT reached 38%, compared with only 15% for teaching.",
+        "By 2025, IT reached 38%, compared to only 15% for teaching."
+       ]
       }
      ]
     }

@@ -741,7 +741,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -770,6 +770,78 @@ window.LT_KN = {
       "The [[proportion]] of teenagers playing football rose.",
       "The data was collected [[over a 20-year period]].",
       "[[The figure for]] football reached 60 percent."
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "line graph / illustrate / proportion / teenagers / who / play / three sports",
+       "vi": "Biểu đồ đường minh hoạ tỉ lệ thanh thiếu niên chơi ba môn thể thao.",
+       "a": [
+        "The line graph illustrates the proportion of teenagers who played three sports.",
+        "The line graph illustrates the proportion of teenagers who play three sports.",
+        "The line graph illustrates the proportion of the teenagers who played three sports."
+       ]
+      },
+      {
+       "cue": "data / cover / 20-year period / from / 2000 / 2020",
+       "vi": "Số liệu trải dài trong 20 năm, từ 2000 đến 2020.",
+       "a": [
+        "The data covers a 20-year period from 2000 to 2020.",
+        "The data cover a 20-year period from 2000 to 2020.",
+        "The data covered a 20-year period from 2000 to 2020.",
+        "The data covers the 20-year period from 2000 to 2020.",
+        "The data cover the 20-year period from 2000 to 2020."
+       ]
+      },
+      {
+       "cue": "overall / football / become / much / popular / over / period",
+       "vi": "Nhìn chung, bóng đá trở nên phổ biến hơn nhiều trong giai đoạn này.",
+       "a": [
+        "Overall, football became much more popular over the period."
+       ]
+      },
+      {
+       "cue": "percentage / teenagers / play / badminton / fall / significantly",
+       "vi": "Tỉ lệ thanh thiếu niên chơi cầu lông giảm đáng kể.",
+       "a": [
+        "The percentage of teenagers playing badminton fell significantly.",
+        "The percentage of teenagers who played badminton fell significantly.",
+        "The percentage of teenagers that played badminton fell significantly."
+       ]
+      },
+      {
+       "cue": "in contrast / figure / swimming / remain / stable",
+       "vi": "Ngược lại, số liệu của môn bơi giữ ổn định.",
+       "a": [
+        "In contrast, the figure for swimming remained stable."
+       ]
+      },
+      {
+       "cue": "football / rise / while / badminton / fall",
+       "vi": "Bóng đá tăng trong khi cầu lông giảm.",
+       "a": [
+        "Football rose while badminton fell."
+       ]
+      },
+      {
+       "cue": "by 2020 / football / become / most popular sport",
+       "vi": "Đến năm 2020, bóng đá đã trở thành môn phổ biến nhất.",
+       "a": [
+        "By 2020, football had become the most popular sport.",
+        "By 2020, football became the most popular sport."
+       ]
+      },
+      {
+       "cue": "badminton / be / most popular sport / at / beginning / period",
+       "vi": "Cầu lông là môn phổ biến nhất vào đầu giai đoạn.",
+       "a": [
+        "Badminton was the most popular sport at the beginning of the period."
+       ]
+      }
      ]
     }
    ]

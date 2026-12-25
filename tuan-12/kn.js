@@ -789,7 +789,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -850,6 +850,79 @@ window.LT_KN = {
       {
        "q": "online courses – flexible schedule, cheaper, study anywhere, a wealth of resources, good for working adults",
        "a": "Concession"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "C. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "online courses / become / increasingly popular / in / recent years",
+       "vi": "Các khoá học trực tuyến ngày càng phổ biến trong những năm gần đây.",
+       "a": [
+        "Online courses have become increasingly popular in recent years."
+       ]
+      },
+      {
+       "cue": "I / believe / online learning / never / replace / traditional classes",
+       "vi": "Tôi tin rằng học trực tuyến sẽ không bao giờ thay thế được lớp học truyền thống.",
+       "a": [
+        "I believe that online learning will never replace traditional classes.",
+        "I believe online learning will never replace traditional classes."
+       ]
+      },
+      {
+       "cue": "admittedly / online courses / offer / flexible schedule",
+       "vi": "Phải thừa nhận rằng khoá học trực tuyến có lịch học linh hoạt.",
+       "a": [
+        "Admittedly, online courses offer a flexible schedule.",
+        "Admittedly, online courses offer flexible schedules."
+       ]
+      },
+      {
+       "cue": "learners / can / access / wealth / resources / home",
+       "vi": "Người học có thể tiếp cận nguồn tài liệu phong phú tại nhà.",
+       "a": [
+        "Learners can access a wealth of resources at home.",
+        "Learners can access a wealth of resources from home."
+       ]
+      },
+      {
+       "cue": "however / students / need / face-to-face interaction / with / teachers",
+       "vi": "Tuy nhiên, học sinh cần tương tác trực tiếp với giáo viên.",
+       "a": [
+        "However, students need face-to-face interaction with teachers.",
+        "However, students need face-to-face interaction with their teachers.",
+        "However, students need the face-to-face interaction with teachers."
+       ]
+      },
+      {
+       "cue": "study / online / require / lot / self-discipline",
+       "vi": "Học trực tuyến đòi hỏi tính tự giác cao.",
+       "a": [
+        "Studying online requires a lot of self-discipline."
+       ]
+      },
+      {
+       "cue": "many subjects / not / can / be / teach / without / hands-on practice",
+       "vi": "Nhiều môn học không thể dạy nếu thiếu thực hành.",
+       "a": [
+        "Many subjects cannot be taught without hands-on practice.",
+        "Many subjects can't be taught without hands-on practice.",
+        "Many subjects can not be taught without hands-on practice."
+       ]
+      },
+      {
+       "cue": "in / future / more lectures / be / record / but / campus / remain / essential",
+       "vi": "Trong tương lai, nhiều bài giảng hơn sẽ được ghi lại, nhưng khuôn viên trường vẫn sẽ thiết yếu.",
+       "a": [
+        "In the future, more lectures will be recorded, but the campus will remain essential.",
+        "In the future, more lectures will be recorded, but campus will remain essential.",
+        "In the future, more lectures will be recorded, but campuses will remain essential.",
+        "In the future, more lectures will be recorded, but the campus remains essential."
+       ]
       }
      ]
     }

@@ -805,7 +805,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
+   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -834,6 +834,77 @@ window.LT_KN = {
       "Plastic ends up in huge [[dumps]] outside cities.",
       "No part of our environment has escaped [[pollution]].",
       "Chimneys fill the air with [[poisonous fumes]]."
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết câu từ gợi ý",
+     "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
+     "items": [
+      {
+       "cue": "pollution / air and water / reach / critical level / in / recent years",
+       "vi": "Ô nhiễm không khí và nước đã đến mức nghiêm trọng trong những năm gần đây.",
+       "a": [
+        "The pollution of air and water has reached a critical level in recent years.",
+        "Pollution of air and water has reached a critical level in recent years.",
+        "The pollution of the air and water has reached a critical level in recent years."
+       ]
+      },
+      {
+       "cue": "many factories / release / industrial waste / into / rivers",
+       "vi": "Nhiều nhà máy xả chất thải công nghiệp ra sông.",
+       "a": [
+        "Many factories release industrial waste into rivers.",
+        "Many factories release industrial waste into the rivers.",
+        "Many factories are releasing industrial waste into rivers."
+       ]
+      },
+      {
+       "cue": "although / there / be / environmental laws / they / be / not / always / follow",
+       "vi": "Mặc dù có luật môi trường, chúng không phải lúc nào cũng được tuân thủ.",
+       "a": [
+        "Although there are environmental laws, they are not always followed.",
+        "Although there are environmental laws, they aren't always followed."
+       ]
+      },
+      {
+       "cue": "burn / fossil fuels / put / carbon dioxide / into / atmosphere",
+       "vi": "Việc đốt nhiên liệu hoá thạch thải khí CO₂ vào khí quyển.",
+       "a": [
+        "Burning fossil fuels puts carbon dioxide into the atmosphere."
+       ]
+      },
+      {
+       "cue": "despite / be / convenient / single-use plastic / harm / environment",
+       "vi": "Dù tiện lợi, nhựa dùng một lần gây hại cho môi trường.",
+       "a": [
+        "Despite being convenient, single-use plastic harms the environment."
+       ]
+      },
+      {
+       "cue": "individuals / should / recycle / paper / and / use / reusable bags",
+       "vi": "Mỗi cá nhân nên tái chế giấy và dùng túi tái sử dụng.",
+       "a": [
+        "Individuals should recycle paper and use reusable bags."
+       ]
+      },
+      {
+       "cue": "governments / should / impose / strict laws / companies / that / pollute",
+       "vi": "Chính phủ nên áp dụng luật nghiêm với các công ty gây ô nhiễm.",
+       "a": [
+        "Governments should impose strict laws on companies that pollute.",
+        "Governments should impose strict laws on the companies that pollute.",
+        "The governments should impose strict laws on companies that pollute."
+       ]
+      },
+      {
+       "cue": "in conclusion / this problem / can / be / reduce / if / countries / work / together",
+       "vi": "Tóm lại, vấn đề này có thể giảm bớt nếu các nước cùng hợp tác.",
+       "a": [
+        "In conclusion, this problem can be reduced if countries work together.",
+        "In conclusion, this problem can be reduced if the countries work together."
+       ]
+      }
      ]
     }
    ]
