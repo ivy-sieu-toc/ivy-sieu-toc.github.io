@@ -799,7 +799,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -867,6 +867,112 @@ window.LT_KN = {
        "vi": "Nhìn chung, lịch sinh hoạt này đem lại cho tôi cảm giác rất hài lòng.",
        "a": [
         "Overall, my routine gives me a great sense of satisfaction."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "I / usually / wake up / six / and / brush / my teeth",
+       "vi": "Tôi thường thức dậy lúc sáu giờ và đánh răng.",
+       "a": [
+        "I usually wake up at six and brush my teeth.",
+        "I usually wake up at six and I brush my teeth.",
+        "I usually wake up at six o'clock and brush my teeth.",
+        "I usually wake up at six o'clock and I brush my teeth."
+       ]
+      },
+      {
+       "cue": "after / quick breakfast / I / cycle / school",
+       "vi": "Sau bữa sáng nhanh, tôi đạp xe đến trường.",
+       "a": [
+        "After a quick breakfast, I cycle to school."
+       ]
+      },
+      {
+       "cue": "my classes / start / seven / and / finish / half past eleven",
+       "vi": "Các tiết học của tôi bắt đầu lúc bảy giờ và kết thúc lúc mười một rưỡi.",
+       "a": [
+        "My classes start at seven and finish at half past eleven.",
+        "My classes start at seven and they finish at half past eleven."
+       ]
+      },
+      {
+       "cue": "afternoon / I / help / my mum / household chores",
+       "vi": "Buổi chiều, tôi giúp mẹ làm việc nhà.",
+       "a": [
+        "In the afternoon, I help my mum with the household chores.",
+        "In the afternoon, I help my mum with household chores.",
+        "In the afternoon, I help my mum do the household chores.",
+        "In the afternoon, I help my mum do household chores."
+       ]
+      },
+      {
+       "cue": "my father / not / often / have / time / cook",
+       "vi": "Bố tôi không thường có thời gian nấu ăn.",
+       "a": [
+        "My father does not often have time to cook."
+       ]
+      },
+      {
+       "cue": "my sister / usually / walk / school / but / today / she / take / bus",
+       "vi": "Chị tôi thường đi bộ đến trường nhưng hôm nay chị đang đi xe buýt.",
+       "a": [
+        "My sister usually walks to school, but today she is taking the bus.",
+        "My sister usually walks to school, but today she is taking a bus."
+       ]
+      },
+      {
+       "cue": "I / be / keen / play / badminton / my friends",
+       "vi": "Tôi rất thích chơi cầu lông với bạn bè.",
+       "a": [
+        "I am keen on playing badminton with my friends.",
+        "I'm keen on playing badminton with my friends."
+       ]
+      },
+      {
+       "cue": "play / sports / regularly / help / me / keep fit",
+       "vi": "Chơi thể thao đều đặn giúp tôi giữ dáng khoẻ mạnh.",
+       "a": [
+        "Playing sports regularly helps me keep fit.",
+        "Playing sports regularly helps me to keep fit."
+       ]
+      },
+      {
+       "cue": "Sundays / I / sleep in / and / have / late breakfast",
+       "vi": "Vào Chủ nhật, tôi ngủ nướng và ăn sáng muộn.",
+       "a": [
+        "On Sundays, I sleep in and have a late breakfast.",
+        "On Sundays, I sleep in and I have a late breakfast."
+       ]
+      },
+      {
+       "cue": "I / never / go / bed / before / finish / my homework",
+       "vi": "Tôi không bao giờ đi ngủ trước khi làm xong bài tập.",
+       "a": [
+        "I never go to bed before finishing my homework.",
+        "I never go to bed before I finish my homework.",
+        "I never go to bed before I have finished my homework."
+       ]
+      },
+      {
+       "cue": "evening / my family / watch / TV / together / after dinner",
+       "vi": "Buổi tối, gia đình tôi xem TV cùng nhau sau bữa tối.",
+       "a": [
+        "In the evening, my family watches TV together after dinner.",
+        "In the evening, my family watch TV together after dinner."
+       ]
+      },
+      {
+       "cue": "healthy routine / give / me / more energy / study",
+       "vi": "Một lịch sinh hoạt lành mạnh cho tôi thêm năng lượng để học.",
+       "a": [
+        "A healthy routine gives me more energy to study.",
+        "A healthy routine gives me more energy for studying."
        ]
       }
      ]

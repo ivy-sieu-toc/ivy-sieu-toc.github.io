@@ -935,7 +935,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -1004,6 +1004,104 @@ window.LT_KN = {
        "a": [
         "If we do not act now, more species will disappear.",
         "If we don't act now, more species will disappear."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "there / be / number / factors / contribute / this problem",
+       "vi": "Có một số yếu tố góp phần gây ra vấn đề này.",
+       "a": [
+        "There are a number of factors contributing to this problem.",
+        "There are a number of factors that contribute to this problem.",
+        "There are a number of factors which contribute to this problem."
+       ]
+      },
+      {
+       "cue": "first reason / be / animals / lose / their natural habitats",
+       "vi": "Lý do đầu tiên là động vật đang mất môi trường sống tự nhiên.",
+       "a": [
+        "The first reason is that animals are losing their natural habitats.",
+        "The first reason is that animals have lost their natural habitats."
+       ]
+      },
+      {
+       "cue": "large areas / forest / be / cut down / make / space / farming",
+       "vi": "Nhiều khu rừng rộng lớn bị chặt để lấy đất làm nông nghiệp.",
+       "a": [
+        "Large areas of forest are cut down to make space for farming.",
+        "Large areas of forest are being cut down to make space for farming.",
+        "Large areas of forest have been cut down to make space for farming."
+       ]
+      },
+      {
+       "cue": "industrial waste / pollute / rivers / where / fish / live",
+       "vi": "Chất thải công nghiệp làm ô nhiễm những con sông nơi cá sinh sống.",
+       "a": [
+        "Industrial waste pollutes the rivers where fish live.",
+        "Industrial waste pollutes rivers where fish live."
+       ]
+      },
+      {
+       "cue": "another / contributing factor / be / illegal hunting",
+       "vi": "Một yếu tố góp phần khác là săn bắn trái phép.",
+       "a": [
+        "Another contributing factor is illegal hunting."
+       ]
+      },
+      {
+       "cue": "poachers / kill / rhinos / order / sell / their horns",
+       "vi": "Những kẻ săn trộm giết tê giác để bán sừng của chúng.",
+       "a": [
+        "Poachers kill rhinos in order to sell their horns."
+       ]
+      },
+      {
+       "cue": "sea turtles / often / die / because / they / eat / plastic bags",
+       "vi": "Rùa biển thường chết vì chúng ăn phải túi ni lông.",
+       "a": [
+        "Sea turtles often die because they eat plastic bags."
+       ]
+      },
+      {
+       "cue": "several measures / could / be / take / tackle / this issue",
+       "vi": "Có thể thực hiện một số biện pháp để giải quyết vấn đề này.",
+       "a": [
+        "Several measures could be taken to tackle this issue."
+       ]
+      },
+      {
+       "cue": "people / who / hunt / endangered animals / should / pay / heavy fines",
+       "vi": "Những người săn động vật nguy cấp nên bị phạt tiền nặng.",
+       "a": [
+        "People who hunt endangered animals should pay heavy fines."
+       ]
+      },
+      {
+       "cue": "if / people / stop / buy / ivory products / fewer elephants / be / kill",
+       "vi": "Nếu mọi người ngừng mua sản phẩm từ ngà voi, sẽ có ít voi bị giết hơn.",
+       "a": [
+        "If people stop buying ivory products, fewer elephants will be killed.",
+        "If people stopped buying ivory products, fewer elephants would be killed."
+       ]
+      },
+      {
+       "cue": "national parks / provide / safe place / animals / breed",
+       "vi": "Vườn quốc gia mang lại nơi an toàn để động vật sinh sản.",
+       "a": [
+        "National parks provide a safe place for animals to breed."
+       ]
+      },
+      {
+       "cue": "in conclusion / this problem / can / be / tackle / by / stricter laws / better education",
+       "vi": "Tóm lại, vấn đề này có thể được giải quyết bằng luật nghiêm hơn và giáo dục tốt hơn.",
+       "a": [
+        "In conclusion, this problem can be tackled by stricter laws and better education."
        ]
       }
      ]

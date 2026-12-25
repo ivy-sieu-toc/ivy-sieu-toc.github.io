@@ -834,7 +834,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -899,6 +899,100 @@ window.LT_KN = {
         "By 2025, IT had reached 38%, compared to only 15% for teaching.",
         "By 2025, IT reached 38%, compared with only 15% for teaching.",
         "By 2025, IT reached 38%, compared to only 15% for teaching."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "graph / compare / percentage / graduates / who / work / three fields",
+       "vi": "Biểu đồ so sánh tỉ lệ sinh viên tốt nghiệp làm việc trong ba lĩnh vực.",
+       "a": [
+        "The graph compares the percentage of graduates who worked in three fields.",
+        "The graph compares the percentage of graduates who work in three fields."
+       ]
+      },
+      {
+       "cue": "overall / teaching / become / less popular / while / other two careers / grow",
+       "vi": "Nhìn chung, nghề dạy học kém phổ biến hơn, còn hai nghề kia tăng lên.",
+       "a": [
+        "Overall, teaching became less popular, while the other two careers grew."
+       ]
+      },
+      {
+       "cue": "at / beginning / period / teaching / be / most popular choice",
+       "vi": "Vào đầu giai đoạn, dạy học là lựa chọn phổ biến nhất.",
+       "a": [
+        "At the beginning of the period, teaching was the most popular choice."
+       ]
+      },
+      {
+       "cue": "in 2005 / only 10% / graduates / choose / career / IT",
+       "vi": "Năm 2005, chỉ 10% sinh viên tốt nghiệp chọn nghề IT.",
+       "a": [
+        "In 2005, only 10% of graduates chose a career in IT.",
+        "In 2005, only 10% of the graduates chose a career in IT."
+       ]
+      },
+      {
+       "cue": "teaching / start / 25% / and / then / fall / 15%",
+       "vi": "Nghề dạy học bắt đầu ở mức 25% rồi giảm xuống 15%.",
+       "a": [
+        "Teaching started at 25% and then fell to 15%."
+       ]
+      },
+      {
+       "cue": "figure / healthcare / rise / from / 15% / 26%",
+       "vi": "Số liệu của ngành y tế tăng từ 15% lên 26%.",
+       "a": [
+        "The figure for healthcare rose from 15% to 26%."
+       ]
+      },
+      {
+       "cue": "there / be / dramatic increase / proportion / graduates / IT",
+       "vi": "Tỉ lệ sinh viên tốt nghiệp trong ngành IT tăng mạnh.",
+       "a": [
+        "There was a dramatic increase in the proportion of graduates in IT."
+       ]
+      },
+      {
+       "cue": "in 2015 / teaching / and / healthcare / be / equal / 20%",
+       "vi": "Năm 2015, dạy học và y tế bằng nhau ở mức 20%.",
+       "a": [
+        "In 2015, teaching and healthcare were equal at 20%."
+       ]
+      },
+      {
+       "cue": "after 2015 / healthcare / be / more popular / teaching",
+       "vi": "Sau năm 2015, ngành y tế phổ biến hơn nghề dạy học.",
+       "a": [
+        "After 2015, healthcare was more popular than teaching.",
+        "After 2015, healthcare became more popular than teaching."
+       ]
+      },
+      {
+       "cue": "percentage / IT graduates / continue / rise / reach / 30% / in 2020",
+       "vi": "Tỉ lệ sinh viên chọn IT tiếp tục tăng, đạt 30% vào năm 2020.",
+       "a": [
+        "The percentage of IT graduates continued to rise, reaching 30% in 2020."
+       ]
+      },
+      {
+       "cue": "figure / IT / in 2025 / be / almost / four times / higher / in 2005",
+       "vi": "Số liệu của IT năm 2025 cao gấp gần bốn lần năm 2005.",
+       "a": [
+        "The figure for IT in 2025 was almost four times higher than in 2005."
+       ]
+      },
+      {
+       "cue": "at / end / period / teaching / be / least popular / three careers",
+       "vi": "Vào cuối giai đoạn, dạy học là nghề ít phổ biến nhất trong ba nghề.",
+       "a": [
+        "At the end of the period, teaching was the least popular of the three careers."
        ]
       }
      ]

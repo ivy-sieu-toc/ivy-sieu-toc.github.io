@@ -872,7 +872,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -942,6 +942,102 @@ window.LT_KN = {
         "In conclusion, choosing public transport helps people to save money.",
         "In conclusion, choosing public transport will help people save money.",
         "In conclusion, choosing public transport will help people to save money."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "many cities / today / streets / be / full / cars / motorbikes",
+       "vi": "Ở nhiều thành phố ngày nay, đường phố đầy ô tô và xe máy.",
+       "a": [
+        "In many cities today, the streets are full of cars and motorbikes.",
+        "In many cities today, streets are full of cars and motorbikes."
+       ]
+      },
+      {
+       "cue": "some people / argue / everyone / should / travel / by / bus",
+       "vi": "Một số người cho rằng mọi người nên đi lại bằng xe buýt.",
+       "a": [
+        "Some people argue that everyone should travel by bus."
+       ]
+      },
+      {
+       "cue": "one bus / can / carry / many / more passengers / one car",
+       "vi": "Một chiếc xe buýt có thể chở nhiều hành khách hơn một chiếc ô tô rất nhiều.",
+       "a": [
+        "One bus can carry many more passengers than one car."
+       ]
+      },
+      {
+       "cue": "exhaust fumes / private cars / cause / serious air pollution",
+       "vi": "Khói thải từ ô tô cá nhân gây ô nhiễm không khí nghiêm trọng.",
+       "a": [
+        "Exhaust fumes from private cars cause serious air pollution."
+       ]
+      },
+      {
+       "cue": "if / more people / take / metro / roads / be / less crowded",
+       "vi": "Nếu có thêm nhiều người đi tàu điện, đường sẽ bớt đông.",
+       "a": [
+        "If more people took the metro, the roads would be less crowded.",
+        "If more people take the metro, the roads will be less crowded."
+       ]
+      },
+      {
+       "cue": "another reason / be / public transport / be / cheaper / drive / car",
+       "vi": "Một lý do khác là phương tiện công cộng rẻ hơn lái ô tô.",
+       "a": [
+        "Another reason is that public transport is cheaper than driving a car."
+       ]
+      },
+      {
+       "cue": "people / who / walk / bus stop / every day / become / healthier",
+       "vi": "Những người đi bộ đến trạm xe buýt mỗi ngày trở nên khoẻ hơn.",
+       "a": [
+        "People who walk to the bus stop every day become healthier.",
+        "People who walk to the bus stop every day will become healthier."
+       ]
+      },
+      {
+       "cue": "passengers / can / read / book / while / travel / work",
+       "vi": "Hành khách có thể đọc sách trong khi đi làm.",
+       "a": [
+        "Passengers can read a book while travelling to work.",
+        "Passengers can read a book while they are travelling to work.",
+        "Passengers can read a book while they travel to work."
+       ]
+      },
+      {
+       "cue": "some rural areas / buses / not / run / regularly",
+       "vi": "Ở một số vùng nông thôn, xe buýt không chạy thường xuyên.",
+       "a": [
+        "In some rural areas, buses do not run regularly."
+       ]
+      },
+      {
+       "cue": "although / cars / offer / more privacy / they / take up / too much space",
+       "vi": "Mặc dù ô tô riêng tư hơn, chúng chiếm quá nhiều không gian.",
+       "a": [
+        "Although cars offer more privacy, they take up too much space."
+       ]
+      },
+      {
+       "cue": "governments / should / invest / modern public transport systems",
+       "vi": "Chính phủ nên đầu tư vào hệ thống giao thông công cộng hiện đại.",
+       "a": [
+        "Governments should invest in modern public transport systems."
+       ]
+      },
+      {
+       "cue": "ticket prices / should / be / reduce / encourage / more people / use / buses",
+       "vi": "Giá vé nên được giảm để khuyến khích nhiều người đi xe buýt hơn.",
+       "a": [
+        "Ticket prices should be reduced to encourage more people to use buses."
        ]
       }
      ]

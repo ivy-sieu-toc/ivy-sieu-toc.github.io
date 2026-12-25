@@ -852,7 +852,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -917,6 +917,102 @@ window.LT_KN = {
        "a": [
         "In conclusion, regular exercise and a healthy diet can solve this problem.",
         "In conclusion, regular exercise and healthy diet can solve this problem."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "this essay / discuss / main causes / and / suggest / some solutions",
+       "vi": "Bài viết này sẽ bàn về các nguyên nhân chính và đề xuất vài giải pháp.",
+       "a": [
+        "This essay will discuss the main causes and suggest some solutions.",
+        "This essay will discuss the main causes and will suggest some solutions.",
+        "This essay discusses the main causes and suggests some solutions."
+       ]
+      },
+      {
+       "cue": "there / be / two main reasons / why / children / be / unfit",
+       "vi": "Có hai lý do chính khiến trẻ em kém thể lực.",
+       "a": [
+        "There are two main reasons why children are unfit."
+       ]
+      },
+      {
+       "cue": "sugary drinks / be / cheap / and / easy / buy",
+       "vi": "Đồ uống có đường rẻ và dễ mua.",
+       "a": [
+        "Sugary drinks are cheap and easy to buy."
+       ]
+      },
+      {
+       "cue": "as a result / more and more children / become / overweight",
+       "vi": "Kết quả là ngày càng nhiều trẻ em bị thừa cân.",
+       "a": [
+        "As a result, more and more children are becoming overweight.",
+        "As a result, more and more children become overweight.",
+        "As a result, more and more children have become overweight."
+       ]
+      },
+      {
+       "cue": "children / spend / hours / sit / front / screens",
+       "vi": "Trẻ em dành hàng giờ ngồi trước màn hình.",
+       "a": [
+        "Children spend hours sitting in front of screens."
+       ]
+      },
+      {
+       "cue": "many students / have / so / much homework / that / they / rarely / play / outside",
+       "vi": "Nhiều học sinh có nhiều bài tập đến mức hiếm khi chơi ngoài trời.",
+       "a": [
+        "Many students have so much homework that they rarely play outside."
+       ]
+      },
+      {
+       "cue": "past / most children / walk / or / cycle / school",
+       "vi": "Ngày xưa, hầu hết trẻ em đi bộ hoặc đạp xe đến trường.",
+       "a": [
+        "In the past, most children walked or cycled to school."
+       ]
+      },
+      {
+       "cue": "however / there / be / some measures / that / can / be / take",
+       "vi": "Tuy nhiên, có một số biện pháp có thể thực hiện.",
+       "a": [
+        "However, there are some measures that can be taken."
+       ]
+      },
+      {
+       "cue": "parents / should / provide / healthy meals / plenty / vegetables",
+       "vi": "Cha mẹ nên cung cấp bữa ăn lành mạnh có nhiều rau.",
+       "a": [
+        "Parents should provide healthy meals with plenty of vegetables."
+       ]
+      },
+      {
+       "cue": "if / parents / set / good example / children / develop / better eating habits",
+       "vi": "Nếu cha mẹ làm gương tốt, trẻ sẽ hình thành thói quen ăn uống tốt hơn.",
+       "a": [
+        "If parents set a good example, children will develop better eating habits."
+       ]
+      },
+      {
+       "cue": "schools / should / not / sell / junk food / their canteens",
+       "vi": "Trường học không nên bán đồ ăn vặt trong căng tin.",
+       "a": [
+        "Schools should not sell junk food in their canteens."
+       ]
+      },
+      {
+       "cue": "children / be / more likely / exercise / if / they / enjoy / activity",
+       "vi": "Trẻ dễ tập thể dục hơn nếu chúng thích hoạt động đó.",
+       "a": [
+        "Children are more likely to exercise if they enjoy the activity.",
+        "Children will be more likely to exercise if they enjoy the activity."
        ]
       }
      ]

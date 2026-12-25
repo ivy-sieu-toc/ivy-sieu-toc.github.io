@@ -843,7 +843,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -908,6 +908,103 @@ window.LT_KN = {
        "a": [
         "In conclusion, this problem can be reduced if countries work together.",
         "In conclusion, this problem can be reduced if the countries work together."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "this essay / examine / main causes / pollution / and / suggest / some solutions",
+       "vi": "Bài viết này sẽ xem xét các nguyên nhân chính gây ô nhiễm và đề xuất vài giải pháp.",
+       "a": [
+        "This essay will examine the main causes of pollution and suggest some solutions.",
+        "This essay will examine the main causes of pollution and will suggest some solutions.",
+        "This essay examines the main causes of pollution and suggests some solutions."
+       ]
+      },
+      {
+       "cue": "it / take / millions / years / environment / recover",
+       "vi": "Môi trường mất hàng triệu năm để phục hồi.",
+       "a": [
+        "It takes millions of years for the environment to recover.",
+        "It may take millions of years for the environment to recover.",
+        "It will take millions of years for the environment to recover."
+       ]
+      },
+      {
+       "cue": "toxic substances / from / factories / kill / fish / and / other animals",
+       "vi": "Chất độc từ các nhà máy giết chết cá và các loài vật khác.",
+       "a": [
+        "Toxic substances from factories kill fish and other animals.",
+        "Toxic substances from the factories kill fish and other animals."
+       ]
+      },
+      {
+       "cue": "another / major cause / be / our daily lifestyle",
+       "vi": "Một nguyên nhân lớn khác là lối sống hằng ngày của chúng ta.",
+       "a": [
+        "Another major cause is our daily lifestyle."
+       ]
+      },
+      {
+       "cue": "almost / everything / we / buy / come / plastic packaging",
+       "vi": "Hầu hết mọi thứ chúng ta mua đều có bao bì nhựa.",
+       "a": [
+        "Almost everything we buy comes in plastic packaging.",
+        "Almost everything that we buy comes in plastic packaging."
+       ]
+      },
+      {
+       "cue": "millions / plastic bottles / end up / ocean / every year",
+       "vi": "Hàng triệu chai nhựa trôi ra đại dương mỗi năm.",
+       "a": [
+        "Millions of plastic bottles end up in the ocean every year."
+       ]
+      },
+      {
+       "cue": "there / be / several ways / tackle / this problem",
+       "vi": "Có một số cách để giải quyết vấn đề này.",
+       "a": [
+        "There are several ways to tackle this problem."
+       ]
+      },
+      {
+       "cue": "people / should / cycle / instead / use / private cars",
+       "vi": "Mọi người nên đạp xe thay vì dùng ô tô cá nhân.",
+       "a": [
+        "People should cycle instead of using private cars."
+       ]
+      },
+      {
+       "cue": "small actions / can / make / big difference / if / everyone / join in",
+       "vi": "Những hành động nhỏ có thể tạo khác biệt lớn nếu mọi người cùng tham gia.",
+       "a": [
+        "Small actions can make a big difference if everyone joins in."
+       ]
+      },
+      {
+       "cue": "companies / that / break / rules / should / be / fine",
+       "vi": "Những công ty vi phạm quy định nên bị phạt tiền.",
+       "a": [
+        "Companies that break the rules should be fined."
+       ]
+      },
+      {
+       "cue": "governments / should / invest / alternative energy / such / solar power",
+       "vi": "Chính phủ nên đầu tư vào năng lượng thay thế như điện mặt trời.",
+       "a": [
+        "Governments should invest in alternative energy such as solar power."
+       ]
+      },
+      {
+       "cue": "because / pollution / cross / borders / countries / must / cooperate / reduce / emissions",
+       "vi": "Vì ô nhiễm lan qua biên giới, các nước phải hợp tác để giảm khí thải.",
+       "a": [
+        "Because pollution crosses borders, countries must cooperate to reduce emissions."
        ]
       }
      ]

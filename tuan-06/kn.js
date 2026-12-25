@@ -816,7 +816,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -889,6 +889,113 @@ window.LT_KN = {
         "In conclusion, families should set a budget, which would reduce stress.",
         "In conclusion, families should set a budget, which reduces stress.",
         "In conclusion, families should set a budget, which can reduce stress."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "celebrations / such / Tet / use / be / simple family occasions",
+       "vi": "Những dịp lễ như Tết từng là các dịp sum họp gia đình giản dị.",
+       "a": [
+        "Celebrations such as Tet used to be simple family occasions."
+       ]
+      },
+      {
+       "cue": "nowadays / shops / try / make / large profits / during / festivals",
+       "vi": "Ngày nay, các cửa hàng cố kiếm lợi nhuận lớn trong các dịp lễ.",
+       "a": [
+        "Nowadays, shops try to make large profits during festivals.",
+        "Nowadays, shops try to make large profits during the festivals.",
+        "Nowadays, shops are trying to make large profits during festivals.",
+        "Nowadays, shops are trying to make large profits during the festivals."
+       ]
+      },
+      {
+       "cue": "as a result / many people / forget / real reasons / behind / these events",
+       "vi": "Kết quả là nhiều người quên mất lý do thật sự đằng sau những sự kiện này.",
+       "a": [
+        "As a result, many people forget the real reasons behind these events.",
+        "As a result, many people have forgotten the real reasons behind these events."
+       ]
+      },
+      {
+       "cue": "many families / feel / they / must / buy / new clothes / everyone",
+       "vi": "Nhiều gia đình cảm thấy họ phải mua quần áo mới cho mọi người.",
+       "a": [
+        "Many families feel that they must buy new clothes for everyone.",
+        "Many families feel they must buy new clothes for everyone."
+       ]
+      },
+      {
+       "cue": "instead / be / time / joy / holiday / become / period / stress",
+       "vi": "Thay vì là khoảng thời gian vui vẻ, kỳ nghỉ trở thành giai đoạn căng thẳng.",
+       "a": [
+        "Instead of being a time of joy, the holiday becomes a period of stress."
+       ]
+      },
+      {
+       "cue": "most significant problem / be / young people / know / little / their traditions",
+       "vi": "Vấn đề đáng kể nhất là người trẻ biết rất ít về truyền thống của mình.",
+       "a": [
+        "The most significant problem is that young people know little about their traditions."
+       ]
+      },
+      {
+       "cue": "large amounts / food / be / throw away / after / Tet",
+       "vi": "Một lượng lớn thức ăn bị vứt bỏ sau Tết.",
+       "a": [
+        "Large amounts of food are thrown away after Tet."
+       ]
+      },
+      {
+       "cue": "first / schools / should / teach / students / meaning / each festival",
+       "vi": "Trước hết, trường học nên dạy học sinh về ý nghĩa của mỗi lễ hội.",
+       "a": [
+        "First, schools should teach students about the meaning of each festival.",
+        "First, schools should teach students the meaning of each festival."
+       ]
+      },
+      {
+       "cue": "wrap / banh chung / together / help / strengthen / family bonds",
+       "vi": "Cùng nhau gói bánh chưng giúp thắt chặt tình cảm gia đình.",
+       "a": [
+        "Wrapping banh chung together helps to strengthen family bonds.",
+        "Wrapping banh chung together helps strengthen family bonds.",
+        "Wrapping banh chung together can help to strengthen family bonds.",
+        "Wrapping banh chung together can help strengthen family bonds."
+       ]
+      },
+      {
+       "cue": "visit / grandparents / be / more meaningful / give / expensive presents",
+       "vi": "Đi thăm ông bà có ý nghĩa hơn việc tặng quà đắt tiền.",
+       "a": [
+        "Visiting grandparents is more meaningful than giving expensive presents.",
+        "Visiting our grandparents is more meaningful than giving expensive presents.",
+        "Visiting your grandparents is more meaningful than giving expensive presents."
+       ]
+      },
+      {
+       "cue": "secondly / families / should / limit / number / gifts / they / buy",
+       "vi": "Thứ hai, các gia đình nên giới hạn số quà họ mua.",
+       "a": [
+        "Secondly, families should limit the number of gifts they buy.",
+        "Secondly, families should limit the number of gifts that they buy.",
+        "Secondly, families should limit the number of gifts which they buy."
+       ]
+      },
+      {
+       "cue": "if / people / spend / less / gifts / festivals / bring / families / closer",
+       "vi": "Nếu mọi người chi ít tiền hơn cho quà, lễ hội sẽ gắn kết các gia đình.",
+       "a": [
+        "If people spend less on gifts, festivals will bring families closer .",
+        "If people spend less on gifts, festivals will bring families closer together.",
+        "If people spent less on gifts, festivals would bring families closer .",
+        "If people spent less on gifts, festivals would bring families closer together."
        ]
       }
      ]

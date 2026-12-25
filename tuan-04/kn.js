@@ -822,7 +822,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -888,6 +888,103 @@ window.LT_KN = {
         "In conclusion, screen time should be limited by parents.",
         "In conclusion, the screen time should be limited by parents.",
         "In conclusion, screen time should be limited by the parents."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "this essay / discuss / both / benefits / drawbacks / this trend",
+       "vi": "Bài viết này sẽ bàn về cả lợi ích và hạn chế của xu hướng này.",
+       "a": [
+        "This essay will discuss both the benefits and drawbacks of this trend.",
+        "This essay will discuss both the benefits and the drawbacks of this trend.",
+        "This essay discusses both the benefits and drawbacks of this trend.",
+        "This essay discusses both the benefits and the drawbacks of this trend."
+       ]
+      },
+      {
+       "cue": "many children / spend / several hours / day / play / video games",
+       "vi": "Nhiều trẻ em dành vài tiếng mỗi ngày để chơi trò chơi điện tử.",
+       "a": [
+        "Many children spend several hours a day playing video games.",
+        "Many children spend several hours per day playing video games.",
+        "Many children spend several hours each day playing video games.",
+        "Many children spend several hours every day playing video games."
+       ]
+      },
+      {
+       "cue": "firstly / games / be / good way / relax / after / school",
+       "vi": "Thứ nhất, trò chơi là một cách hay để thư giãn sau giờ học.",
+       "a": [
+        "Firstly, games are a good way to relax after school."
+       ]
+      },
+      {
+       "cue": "strategy games / can / improve / children's problem-solving skills",
+       "vi": "Trò chơi chiến thuật có thể cải thiện kỹ năng giải quyết vấn đề của trẻ.",
+       "a": [
+        "Strategy games can improve children's problem-solving skills."
+       ]
+      },
+      {
+       "cue": "players / have / communicate / each other / order / win",
+       "vi": "Người chơi phải giao tiếp với nhau để chiến thắng.",
+       "a": [
+        "Players have to communicate with each other in order to win."
+       ]
+      },
+      {
+       "cue": "in addition / educational games / make / learning English / more enjoyable",
+       "vi": "Ngoài ra, các trò chơi giáo dục làm cho việc học tiếng Anh thú vị hơn.",
+       "a": [
+        "In addition, educational games make learning English more enjoyable."
+       ]
+      },
+      {
+       "cue": "most serious problem / be / games / can / be / addictive",
+       "vi": "Vấn đề nghiêm trọng nhất là trò chơi có thể gây nghiện.",
+       "a": [
+        "The most serious problem is that games can be addictive."
+       ]
+      },
+      {
+       "cue": "children / who / not / sleep / enough / cannot / concentrate / school",
+       "vi": "Những đứa trẻ ngủ không đủ giấc không thể tập trung ở trường.",
+       "a": [
+        "Children who do not sleep enough cannot concentrate at school."
+       ]
+      },
+      {
+       "cue": "some games / contain / violent content / which / be / not / suitable / children",
+       "vi": "Một số trò chơi có nội dung bạo lực, không phù hợp với trẻ em.",
+       "a": [
+        "Some games contain violent content, which is not suitable for children."
+       ]
+      },
+      {
+       "cue": "play / games / too much / can / result / isolation",
+       "vi": "Chơi trò chơi quá nhiều có thể dẫn đến sự cô lập.",
+       "a": [
+        "Playing games too much can result in isolation."
+       ]
+      },
+      {
+       "cue": "parents / should / choose / suitable games / their children",
+       "vi": "Cha mẹ nên chọn trò chơi phù hợp cho con.",
+       "a": [
+        "Parents should choose suitable games for their children."
+       ]
+      },
+      {
+       "cue": "although / video games / be / fun / they / should / not / replace / outdoor activities",
+       "vi": "Mặc dù trò chơi điện tử vui, chúng không nên thay thế hoạt động ngoài trời.",
+       "a": [
+        "Although video games are fun, they should not replace outdoor activities."
        ]
       }
      ]

@@ -789,7 +789,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -854,6 +854,103 @@ window.LT_KN = {
        "vi": "Tóm lại, trường học nên cho học sinh nhiều cơ hội làm việc nhóm hơn.",
        "a": [
         "In conclusion, schools should give students more opportunities to work in teams."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "today / people / be / often / expect / work / teams",
+       "vi": "Ngày nay, mọi người thường được kỳ vọng làm việc theo nhóm.",
+       "a": [
+        "Today, people are often expected to work in teams."
+       ]
+      },
+      {
+       "cue": "firstly / teamwork / can / improve / way / students / learn",
+       "vi": "Thứ nhất, làm việc nhóm có thể cải thiện cách học sinh học tập.",
+       "a": [
+        "Firstly, teamwork can improve the way students learn.",
+        "Firstly, teamwork can improve the way that students learn.",
+        "Firstly, teamwork can improve the way in which students learn."
+       ]
+      },
+      {
+       "cue": "two people / can / solve / problem / faster / one person",
+       "vi": "Hai người có thể giải quyết vấn đề nhanh hơn một người.",
+       "a": [
+        "Two people can solve a problem faster than one person."
+       ]
+      },
+      {
+       "cue": "shy students / may / feel / more confident / when / they / work / small groups",
+       "vi": "Học sinh nhút nhát có thể tự tin hơn khi làm việc trong nhóm nhỏ.",
+       "a": [
+        "Shy students may feel more confident when they work in small groups."
+       ]
+      },
+      {
+       "cue": "example / we / prepare / presentation / recycling / last week",
+       "vi": "Ví dụ, tuần trước chúng tôi đã chuẩn bị một bài thuyết trình về tái chế.",
+       "a": [
+        "For example, we prepared a presentation about recycling last week.",
+        "For example, we prepared a presentation on recycling last week."
+       ]
+      },
+      {
+       "cue": "I / learn / lot / from / my classmates' ideas",
+       "vi": "Tôi đã học được nhiều điều từ ý tưởng của các bạn cùng lớp.",
+       "a": [
+        "I learned a lot from my classmates' ideas.",
+        "I learnt a lot from my classmates' ideas.",
+        "I have learned a lot from my classmates' ideas.",
+        "I have learnt a lot from my classmates' ideas."
+       ]
+      },
+      {
+       "cue": "secondly / teamwork / be / essential / modern workplace",
+       "vi": "Thứ hai, làm việc nhóm rất cần thiết ở nơi làm việc hiện đại.",
+       "a": [
+        "Secondly, teamwork is essential in the modern workplace."
+       ]
+      },
+      {
+       "cue": "most projects / be / too / complex / one person / complete",
+       "vi": "Hầu hết các dự án quá phức tạp để một người hoàn thành.",
+       "a": [
+        "Most projects are too complex for one person to complete."
+       ]
+      },
+      {
+       "cue": "doctors / and / nurses / have / work / closely / together / save / lives",
+       "vi": "Bác sĩ và y tá phải phối hợp chặt chẽ để cứu người.",
+       "a": [
+        "Doctors and nurses have to work closely together to save lives."
+       ]
+      },
+      {
+       "cue": "each member / should / take on / different role",
+       "vi": "Mỗi thành viên nên đảm nhận một vai trò khác nhau.",
+       "a": [
+        "Each member should take on a different role."
+       ]
+      },
+      {
+       "cue": "some members / may / not / contribute / anything / group",
+       "vi": "Một số thành viên có thể không đóng góp gì cho nhóm.",
+       "a": [
+        "Some members may not contribute anything to the group."
+       ]
+      },
+      {
+       "cue": "although / teamwork / can / be / difficult / its benefits / outweigh / its drawbacks",
+       "vi": "Mặc dù làm việc nhóm có thể khó, lợi ích của nó vượt trội hơn hạn chế.",
+       "a": [
+        "Although teamwork can be difficult, its benefits outweigh its drawbacks."
        ]
       }
      ]

@@ -830,7 +830,7 @@ window.LT_KN = {
    "sections": [
     {
      "type": "write",
-     "title": "Viết câu từ gợi ý",
+     "title": "A. Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {
@@ -901,6 +901,109 @@ window.LT_KN = {
        "a": [
         "In conclusion, the authorities should encourage people to move to smaller towns.",
         "In conclusion, authorities should encourage people to move to smaller towns."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "title": "B. Viết thêm câu cho từng phần của bài",
+     "inst": "Cách làm như phần A. Các câu đi theo thứ tự bài viết: mở bài, thân bài, kết bài.",
+     "items": [
+      {
+       "cue": "this essay / discuss / two major problems / city life",
+       "vi": "Bài viết này sẽ bàn về hai vấn đề lớn của cuộc sống thành thị.",
+       "a": [
+        "This essay will discuss two major problems of city life.",
+        "This essay discusses two major problems of city life."
+       ]
+      },
+      {
+       "cue": "housing / be / extremely expensive / because / too many people / live / cities",
+       "vi": "Nhà ở cực kỳ đắt đỏ vì có quá nhiều người sống ở thành phố.",
+       "a": [
+        "Housing is extremely expensive because too many people live in cities.",
+        "Housing is extremely expensive because too many people live in the cities."
+       ]
+      },
+      {
+       "cue": "people / who / live / small spaces / may / suffer / stress",
+       "vi": "Những người sống trong không gian chật hẹp có thể bị căng thẳng.",
+       "a": [
+        "People who live in small spaces may suffer from stress."
+       ]
+      },
+      {
+       "cue": "narrow streets / cannot / handle / increase / number / cars",
+       "vi": "Đường phố chật hẹp không thể đáp ứng số lượng ô tô ngày càng tăng.",
+       "a": [
+        "Narrow streets cannot handle the increasing number of cars."
+       ]
+      },
+      {
+       "cue": "residents / be / often / stuck / traffic / hours",
+       "vi": "Cư dân thường bị kẹt xe hàng giờ.",
+       "a": [
+        "Residents are often stuck in traffic for hours."
+       ]
+      },
+      {
+       "cue": "air / big cities / be / more polluted / air / countryside",
+       "vi": "Không khí ở thành phố lớn ô nhiễm hơn không khí ở nông thôn.",
+       "a": [
+        "The air in big cities is more polluted than the air in the countryside.",
+        "Air in big cities is more polluted than air in the countryside."
+       ]
+      },
+      {
+       "cue": "many young people / move / cities / look for / better jobs",
+       "vi": "Nhiều người trẻ chuyển đến thành phố để tìm việc làm tốt hơn.",
+       "a": [
+        "Many young people move to cities to look for better jobs.",
+        "Many young people move to the cities to look for better jobs.",
+        "Many young people are moving to cities to look for better jobs.",
+        "Many young people are moving to the cities to look for better jobs."
+       ]
+      },
+      {
+       "cue": "my opinion / governments / should / encourage / people / leave / overcrowded cities",
+       "vi": "Theo tôi, chính phủ nên khuyến khích người dân rời các thành phố quá đông.",
+       "a": [
+        "In my opinion, governments should encourage people to leave overcrowded cities."
+       ]
+      },
+      {
+       "cue": "people / regional towns / can / afford / larger homes",
+       "vi": "Người dân ở các thị trấn có đủ tiền mua nhà rộng hơn.",
+       "a": [
+        "People in regional towns can afford larger homes.",
+        "People in the regional towns can afford larger homes."
+       ]
+      },
+      {
+       "cue": "if / fewer people / live / big cities / there / be / less air pollution",
+       "vi": "Nếu ít người sống ở thành phố lớn hơn, sẽ có ít ô nhiễm không khí hơn.",
+       "a": [
+        "If fewer people lived in big cities, there would be less air pollution.",
+        "If fewer people live in big cities, there will be less air pollution."
+       ]
+      },
+      {
+       "cue": "however / people / not / move / if / towns / lack / good schools / hospitals",
+       "vi": "Tuy nhiên, người dân sẽ không chuyển đi nếu thị trấn thiếu trường học và bệnh viện tốt.",
+       "a": [
+        "However, people will not move if towns lack good schools and hospitals.",
+        "However, people will not move if the towns lack good schools and hospitals."
+       ]
+      },
+      {
+       "cue": "therefore / authorities / should / improve / public services / regional areas",
+       "vi": "Vì vậy, chính quyền nên cải thiện dịch vụ công ở các vùng.",
+       "a": [
+        "Therefore, the authorities should improve public services in regional areas.",
+        "Therefore, the authorities should improve public services in the regional areas.",
+        "Therefore, authorities should improve public services in regional areas.",
+        "Therefore, authorities should improve public services in the regional areas."
        ]
       }
      ]
