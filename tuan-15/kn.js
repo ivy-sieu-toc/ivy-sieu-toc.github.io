@@ -792,7 +792,7 @@ window.LT_KN = {
    }
   ],
   "pre": {
-   "goal": "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.",
+   "goal": "Có sẵn từ vựng và dàn ý trước khi viết.",
    "sections": [
     {
      "type": "gap",
@@ -822,10 +822,15 @@ window.LT_KN = {
       "One serious problem in cities is the [[lack of space]].",
       "Narrow streets lead to serious [[traffic congestion]]."
      ]
-    },
+    }
+   ]
+  },
+  "pre2": {
+   "goal": "Viết đúng những câu sẽ dùng trong bài viết của tuần.",
+   "sections": [
     {
      "type": "write",
-     "title": "B. Viết câu từ gợi ý",
+     "title": "Viết câu từ gợi ý",
      "inst": "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.",
      "items": [
       {

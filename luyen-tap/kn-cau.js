@@ -1,4 +1,4 @@
-/* Pre-Writing – "Viết câu từ gợi ý": mỗi tuần 8 câu, đi theo thứ tự bài viết của tuần (mở bài → thân bài → kết bài).
+/* Pre-Writing 2 – "Viết câu từ gợi ý": mỗi tuần 8 câu, đi theo thứ tự bài viết của tuần (mở bài → thân bài → kết bài).
    Mỗi dòng: gợi ý | nghĩa tiếng Việt | đáp án | cách viết khác | …
    Gợi ý để từ ở dạng gốc, đúng thứ tự trong câu; học viên tự thêm mạo từ, giới từ, từ nối và chia động từ.
    Sửa xong chạy: node luyen-tap/build-kn.js (tự kiểm tra gợi ý có khớp đáp án không). */

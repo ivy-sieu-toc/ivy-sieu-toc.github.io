@@ -148,9 +148,9 @@ for (const n of weeks) {
     const BODY = /Causes|Problems|Advantages|Two-part/i.test(W.viet.sub);
     const O = (essay.outline || []).map(lab).filter(Boolean), opts = [...new Set(O.map((o) => o.l))];
     if (O.length >= 3 && opts.length >= 3) secs.push({ type: "select", title: "B. Lập dàn ý – ý này thuộc phần nào?", inst: "Đọc đề, rồi chọn phần của bài viết phù hợp với từng ý. <br><b>Đề:</b> " + plain(essay.prompt), opts, items: shuffle(O, r).map((o) => ({ q: o.t, a: o.l })) });
-    const cau = parseCau(CAU[n]);
-    if (cau.length) secs.push({ type: "write", title: String.fromCharCode(65 + secs.length) + ". Viết câu từ gợi ý", inst: "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.", items: cau });
-    add("viet", "pre", { goal: "Có sẵn từ vựng, dàn ý và mẫu câu trước khi viết.", sections: secs });
+    add("viet", "pre", { goal: "Có sẵn từ vựng và dàn ý trước khi viết.", sections: secs });
+    const cau = parseCau(CAU[n]); /* bài riêng, không gộp vào "pre": Pre-Writing đã giao cho học viên */
+    if (cau.length) add("viet", "pre2", { goal: "Viết đúng những câu sẽ dùng trong bài viết của tuần.", sections: [{ type: "write", title: "Viết câu từ gợi ý", inst: "Dùng các từ gợi ý <b>theo đúng thứ tự</b> để viết câu hoàn chỉnh. Em tự thêm mạo từ, giới từ, từ nối và chia động từ. Câu khác câu mẫu chưa chắc sai: em so lại từng từ rồi hỏi cô nếu chưa rõ.", items: cau }] });
     if (essay.model) { const c = cloze(essay.model.split("\n"), V, 10, new Set(), r, 10); add("viet", "post", { goal: "Học cách dùng từ và nối ý từ bài mẫu.", sections: [{ type: "gap", title: "Hoàn thành bài mẫu", inst: "Điền từ trong khung vào bài mẫu, rồi đọc lại bài của em xem có thể dùng từ nào.", bank: shuffle(c.ans.map((x) => x.toLowerCase()), r), paras: c.paras }] }); }
   }
   for (const k in plan) { plan[k].test = 12; plan[k].main = k === "nghe" ? KE : [k]; }
@@ -164,7 +164,7 @@ if (re.test(lt)) fs.writeFileSync(ltf, lt.replace(re, (_, a, b) => a + "  const 
 const lsf = path.join(ROOT, "lessons.js"), ls = fs.readFileSync(lsf, "utf8"), EN = { nghe: "Listening", doc: "Reading", noi: "Speaking", viet: "Writing" };
 const KNL = Object.keys(PLAN).flatMap((n) => { const w = LES.find((l) => l.id === `tuan-${pad(n)}/vocab`).skill;
   return Object.keys(EN).flatMap((k) => { const e = EN[k], S = PLAN[n][k];
-    return [["tu", "📗", e + " – Từ vựng", " từ"], ["pre", "✏️", "Pre-" + e, " câu"], ["shadow", "🎙️", e + " – Shadowing", " câu"], ["post", "📝", "Post-" + e, " câu"], ["test", "🧪", e + " – Vocabulary Test", " câu"]].filter((x) => S[x[0]])
+    return [["tu", "📗", e + " – Từ vựng", " từ"], ["pre", "✏️", "Pre-" + e, " câu"], ["pre2", "🖊️", "Pre-" + e + " 2", " câu"], ["shadow", "🎙️", e + " – Shadowing", " câu"], ["post", "📝", "Post-" + e, " câu"], ["test", "🧪", e + " – Vocabulary Test", " câu"]].filter((x) => S[x[0]])
       .map(([p, ic, t, u]) => `  { id: "tuan-${pad(n)}/${k}-${p}", url: "luyen-ky-nang/?t=${n}&k=${k}&p=${p}", skill: ${JSON.stringify(w)}, ic: "${ic}", title: "Tuần ${n} · ${t}", sub: "${S[p]}${u}" }`); }); });
 const lre = /(\/\* >>> Phần luyện kỹ[^\n]*\n)[\s\S]*?(  \/\* <<< Phần luyện kỹ \*\/)/;
 fs.writeFileSync(lsf, ls.replace(lre, (_, a, b) => a + KNL.join(",\n") + "\n" + b));
