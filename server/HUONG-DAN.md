@@ -5,7 +5,7 @@ Làm **một lần**, khoảng 10 phút. Tài khoản, mật khẩu và điểm 
 Cách vận hành (giống web IVY Teen và IVY IELTS Vocab):
 - **Quản trị** (cô) cấp tài khoản cho từng giáo viên.
 - **Giáo viên** tạo lớp, dán danh sách học viên → web cấp tên đăng nhập + mật khẩu → in phiếu hoặc gửi Zalo → giao bài, xem bảng điểm.
-- **Học viên** đăng nhập bằng mã lớp + tên đăng nhập + mật khẩu, chỉ thấy bài được giao. Nộp bài là điểm tự về bảng điểm của cô.
+- **Học viên** đăng nhập bằng mã lớp + tên đăng nhập + mật khẩu, làm được mọi bài; bài cô giao hiện riêng ở mục Bài cần làm (muốn chỉ mở bài đã giao: đổi `MO: true` thành `false` trong `st.js`). Nộp bài là điểm tự về bảng điểm của cô.
 
 ## Bước 1 – Tạo Google Sheet
 1. Mở <https://sheets.new> bằng Gmail của trung tâm.
@@ -50,7 +50,7 @@ Cần `Code.gs` bản mới nhất (xem mục dưới, không cần chạy lại
 Khi `Code.gs` có bản mới: dán lại vào Apps Script → Lưu → **Triển khai → Quản lý triển khai → ✏️ → Phiên bản: Phiên bản mới → Triển khai**. URL giữ nguyên.
 
 ## Bật chấm Speaking bằng AI (bài Speaking Mock Test)
-_Cùng khoá này dùng để chấm bài **Đề Writing cuối khóa** (`de-viet/`): chỉ cần dán `Code.gs` bản mới nhất và triển khai phiên bản mới (bước 2 và 4)._
+_Cùng khoá này dùng để chấm bài **Đề Writing cuối khóa** (`de-viet/`) và bài **Viết theo tuần** từ 150 từ: chỉ cần dán `Code.gs` bản mới nhất và triển khai phiên bản mới (bước 2 và 4)._
 Chưa bật thì bài vẫn chạy, nhưng điểm chỉ là ước tính tự động. Bật để AI nghe giọng học viên và chấm 4 tiêu chí theo band descriptors (miễn phí trong hạn mức của Google).
 1. Vào <https://aistudio.google.com/apikey> bằng Gmail của trung tâm → **Create API key** → copy khoá.
 2. Apps Script: dán lại `Code.gs` bản mới nhất (như mục "Sửa mã máy chủ về sau") và **Lưu**.
@@ -70,6 +70,9 @@ Bật (làm 1 lần sau khi dán `Code.gs` mới):
 2. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.**
 
 Có `GEMINI_KEY` thì mỗi câu ở bài Nói theo tuần được AI nghe lại: ghi bản chữ, sửa ngữ pháp + phát âm, chấm 4 tiêu chí, viết bản nâng cấp. Chưa có thì web dùng chữ trình duyệt nghe được (Chrome/Edge máy tính) và ước tính điểm.
+
+## Giao từng phần theo tuần
+Trang Giáo viên → tab **Giao bài** → **☑ Giao từng phần theo tuần**: chọn tuần, kỹ năng, bấm các phần muốn giao (Từ vựng, Pre-, bài chính, Post-, Vocabulary Test, đề cuối khóa…), chọn hạn nộp rồi giao một lượt. Dùng được với `Code.gs` đang chạy, không cần triển khai lại.
 
 ## Giao bài mới (bài tự soạn: ảnh, video, ghi âm, bài viết)
 Trang Giáo viên → tab **📌 Giao bài** → **＋ Giao bài mới**: tên bài, link (không bắt buộc), hướng dẫn (link bấm được), cách nộp (Ảnh bài làm · Video · Ghi âm · Viết câu trả lời · Làm trên web), ảnh hướng dẫn (tối đa 10), ngày giờ giao (bỏ trống giờ = giao ngay; chọn giờ sau thì bài tự hiện đúng giờ), hạn nộp. Nút **Chọn từ kho bài tập Siêu tốc** gắn một bài có sẵn trên web (điểm tự chấm).

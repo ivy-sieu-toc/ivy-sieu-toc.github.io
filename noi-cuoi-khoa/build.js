@@ -74,7 +74,7 @@ fs.writeFileSync(path.join(D, "index.html"), head("Luyện thi Speaking cuối k
 <script src="data.js?v=${V}"></script>
 <script>
 (function(){const N=NCK,E=ST.esc,s=ST.get("hv"),gv=!!ST.get("gv")||location.hash==="#ivy-gv-check";
-function draw(){const asg=(ST.get("asg")||{}).ids;const vis=(n)=>gv||!s||!asg||asg.indexOf("noi-cuoi-khoa/d"+String(n).padStart(2,"0"))>=0;
+function draw(){const asg=(ST.get("asg")||{}).ids;const vis=(n)=>gv||ST.MO||!s||!asg||asg.indexOf("noi-cuoi-khoa/d"+String(n).padStart(2,"0"))>=0;
 document.getElementById("list").innerHTML='<section style="margin:24px 0 8px"><p class="kick"><a href="../luyen-thi/'+location.hash+'">Luyện thi cuối khóa</a> · Speaking</p><h1 style="font-size:clamp(28px,4.5vw,40px)">Thi thử Speaking cuối khóa</h1><p class="msg">Bộ test Speaking cuối khoá: 18 đề, mỗi đề gồm Part 1 (2 chủ đề, 8 câu × 20 giây) + Part 2 (1 phút chuẩn bị, nói 2 phút). Giám khảo đọc câu hỏi, máy ghi âm, bấm giờ và chấm 4 tiêu chí.</p></section><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));display:grid;gap:10px">'+N.cards.filter(c=>vis(c.n)).map(c=>'<a class="chip" style="text-decoration:none" href="d'+String(c.n).padStart(2,"0")+'/'+location.hash+'"><span>🎙️</span><span><b>Đề '+c.n+' · '+E(c.topic)+'</b><br><small class="msg">Part 1: '+c.p1.map(k=>E(N.topics[k].name)).join(", ")+'</small></span></a>').join("")+'</div>';}
 if(s&&ST.api()&&!gv)ST.call("hvData",{token:s.token}).then(draw,draw);else draw();})();
 </script>`, ""));

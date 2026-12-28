@@ -20,6 +20,12 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 - Bộ dựng chung: `luyen-tap/lt.js`, `luyen-tap/lt.css`; danh sách tuần: `luyen-tap/weeks.js` (`ready: true` khi tuần đã có bài); bản đồ khoá: `luyen-tap/`.
 - Ô trống trong data: `[[đáp án|cách viết khác]]`. Audio Nghe ở `tuan-XX/a/`, phát âm từ vựng ở `tuan-XX/vocab/v/` (giọng Kokoro, en-GB).
 
+## Luồng học Tuần → Kỹ năng → Phần (`luyen-ky-nang/`)
+- Trang chủ (tab Luyện tập theo tuần), trang tuần và đầu mỗi trang bài dùng chung bộ chọn trong `luyen-tap/lt.js` (`parts()`, `picker()`, `flowNav()`), CSS ở `luyen-tap/flow.css`.
+- Thứ tự: Từ vựng → Pre- (Speaking: Shadowing) → bài chính (`tuan-XX/nghe`…, mã bài không đổi) → Post- → Vocabulary Test → đề cuối khóa.
+- Phần luyện kỹ mở ở `luyen-ky-nang/?t=<tuần>&k=nghe|doc|noi|viet&p=tu|pre|pre2|shadow|post|test`: chấm tại chỗ, làm lại nhiều lần, lưu trên máy học viên (`ivyst-kn-<id>`). Cô giao riêng phần nào (mã `tuan-XX/<kỹ năng>-<phần>`, vd `tuan-06/viet-pre`) thì phần đó gửi điểm cao nhất vào Bảng điểm; phần tự luyện không gửi. Post- chỉ mở sau khi nộp bài chính.
+- Nội dung nằm ở `tuan-XX/kn.js`, tạo tự động từ `tuan-XX/data.js` + từ bổ sung `luyen-tap/kn-src.js` + câu viết từ gợi ý của Pre-Writing 2 (`pre2`) `luyen-tap/kn-cau.js`: sửa xong chạy `node luyen-tap/build-kn.js` (cập nhật luôn khối `KN_PLAN` trong `lt.js` và khối "Phần luyện kỹ" trong `lessons.js`; bài có `url` thì mở theo `url` thay vì thư mục trùng mã). Audio `tuan-XX/kn/`: `luyen-tap/kn-audio.py`.
+
 ## Speaking Mock Test (`noi-work-study/`)
 - Đề + bài mẫu: `noi-work-study/data.js`; audio giám khảo `noi-work-study/a/` (Kokoro bf_emma). Luồng thi `app.js`, ước tính điểm khi chưa có AI `score.js`, mã hoá mp3 `lame.min.js` (lamejs 1.2.1).
 - Chấm AI: thao tác `grade` trong `server/Code.gs` gọi Gemini (khoá `GEMINI_KEY` trong Thuộc tính tập lệnh). Hướng dẫn bật: `server/HUONG-DAN.md`, mục "Bật chấm Speaking bằng AI".
@@ -29,6 +35,7 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 - Sửa đề ở `de-viet/src.js` rồi chạy `node de-viet/build.js` (tạo `data.js`, thư mục từng đề, khối "Đề cuối khóa Writing" trong `lessons.js`). Bài mẫu Task 2 lấy từ bài Writing của tuần tương ứng nếu cùng đề.
 - Lịch giao: bộ đề dải đều 13 tuần chủ đề (Task 2 theo tuần của đề; Task 1 lần lượt 2–3 đề/tuần), sinh vào `lessons.js` (nhóm "Luyện thi cuối khóa · Writing · Tuần N") và khối `DV_PLAN` trong `luyen-tap/lt.js` (hiện ở trang tuần + trang Viết của tuần).
 - Mục chung: `luyen-thi/` (Luyện thi cuối khóa: Writing, Speaking, Reading, Listening).
+- Dùng chung `viet.js` (cả bài Viết theo tuần từ 150 từ, xem `gradeEssay` trong `luyen-tap/lt.js`): `VB.guard` chặn dán + ghi lại số lần rời trang (máy tính viết ở toàn màn hình; web không cấm được trình duyệt mở tab), `VB.grade`/`VB.card` chấm 4 tiêu chí + nhận xét, `VB.text` = bản gửi cô trong Bảng điểm.
 - Trang đề: đồng hồ 20/40 phút, đếm từ, không cho dán, lưu nháp, nộp → gửi cả bài viết cho cô (xem ở Bảng điểm). Có AI thì thao tác `gradeW` trong `server/Code.gs` chấm 4 tiêu chí (điểm gửi cô = band/9); chưa có AI thì điểm = số từ đạt / số từ tối thiểu.
 
 ## Speaking thi thử cuối khóa (`noi-cuoi-khoa/`)
