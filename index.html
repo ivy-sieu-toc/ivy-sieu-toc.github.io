@@ -110,7 +110,7 @@ footer a{color:var(--muted)}
 
 <nav class="tabs"><div class="wrap">
  <button data-t="todo">📌 Bài cần làm <span class="c" id="tc" hidden></span></button>
- <button data-t="week">📅 Luyện tập theo tuần</button>
+ <button data-t="week">📅 Bài tập theo tuần</button>
  <button data-t="exam">🎯 Luyện thi cuối khóa</button>
 </div></nav>
 
@@ -208,7 +208,7 @@ function renderTodo(){const m=mode();
   return`<a class="item" href="${aHref(a)}">${l.ic}<div><b>${E(l.title)}</b><small>${E(l.skill||'')}${a.han?' · Hạn '+dmy(a.han):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${status(a)}</a>`}).join('')
   :'<div class="item"><span class="muted">Cô chưa giao bài nào. Khi cô giao, bài sẽ hiện ở đây và chuông 🔔 sẽ báo.</span></div>'}
 
-/* ---- Luyện tập theo tuần: chọn Tuần → Kỹ năng → Phần (luồng ở luyen-tap/lt.js) ---- */
+/* ---- Bài tập theo tuần: chọn Tuần → Kỹ năng → Phần (luồng ở luyen-tap/lt.js) ---- */
 let WK=+localStorage.getItem('ivyst-wk')||1,WS={};try{WS=JSON.parse(localStorage.getItem('ivyst-wks'))||{}}catch(e){}
 /* điểm bài cô giao lấy từ máy chủ, để đổi máy vẫn thấy đã làm */
 const kqOf=id=>{const k=(asgOf(id)||{}).kq;return k&&k.tong!==''?{d:k.dung,t:k.tong}:null};
