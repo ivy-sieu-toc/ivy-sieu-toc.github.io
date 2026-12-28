@@ -61,6 +61,19 @@ a.item:hover{background:#fff6f6}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .stats div{background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 16px rgba(38,38,46,.05);font-size:13px;color:var(--muted)}
 .stats b{display:block;font-size:22px;color:var(--ink);line-height:1.2}
+/* bài cần làm theo từng ngày */
+.day{margin:0 0 16px}
+.dayh{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:0 4px 8px;font-size:17px;line-height:1.3;font-weight:800;letter-spacing:0;text-transform:none;color:var(--ink)}
+.dayh small{font-size:14px;font-weight:500;color:var(--muted)}
+.dayh .cnt{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--muted)}
+.day.now .dayh{color:var(--red)}
+.day.now .list{box-shadow:0 0 0 2px var(--red),0 6px 24px rgba(38,38,46,.06)}
+.day .none{padding:13px 18px;color:var(--muted);font-size:14.5px}
+.late-t{margin:26px 4px 12px;font-size:19px;letter-spacing:0;text-transform:none;color:#b40000}
+.late-t small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+.stats button{font:inherit;font-size:13px;text-align:left;border:0;cursor:pointer;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 16px rgba(38,38,46,.05);color:var(--muted)}
+.stats button:hover{background:#fff6f6}.stats button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+#late{scroll-margin-top:64px}
 /* tuần */
 .wkrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .wkrow .flab{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:72px}
@@ -125,7 +138,7 @@ footer a{color:var(--muted)}
   </div>
   <div id="mine" hidden>
    <div class="stats" id="stats"></div>
-   <div class="list" id="mylist"></div>
+   <div id="mylist"></div>
    <p class="hint" style="margin-top:12px">Làm xong bấm <b>Nộp bài</b> (chỉ 1 lần) hoặc <b>Chấm bài</b> (làm lại được), điểm tự gửi cho cô.</p>
   </div>
   <div id="gvbox" hidden>
@@ -164,7 +177,7 @@ footer a{color:var(--muted)}
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,L=window.ST_LESSONS,LB=Object.fromEntries(L.map(l=>[l.id,l])),W=window.LT_WEEKS||[];
 const GV=()=>location.hash==='#ivy-gv-check'||!!ST.get('gv'),href=id=>(LB[id]&&LB[id].url||id+'/')+(location.hash==='#ivy-gv-check'?'#ivy-gv-check':'');
-const today=()=>new Date().toISOString().slice(0,10),dmy=d=>String(d||'').slice(0,10).split('-').reverse().join('/');
+const today=()=>GB.localDate(),dmy=d=>String(d||'').slice(0,10).split('-').reverse().join('/');
 let ASG=null; /* danh sách bài cô giao (null = chưa tải) */
 const mode=()=>!ST.api()||GV()?'open':ST.get('hv')?'hv':'anon';
 const asgOf=id=>(ASG||[]).find(a=>a.bai===id);
@@ -196,15 +209,29 @@ function renderTodo(){const m=mode();
  $('lock').hidden=m!=='anon';$('mine').hidden=m!=='hv';$('gvbox').hidden=!GV();
  document.body.classList.toggle('gvm',GV());
  if(m!=='hv'){$('tc').hidden=true;return}
- if(!ASG){$('mylist').innerHTML='<div class="item"><span class="muted">Đang tải…</span></div>';$('stats').innerHTML='';return}
+ if(!ASG){$('mylist').innerHTML='<div class="list"><div class="item"><span class="muted">Đang tải…</span></div></div>';$('stats').innerHTML='';return}
  const t=today(),done=ASG.filter(isDone),late=ASG.filter(a=>!isDone(a)&&a.han&&a.han<t),todo=ASG.filter(a=>!isDone(a));
  $('tc').hidden=!todo.length;$('tc').textContent=todo.length;
- $('stats').innerHTML=ASG.length?`<div><b>${todo.length}</b>Cần làm</div><div><b>${done.length}</b>Đã nộp</div>${late.length?`<div><b style="color:#b40000">${late.length}</b>Quá hạn</div>`:''}`:'';
- /* chưa làm lên trước (hạn gần trước), đã nộp xuống cuối */
- const s=[...ASG].sort((a,b)=>(isDone(a)-isDone(b))||String(a.han||'9').localeCompare(String(b.han||'9'))||String(b.ngay_giao||'').localeCompare(String(a.ngay_giao||'')));
- $('mylist').innerHTML=s.length?s.map(a=>{const l=aInfo(a);
-  return`<a class="item" href="${aHref(a)}">${l.ic}<div><b>${E(l.title)}</b><small>${E(l.skill||'')}${a.han?' · Hạn '+dmy(a.han):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${status(a)}</a>`}).join('')
-  :'<div class="item"><span class="muted">Cô chưa giao bài nào. Khi cô giao, bài sẽ hiện ở đây và chuông 🔔 sẽ báo.</span></div>'}
+ $('stats').innerHTML=ASG.length?`<div><b>${todo.length}</b>Cần làm</div><div><b>${done.length}</b>Đã nộp</div>${late.length?`<button type="button" id="tolate"><b style="color:#b40000">${late.length}</b>Quá hạn ↓</button>`:''}`:'';
+ if($('tolate'))$('tolate').onclick=()=>$('late').scrollIntoView({behavior:'smooth',block:'start'});
+ if(!ASG.length){$('mylist').innerHTML='<div class="list"><div class="item"><span class="muted">Cô chưa giao bài nào. Khi cô giao, bài sẽ hiện ở đây và chuông 🔔 sẽ báo.</span></div></div>';return}
+ /* xếp theo ngày hạn nộp: hôm nay → các ngày tới → không có hạn → quá hạn (ngày gần nhất trước) → đã nộp của các ngày cũ */
+ const han=a=>String(a.han||'').slice(0,10),up={},old={},free=[],arch=[];
+ [...ASG].sort((a,b)=>(isDone(a)-isDone(b))||String(a.ngay_giao||'').localeCompare(String(b.ngay_giao||''))).forEach(a=>{const h=han(a);
+  if(h&&h>=t)(up[h]=up[h]||[]).push(a);else if(isDone(a))arch.push(a);else if(h)(old[h]=old[h]||[]).push(a);else free.push(a)});
+ up[t]=up[t]||[];
+ const item=(a,hd)=>{const l=aInfo(a);
+  return`<a class="item" href="${aHref(a)}">${l.ic}<div><b>${E(l.title)}</b><small>${E(l.skill||'')}${hd&&a.han?' · Hạn '+dmy(a.han):''}${a.ghi_chu?' · '+E(a.ghi_chu):''}</small></div>${status(a)}</a>`};
+ const day=(h,ls,past)=>{const[name,sub]=dayName(h,t),d=ls.filter(isDone).length;
+  return`<section class="day${h===t?' now':''}"><h3 class="dayh">${name}<small>${sub}</small>${ls.length?`<span class="cnt">${past||!d?ls.length+' bài':`Đã nộp ${d}/${ls.length} bài`}</span>`:''}</h3><div class="list">${ls.length?ls.map(a=>item(a)).join(''):'<div class="none">Hôm nay không có bài nào đến hạn nộp.</div>'}</div></section>`};
+ $('mylist').innerHTML=Object.keys(up).sort().map(h=>day(h,up[h])).join('')
+  +(free.length?`<section class="day"><h3 class="dayh">Không có hạn nộp<span class="cnt">${free.length} bài</span></h3><div class="list">${free.map(a=>item(a)).join('')}</div></section>`:'')
+  +(late.length?`<h2 class="late-t" id="late">Bài quá hạn<small>Em vẫn làm và nộp được, làm sớm nhé.</small></h2>`+Object.keys(old).sort().reverse().map(h=>day(h,old[h],1)).join(''):'')
+  +(arch.length?`<div class="grp"><details${$('arch')&&$('arch').open?' open':''} id="arch"><summary>Đã nộp trước đó<small>${arch.length} bài</small></summary>${arch.map(a=>item(a,1)).join('')}</details></div>`:'')}
+/* 'YYYY-MM-DD' → [tên ngày, ghi chú bên cạnh] */
+function dayName(h,t){const u=x=>Date.UTC(+x.slice(0,4),x.slice(5,7)-1,+x.slice(8,10)),n=Math.round((u(h)-u(t))/864e5);
+ const th=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][new Date(u(h)).getUTCDay()],full=th+', '+dmy(h);
+ return n===0?['Hôm nay',full]:n===1?['Ngày mai',full]:[full,n>0?`còn ${n} ngày`:`quá ${-n} ngày`]}
 
 /* ---- Bài tập theo tuần: chọn Tuần → Kỹ năng → Phần (luồng ở luyen-tap/lt.js) ---- */
 let WK=+localStorage.getItem('ivyst-wk')||1,WS={};try{WS=JSON.parse(localStorage.getItem('ivyst-wks'))||{}}catch(e){}
@@ -269,7 +296,7 @@ function openLogin(){$('mod').hidden=false;const x=ST.xem&&ST.xem();if(x){$('lc'
 $('li2').onclick=openLogin;
 async function loadMine(){const s=ST.get('hv');
  try{const j=await ST.call('hvData',{token:s.token});ASG=j.asg||[];renderAll();renderBell(true)}
- catch(e){if(/đăng nhập lại|không còn/.test(e.message)){ST.set('hv',null);ASG=null;view();return}$('mylist').innerHTML=`<div class="item err">${E(e.message)}</div>`}}
+ catch(e){if(/đăng nhập lại|không còn/.test(e.message)){ST.set('hv',null);ASG=null;view();return}$('mylist').innerHTML=`<div class="list"><div class="item err">${E(e.message)}</div></div>`}}
 $('mx').onclick=()=>$('mod').hidden=true;$('mod').onclick=e=>{if(e.target.id==='mod')$('mod').hidden=true};
 $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';const b=e.target.querySelector('button');b.disabled=true;
  try{const j=await ST.call('hvLogin',{ma_lop:$('lc').value,ten_dn:$('lu').value,mat_khau:$('lp').value});ST.set('hv',{token:j.token,id:j.id,ho_ten:j.ho_ten,lop:j.lop});$('mod').hidden=true;localStorage.setItem('ivyst-tab','todo');view()}
