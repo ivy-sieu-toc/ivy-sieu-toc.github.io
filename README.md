@@ -39,6 +39,10 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 - Dùng chung `viet.js`: `VB.guard` áp dụng cho mọi bài viết của học viên (bộ đề này, mọi phần Writing theo tuần, phần "viết câu" trong Ngữ pháp: `wireGuard` trong `luyen-tap/lt.js`; ô "Câu trả lời" của `bai/`), chặn dán + ghi lại số lần rời trang (máy tính viết ở toàn màn hình; web không cấm được trình duyệt mở tab), `VB.grade`/`VB.card` chấm 4 tiêu chí + nhận xét, `VB.text` = bản gửi cô trong Bảng điểm.
 - Trang đề: đồng hồ 20/40 phút, đếm từ, không cho dán, lưu nháp, nộp → gửi cả bài viết cho cô (xem ở Bảng điểm). Có AI thì thao tác `gradeW` trong `server/Code.gs` chấm 4 tiêu chí (điểm gửi cô = band/9); chưa có AI thì điểm = số từ đạt / số từ tối thiểu.
 
+## Listening cuối khóa (`nghe-cuoi-khoa/`)
+- Sửa đề ở `nghe-cuoi-khoa/src/dNN.js`, audio đề ở `dNN/audio.mp3`, chạy `node nghe-cuoi-khoa/build.js` (tạo `data.js`, trang đề, trang danh sách, khối "Luyện thi Listening" trong `lessons.js`). Mỗi đề đúng 10 câu tính điểm.
+- Phần có `w: 0` (khởi động) không tính điểm, chỉ ghi lại trong chi tiết bài làm; `from` = đánh số lại từ câu đó. Audio câu ngắn `d01/a/pN.mp3`: giọng Kokoro, tạo bằng `luyen-tap/kn-audio.py`.
+
 ## Speaking thi thử cuối khóa (`noi-cuoi-khoa/`)
 - Nguồn: Doc "[ST] Bộ test Speaking cuối khoá" (12 topic Part 1, 18 cue card Part 2). Mỗi đề `dNN` = Part 1 (topic mở đầu Work and study / House and home + 1 topic gần cue card, 8 câu) + Part 2 (cue card NN). Không có Part 3 (thi cuối khóa chỉ Part 1 & 2); điểm gộp Part 1 40% + Part 2 60%.
 - Sửa đề / bài mẫu ở `noi-cuoi-khoa/src.js`, chạy `node noi-cuoi-khoa/build.js` (tạo `data.js`, các `dNN/`, `audio.json`, khối "Luyện thi Speaking" trong `lessons.js`). Audio giám khảo `noi-cuoi-khoa/a/` (Kokoro bf_emma) – đổi câu hỏi thì tạo lại file tương ứng trong `audio.json`.

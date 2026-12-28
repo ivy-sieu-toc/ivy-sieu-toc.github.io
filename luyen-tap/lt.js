@@ -235,7 +235,7 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       items.forEach((it) => {
         const r = it.check(); const w = it.weight == null ? 1 : it.weight;
         it.mark(r);
-        if (!w) return;
+        if (!w) { if (it.log) lines.push(it.log(r)); return; } /* phần khởi động: không tính điểm, chỉ ghi lại cho cô xem */
         tong += w; if (r.ok) dung += w; marks.push(!!r.ok);
         lines.push(`${it.n}. ${r.user || "–"}${r.ok ? " ✓" : r.key ? " ✗ → " + r.key : " ✗"}`);
         if (r.extra) lines.push(r.extra);
@@ -334,7 +334,10 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
     function renderSec(sec, sid) {
       const t = sec.type, f = R[t];
       if (!f) return "";
-      return `<section class="card" id="${sid}"${sec.p != null ? ` data-sp="${sec.p}"` : ""}>${head(sec)}${f(sec, sid)}</section>`;
+      if (sec.from) N = sec.from - 1; /* đánh số lại từ câu này */
+      const i0 = items.length, h = f(sec, sid);
+      if (sec.w === 0) items.slice(i0).forEach((it) => { it.weight = 0; it.log = (r) => `${sec.tag || sec.title}, câu ${it.n}: ${String(r.user || "(bỏ trống)").replace(/\s+/g, " ")}${r.free ? "" : r.ok ? " (đúng)" : ` (sai, đáp án ${r.key})`}`; });
+      return `<section class="card" id="${sid}"${sec.p != null ? ` data-sp="${sec.p}"` : ""}>${head(sec)}${h}</section>`;
     }
     function fb(k) { return `<div class="fb"><span class="r"></span>${GV() && k != null ? ` <b style="color:var(--acc2)">Đáp án: ${E(k)}</b>` : ""}</div>`; }
     function qItem(el, n, opts) { return Object.assign({ n }, opts); }
@@ -397,6 +400,14 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
         return (sec.audio ? player(sec.audio) : "") + (sec.bank ? `<div class="bank">${sec.bank.map((b) => `<span>${E(b)}</span>`).join("")}</div>` : "") +
           `<div class="txt">${(sec.paras || []).map((p) => /^<(table|h\d|div|ul)/.test(p) ? paraHtml(p) : `<p>${paraHtml(p.replace(/^\d+\.\s+/, "").replace(/\((\d+)\.\s*([^)]*)\)/g, "($2)"))}</p>`).join("")}</div>` +
           ((sec.script || sec.tts) ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${(sec.script || sec.tts).map((p) => `<p>${E(p.replace(/^[a-z]{2}_[a-z]+\|/, ""))}</p>`).join("")}</div>` : "");
+      },
+      /* viết lại câu bằng lời của em: không chấm máy, nộp xong hiện câu mẫu để tự so */
+      free(sec, sid) {
+        return (sec.items || []).map((it, j) => {
+          const n = ++N, k = sid + "-" + j;
+          items.push({ n, empty: () => !m.querySelector("#" + k).value.trim(), check() { return { ok: false, free: true, user: m.querySelector("#" + k).value.trim(), key: it.a }; }, mark() { m.querySelector("#q-" + k + " .fb").style.display = "block"; m.querySelector("#q-" + k + " .fb .r").innerHTML = "Câu mẫu: " + E(it.a); } });
+          return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div class="cue">${E(it.q)}</div></div><textarea class="line" id="${k}" data-k="${k}" rows="1" style="min-height:46px" spellcheck="false" aria-label="Câu ${n}" placeholder="Viết lại câu bằng lời của em…"></textarea>${fb(it.a)}</div>`;
+        }).join("");
       },
       write(sec, sid) {
         return (sec.items || []).map((it, j) => {
