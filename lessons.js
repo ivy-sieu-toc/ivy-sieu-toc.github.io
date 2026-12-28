@@ -4,6 +4,10 @@ window.ST_LESSONS = [
   { id: "nghe-job-details", skill: "Listening", ic: "💼", title: "Job Details", sub: "Cambridge 18 · Test 4 · Part 1 · Notes + chép chính tả" },
   { id: "doc-here-today", skill: "Reading", ic: "🧊", title: "Here today, gone tomorrow", sub: "Complete IELTS 4–5 · Unit 8 · TFNG + Matching" },
   { id: "noi-work-study", skill: "Speaking", ic: "🎙️", title: "Speaking Mock Test · Work & Study", sub: "Thi thử Part 1–2–3 · ghi âm, bấm giờ, chấm 4 tiêu chí" },
+  /* >>> Luyện thi Listening (tạo bởi nghe-cuoi-khoa/build.js) */
+  { id: "nghe-cuoi-khoa/d01", skill: "Luyện thi cuối khóa · Listening", ic: "🎧", title: "Listening Đề 1 · Family Visit", sub: "Travel & City · Part 1 · 10 câu · Note completion" },
+  { id: "nghe-cuoi-khoa/d02", skill: "Luyện thi cuối khóa · Listening", ic: "🎧", title: "Listening Đề 2 · Guitar Group", sub: "Hobbies & Leisure · Part 1 · 10 câu · Form completion, Table completion" },
+  /* <<< Luyện thi Listening */
   /* >>> Luyện thi Reading (tạo bởi doc-cuoi-khoa/build.js) */
   { id: "doc-cuoi-khoa/d01", skill: "Luyện thi cuối khóa · Reading · Tuần 1", ic: "📖", title: "Reading Đề 1 · Drawing the City", sub: "Hobbies & Leisure · 13 câu · 20 phút · Matching headings, True / False / Not Given, Summary completion" },
   { id: "doc-cuoi-khoa/d02", skill: "Luyện thi cuối khóa · Reading · Tuần 2", ic: "📖", title: "Reading Đề 2 · Football at Walking Pace", sub: "Sports · 13 câu · 20 phút · Multiple choice, Matching information, Sentence completion" },

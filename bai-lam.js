@@ -47,6 +47,7 @@
   function questions(S) {
     const L = [];
     (S.sections || []).forEach((sec) => {
+      if (sec.w === 0) return; /* phần khởi động không tính điểm */
       const h = plain(sec.title), T = sec.type;
       const add = (o) => L.push(Object.assign({ sec: h }, o));
       if (T === "mcq") (sec.items || []).forEach((it) => add({ q: it.q, key: typeof it.a === "number" ? it.o[it.a] : it.a, opts: it.o, ex: it.ex }));
@@ -92,7 +93,7 @@
       const D = ((await load(m[1] + "/kn.js", "LT_KN")) || {})[m[2]]; if (!D) return {};
       return /^(tu|test)$/.test(m[3]) ? { words: D.words, p: m[3] } : { S: D[m[3]] };
     }
-    if ((m = /^(tuan-\d+)\/(\w+)$/.exec(bai) || /^(doc-cuoi-khoa\/d\d+)$/.exec(bai))) return { S: ((await load(m[1] + "/data.js", "LT_WEEK")) || {})[m[2] || "doc"] };
+    if ((m = /^(tuan-\d+)\/(\w+)$/.exec(bai) || /^((?:doc|nghe)-cuoi-khoa\/d\d+)$/.exec(bai))) return { S: ((await load(m[1] + "/data.js", "LT_WEEK")) || {})[m[2] || (/^nghe/.test(bai) ? "nghe" : "doc")] };
     if ((m = /^de-viet\/(.+)$/.exec(bai))) return { dv: (((await load("de-viet/data.js", "DV")) || {}).tests || []).find((t) => t.id === m[1]) };
     return {};
   }
@@ -135,7 +136,7 @@
         return t + rowHtml(r, q);
       }
       if (r.q) return `<div class="bl-q qa"><div class="bl-b"><div class="bl-t">${E(r.q)}</div><div class="bl-a"><span class="u">${E(r.a)}</span></div></div></div>`;
-      if (!r.text.trim() || (P.essay && /^Đề: /.test(r.text) && D.dv) || (x === 0 && g.length && !/^nghe-/.test(bai))) return "";
+      if (!r.text.trim() || (P.essay && /^Đề: /.test(r.text) && D.dv) || (x === 0 && g.length && !/^nghe-(?!cuoi)/.test(bai))) return "";
       return `<p class="bl-p">${E(r.text)}</p>`;
     }).join("");
     /* bài viết: đề, bài của em, nhận xét chấm; các câu khác (nếu có) nằm sau */
