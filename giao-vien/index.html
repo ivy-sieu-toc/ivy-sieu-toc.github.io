@@ -116,6 +116,7 @@ details.tlg .lrow:first-of-type{border-top:1px solid var(--line)}
 .btn.part{padding:12px;font-size:15px;border-radius:999px;width:100%}
 .pf .fchip:disabled{opacity:.6;cursor:default;border-color:#E8E2DE}.pf .fchip .st{color:#0d7a44;font-weight:700}
 .pf .wks .fchip{min-width:44px;justify-content:center;padding:6px 8px}
+.pf .wks .rev{background:transparent;border-style:dashed}.pf .wks .rev.on{background:var(--red);border-style:solid}
 .pf .fchip[aria-pressed="true"] b::before{content:"✓ "}
 .pf .plus{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .pf .plus .fchip b{font-size:14px;font-weight:600}.pf .plus .flab{width:100%}
@@ -187,8 +188,8 @@ input[hidden]{display:none!important}
  <section id="app" hidden><div class="shell">
  <nav class="rail" aria-label="Menu giáo viên">
   <button data-r="lop" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Lớp của tôi</span></button>
-  <button data-r="tl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5zM10 4h4v16h-4zM14 5l4-1 3 15-4 1z"/></svg><span>Tài liệu</span></button>
-  <a href="../luyen-tap/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Luyện tập</span></a>
+  <button data-r="thi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg><span>Luyện thi cuối khóa</span></button>
+  <button data-r="tuan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Bài tập theo tuần</span></button>
   <a href="../"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span>Trang học viên</span></a>
   <button data-r="gv" id="tabgv" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg><span>Giáo viên</span></button>
  </nav>
@@ -239,9 +240,10 @@ input[hidden]{display:none!important}
   </div>
   <div id="t-tl" hidden>
    <div class="card">
-    <div class="row gap"><div style="flex:1;min-width:220px"><h3 style="margin:0">Tài liệu trên web</h3><p class="muted small" style="margin:2px 0 0">Bấm <b>👀 Xem như học viên</b> để mở bài đúng như học viên thấy (bài cô làm thử không gửi điểm). <b>🔑 Đáp án</b> mở bài kèm đáp án.</p></div>
+    <div class="row gap"><div style="flex:1;min-width:220px"><h3 style="margin:0" id="tlh"></h3><p class="muted small" style="margin:2px 0 0">Bấm <b>👀 Xem như học viên</b> để mở bài đúng như học viên thấy (bài cô làm thử không gửi điểm). <b>🔑 Đáp án</b> mở bài kèm đáp án.</p></div>
     <button class="btn ghost sm" id="tlreset" title="Xoá các bài cô đã làm thử trên máy này để làm lại từ đầu">🔄 Xoá bài làm thử</button></div>
-    <input id="tlq" placeholder="🔍 Tìm bài (vd: tuần 3, reading, sport…)" style="margin-top:12px">
+    <input id="tlq" aria-label="Tìm bài" style="margin-top:12px">
+    <div id="tlnav"></div>
    </div>
    <div id="tllist"></div>
   </div>
@@ -288,10 +290,10 @@ $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';
  try{const j=await ST.call('gvLogin',{ten_dn:$('lu').value,pass:$('lp').value});S={token:j.token,ho_ten:j.ho_ten,admin:j.admin};ST.set('gv',S);start()}catch(x){$('le').textContent=x.message}};
 $('chpw').onclick=async()=>{if(S.admin)return alert('Mật khẩu quản trị đổi ở ô B2 trang HuongDan của Google Sheet.');const cu=prompt('Mật khẩu hiện tại:');if(!cu)return;const moi=prompt('Mật khẩu mới (ít nhất 6 ký tự):');if(!moi)return;try{await call('changePass',{cu,moi});alert('Đã đổi mật khẩu.')}catch(x){alert(x.message)}};
 $('out').onclick=()=>{ST.set('gv',null);S=null;start()};
-/* lần tải đầu: hiện trạng thái, tự thử lại, hỏng thì có nút tải lại (Tài liệu vẫn mở được khi chưa có dữ liệu lớp) */
+/* lần tải đầu: hiện trạng thái, tự thử lại, hỏng thì có nút tải lại (kho bài vẫn mở được khi chưa có dữ liệu lớp) */
 let LD='';
 async function first(){if(LD==='tai')return;LD='tai';D=null;render();
- const cham=setTimeout(()=>{if(!D&&LD==='tai')$('clsinfo').textContent='⏳ Google Sheet đang trả lời chậm, có thể mất tới 1–2 phút. Cô cứ để trang mở, không cần tải lại. Tài liệu vẫn bấm được.'},12000);
+ const cham=setTimeout(()=>{if(!D&&LD==='tai')$('clsinfo').textContent='⏳ Google Sheet đang trả lời chậm, có thể mất tới 1–2 phút. Cô cứ để trang mở, không cần tải lại. Luyện thi cuối khóa và Bài tập theo tuần vẫn bấm được.'},12000);
  try{
  for(let i=0;i<3;i++){let t;
   try{const d=await Promise.race([call('gvData'),new Promise((_,no)=>{t=setTimeout(()=>no(new Error('Google Sheet không trả lời sau 2 phút.')),120000)})]);clearTimeout(t);LD='';return use(d)}
@@ -306,11 +308,11 @@ async function load(){use(await call('gvData'))}
 function use(d){D=d;$('newcls').disabled=false;if(!D.classes.find(c=>c.id===cur))cur=(D.classes[0]||{}).id||'';render()}
 const GVS=c=>String(c.gv||'').split(',').filter(Boolean),gvTen=c=>GVS(c).map(g=>D.gvNames[g]).filter(Boolean).join(', ');
 function render(){
- const inCls=!['tl','gv'].includes(tab);$('clshead').hidden=!inCls;
+ const tl=isTl(),inCls=!tl&&tab!=='gv';$('clshead').hidden=!inCls;
  document.querySelectorAll('.rail [data-r]').forEach(b=>b.classList.toggle('on',inCls?b.dataset.r==='lop':b.dataset.r===tab));
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
- ['hv','bg','kq','bc','tl','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);
- if(!D){waiting();if(tab==='tl')renderTl();else $('t-'+tab).hidden=true;return}
+ ['hv','bg','kq','bc','gv'].forEach(t=>$('t-'+t).hidden=t!==tab);$('t-tl').hidden=!tl;
+ if(!D){waiting();if(tl)renderTl();else $('t-'+tab).hidden=true;return}
  $('cls').innerHTML=D.classes.length?D.classes.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${E(c.ten)}${S.admin?' · '+E(gvTen(c)||'chưa gán GV'):''}</option>`).join(''):'<option value="">(chưa có lớp)</option>';
  const c=D.classes.find(x=>x.id===cur);
  const nhv=c?D.students.filter(h=>h.lop===c.id).length:0;
@@ -319,8 +321,8 @@ function render(){
  $('xemhv').hidden=!c;
  $('delcls').hidden=!c||(!S.admin&&GVS(c).length>1);
  if(S.admin)renderGv();
- if(tab==='tl')renderTl();
- if(!c){$('t-hv').hidden=$('t-bg').hidden=$('t-kq').hidden=$('t-bc').hidden=true;if(tab==='tl')return;$('clsinfo').innerHTML='<span class="muted">Bấm “＋ Lớp mới” để bắt đầu.</span>';return}
+ if(tl)renderTl();
+ if(!c){$('t-hv').hidden=$('t-bg').hidden=$('t-kq').hidden=$('t-bc').hidden=true;if(tl)return;$('clsinfo').innerHTML='<span class="muted">Bấm “＋ Lớp mới” để bắt đầu.</span>';return}
  const hv=D.students.filter(h=>h.lop===cur),asg=D.asg.filter(a=>a.lop===cur);
  // học viên
  const kh=hv.map(kichHoat);$('hvkh').innerHTML=hv.length?khTong(hv,kh):'';
@@ -388,13 +390,37 @@ $('bccsv').onclick=()=>{if(!BC)return;const{c,asg,rows,get}=BC;const q=v=>'"'+St
  const lines=rows.map(r=>[r.h.ho_ten,r.h.ten_dn,r.n,asg.length,r.p==null?'':r.p,...asg.map(a=>{const x=get(r.h.id,a.bai);return x?x.phan_tram:''})]);
  const csv='\ufeff'+[head,...lines].map(l=>l.map(q).join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=u;a.download=`Bao-cao-${c.ten.replace(/[^\w\u00C0-\u1EF9-]+/g,'-')}.csv`;document.body.appendChild(a);a.click();a.remove();};
-function renderTl(){const q=($('tlq').value||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- const nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
- const list=L.filter(l=>!q||nm(l.skill+' '+l.title+' '+l.sub+' '+l.id).includes(q));
- const groups=[...new Set(list.map(l=>l.skill))];
- $('tllist').innerHTML=!list.length?'<div class="card"><p class="muted">Không thấy bài nào.</p></div>':groups.map((g,i)=>{const ls=list.filter(l=>l.skill===g);
-  return `<details class="card flush tlg" ${q||i<4?'open':''}><summary><b>${E(g)}</b> <span class="muted small">· ${ls.length} bài</span></summary>${ls.map(l=>`<div class="lrow"><span class="ic">${l.ic||'📄'}</span><div class="t"><b>${E(l.title)}</b><small>${E(l.sub||'')}</small></div>
-   <a class="btn sm" href="${SITE}${E(PATH(l))}" target="_blank" rel="noopener">👀 Xem như học viên</a><a class="btn ghost sm" href="${SITE}${E(PATH(l))}#ivy-gv-check" target="_blank" rel="noopener">🔑 Đáp án</a></div>`).join('')}</details>`}).join('');}
+/* ===== Kho bài trên web, 2 mục: Luyện thi cuối khóa (theo 4 kỹ năng) và Bài tập theo tuần (theo tuần, trong tuần xếp theo kỹ năng) ===== */
+const EXP='Luyện thi cuối khóa · ',isThi=l=>l.skill.startsWith(EXP),TLSK=['nghe','doc','viet','noi'];
+function isTl(){return tab==='thi'||tab==='tuan'}
+let TK=localStorage.getItem('ivyst-gv-tlk')||'doc',TW=+localStorage.getItem('ivyst-gv-tlw')||1;
+const thiOf=k=>L.filter(l=>l.skill.startsWith(EXP+LT.FL[k].t));
+/* bài của 1 kỹ năng trong tuần, đúng thứ tự học viên làm (đề cuối khóa nằm ở mục kia) */
+const tuanOf=(n,k)=>LT.parts(n,k).filter(x=>x.p!=='thi').flatMap(x=>x.list?x.list.map(y=>y.id):[x.aid||x.id]).map(id=>LB[id]).filter(Boolean);
+const tlRow=(l,g)=>`<div class="lrow"><span class="ic">${l.ic||'📄'}</span><div class="t"><b>${E(l.title)}</b><small>${E((g?g+' · ':'')+(l.sub||''))}</small></div>
+   <a class="btn sm" href="${SITE}${E(PATH(l))}" target="_blank" rel="noopener">👀 Xem như học viên</a><a class="btn ghost sm" href="${SITE}${E(PATH(l))}#ivy-gv-check" target="_blank" rel="noopener">🔑 Đáp án</a></div>`;
+const tlBox=(h,ls,row)=>ls.length?`<details class="card flush tlg" open><summary><b>${h}</b> <span class="muted small">· ${ls.length} bài</span></summary>${ls.map(row||(l=>tlRow(l))).join('')}</details>`:'';
+const tlNote=t=>`<div class="card"><p class="muted" style="margin:0">${t}</p></div>`;
+function renderTl(){const thi=tab==='thi',nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ const q=nm($('tlq').value||'').trim();
+ $('tlh').textContent=thi?'Luyện thi cuối khóa':'Bài tập theo tuần';
+ $('tlq').placeholder=thi?'🔍 Tìm đề (vd: task 1, tuần 3, sport…)':'🔍 Tìm bài (vd: pre-writing, grammar, sport…)';
+ $('tlnav').hidden=!!q;
+ if(q){const hit=L.filter(l=>nm(l.skill+' '+l.title+' '+l.sub+' '+l.id).includes(q)),me=hit.filter(l=>isThi(l)===thi),ot=hit.length-me.length;
+  $('tllist').innerHTML=(me.length?[...new Set(me.map(l=>l.skill))].map(g=>tlBox(E(thi?g.slice(EXP.length):g),me.filter(l=>l.skill===g))).join(''):tlNote('Không thấy bài nào trong mục này.'))
+   +(ot?`<p><button class="btn ghost sm" id="tlot">Xem ${ot} kết quả ở mục ${thi?'Bài tập theo tuần':'Luyện thi cuối khóa'}</button></p>`:'');
+  if($('tlot'))$('tlot').onclick=()=>{tab=thi?'tuan':'thi';render()};return}
+ if(thi){
+  $('tlnav').innerHTML=`<div class="flow"><div class="frow" role="group" aria-label="Kỹ năng"><span class="flab">Kỹ năng</span>${TLSK.map(k=>{const n=thiOf(k).length;return`<button type="button" class="fchip${k===TK?' on':''}" data-tlk="${k}"${k===TK?' aria-current="true"':''}><span aria-hidden="true">${LT.FL[k].ic}</span> <b>${LT.FL[k].t}</b><small>${n?n+' đề':'Đang soạn'}</small></button>`}).join('')}</div></div>`;
+  const ls=thiOf(TK),t=LT.FL[TK].t,sub=g=>g.slice(EXP.length+t.length).replace(/^ · /,'').trim(),gs=[...new Set(ls.map(l=>l.skill))];
+  /* mỗi tuần 1 đề (Reading) hoặc không chia tuần (Speaking): 1 danh sách; nhiều đề mỗi tuần (Writing): chia nhóm */
+  $('tllist').innerHTML=!ls.length?tlNote(`Đề ${t} đang soạn.`):gs.length===1||gs.length===ls.length?tlBox('Đề '+t,ls,l=>tlRow(l,sub(l.skill))):gs.map(g=>{const x=sub(g);return tlBox(E(x[0].toUpperCase()+x.slice(1)),ls.filter(l=>l.skill===g))}).join('')}
+ else{const WS=window.LT_WEEKS||[],w=WS.find(x=>x.n===TW)||WS[0],on=x=>x.ready&&!x.review;
+  $('tlnav').innerHTML=`<div class="flow pf"><div class="frow wks" role="group" aria-label="Tuần"><span class="flab">Tuần</span>${WS.map(x=>`<button type="button" class="fchip${x===w?' on':''}${on(x)?'':' rev'}" data-tlw="${x.n}" title="${E(x.topic)}" aria-label="Tuần ${x.n}: ${E(x.topic)}"${x===w?' aria-current="true"':''}><b>${x.n}</b></button>`).join('')}</div></div>
+  <div class="row gap" style="margin-top:14px"><b style="flex:1;min-width:200px">${w.ic||'📝'} Tuần ${w.n} · ${E(w.topic)}</b>${on(w)?`<a class="btn ghost sm" href="../tuan-${String(w.n).padStart(2,'0')}/" target="_blank" rel="noopener">Mở trang tuần ${w.n}</a>`:''}</div>`;
+  $('tllist').innerHTML=on(w)?Object.keys(LT.FL).map(k=>tlBox(LT.FL[k].ic+' '+E(LT.FL[k].t),tuanOf(w.n,k))).join(''):tlNote(E(w.sub||'Tuần này chưa có bài.'))}}
+$('tlnav').onclick=e=>{const b=e.target.closest('[data-tlk],[data-tlw]');if(!b)return;const a=b.dataset.tlk?'tlk':'tlw',v=b.dataset[a];
+ if(a==='tlk')TK=v;else TW=+v;localStorage.setItem('ivyst-gv-'+a,v);renderTl();$('tlnav').querySelector(`[data-${a}="${v}"]`).focus()};
 $('tlq').oninput=renderTl;
 $('tlreset').onclick=()=>{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/-gv($|-)/.test(k)&&k!=='ivyst-gv-cls')ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));$('tlreset').textContent=`✓ Đã xoá ${ks.length} bài làm thử`;setTimeout(()=>$('tlreset').textContent='🔄 Xoá bài làm thử',2500)};
 function renderGv(){const T=D.teachers||[];
@@ -413,7 +439,7 @@ const fmt=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
 $('cls').onchange=e=>{cur=e.target.value;localStorage.setItem('ivyst-gv-cls',cur);render()};
 let ctab=localStorage.getItem('ivyst-gv-tab')||'hv';if(!['hv','bg','kq','bc'].includes(ctab))ctab='hv';tab=ctab;
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=ctab=b.dataset.t;localStorage.setItem('ivyst-gv-tab',ctab);render()});
-document.querySelectorAll('.rail [data-r]').forEach(b=>b.onclick=()=>{tab=b.dataset.r==='lop'?ctab:b.dataset.r;render();scrollTo({top:0})});
+document.querySelectorAll('.rail [data-r]').forEach(b=>b.onclick=()=>{tab=b.dataset.r==='lop'?ctab:b.dataset.r;$('tlq').value='';render();scrollTo({top:0})});
 $('newcls').onclick=async()=>{const t=prompt('Tên lớp mới (ví dụ: Siêu tốc 01 – T3/T5):');if(!t)return;try{const j=await call('addClass',{ten:t});cur=j.cls.id;localStorage.setItem('ivyst-gv-cls',cur);await load()}catch(e){alert(e.message)}};
 $('xemhv').onclick=()=>{const c=D.classes.find(x=>x.id===cur);if(c)ST.xemStart(c)};
 $('delcls').onclick=async()=>{const c=D.classes.find(x=>x.id===cur);if(!c||!confirm(`Xoá lớp “${c.ten}” cùng toàn bộ tài khoản học viên và bài giao của lớp? (Điểm đã nộp vẫn giữ trong Google Sheet)`))return;await call('delClass',{id:cur});cur='';await load()};
