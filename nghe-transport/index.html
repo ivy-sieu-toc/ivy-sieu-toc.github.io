@@ -438,7 +438,7 @@ document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{
  aud.currentTime=Math.max(0,aud.currentTime+ +b.dataset.skip)}));
 /* IVY Siêu tốc: tên theo tài khoản + gửi điểm */
 ST.guard();ST.fillName('#stu');
-document.getElementById('yes').addEventListener('click',()=>{if(!last)return;ST.report('nghe-transport',{dung:last.c,tong:N,chi_tiet:resultText()})});
+document.getElementById('yes').addEventListener('click',()=>{if(!last)return;ST.report('nghe-transport',{dung:last.c,tong:N,chi_tiet:resultText()+'\n\nExercise 1 (dictation)\n'+ids.map((id,i)=>`${id}. ${inputs[i].value.trim()||'–'} ${right(id,inputs[i].value)?'✓':'✗ → '+K[id][0]}`).join('\n')})});
 }
 </script>
 </body>
