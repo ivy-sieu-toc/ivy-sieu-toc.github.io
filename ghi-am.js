@@ -58,6 +58,14 @@
       for (let i = 0; i < list.length; i++) { onStep && onStep(i, list.length); try { await GA.save(list[i]); ok++; } catch (e) { list[i].err = e.message; } }
       return ok;
     },
+    /* lỗi máy chủ → câu dễ hiểu cho học viên */
+    busy: (m) => /\((429|5\d\d)\)|UNAVAILABLE|quá tải/.test(String(m || "")),
+    loi(m) {
+      m = String(m || "");
+      if (/DriveApp|auth\/drive/.test(m)) return "Máy chủ chưa được cấp quyền lưu vào Google Drive. Em nhắn cô giúp nhé.";
+      if (GA.busy(m)) return "Máy chấm AI của Google đang quá tải hoặc hết lượt.";
+      return m;
+    },
     async score() { await load(ROOT + "noi-work-study/score.js?v=1", () => window.SC); return window.SC; },
     /* kq: kết quả AI (transcript, errors, pron, better, fc, lr, gra, p, nhan_xet) hoặc null; tr: chữ trình duyệt nghe được; est: điểm ước tính */
     feedback(kq, tr, est, errs) {
@@ -71,7 +79,7 @@ ${er.length ? `<p class="ga-l">Sửa ngữ pháp, từ vựng</p><ul class="ga-e
 ${ai && kq.pron && kq.pron.length ? `<p class="ga-l">Sửa phát âm</p><ul class="ga-e">${kq.pron.map((e) => `<li><b>${E(e.tu)}</b> <span class="ga-m">${E(e.loi)}</span></li>`).join("")}</ul>` : ""}
 ${ai && kq.nhan_xet ? `<p>${E(kq.nhan_xet)}</p>` : ""}
 ${ai && kq.better ? `<p class="ga-l">Câu trả lời của em, bản nâng cấp</p><div class="ga-b">${E(kq.better)}</div>` : ""}
-${kq && kq.loi ? `<p class="ga-m">AI chưa chấm được: ${E(kq.loi)}</p>` : ""}</div>`;
+${kq && kq.loi ? `<p class="ga-m">AI chưa chấm được: ${E(GA.loi(kq.loi))}</p>` : ""}</div>`;
     }
   };
   const css = document.createElement("style");

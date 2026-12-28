@@ -306,41 +306,61 @@ ${M.p3.length ? `<h3 style="margin-top:14px">Part 3</h3>${M.p3.map((x) => blk(x.
     return await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.readAsDataURL(mp3); });
   }
   async function loadLame() { if (window.lamejs) return; await new Promise((ok, no) => { const s = document.createElement("script"); s.src = M.base + "lame.min.js?v=1"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-  async function grade(res) {
-    const box = () => app.querySelector("#aiBox");
+  const WAIT = [30, 90]; /* giây chờ trước mỗi lần tự chấm lại */
+  const GA_busy = (e) => !!(window.GA && GA.busy && GA.busy(e && e.message || e));
+  const loi = (e) => { const m = e && e.message || e; return window.GA && GA.loi ? GA.loi(m) : String(m); };
+  async function grade(res, lan = 0) { /* lan: số lần đã tự chấm lại khi AI quá tải */
+    const my = run, box = () => app.querySelector("#aiBox");
     const set = (h) => { const b = box(); if (b) b.innerHTML = h; };
     set(`<div class="note"><span class="spin"></span> AI đang nghe và chấm bài của em (khoảng 1 phút)… Đừng đóng trang.</div>`);
     try {
       await loadLame();
-      const card = M.p2[res.card], jobs = [1, 2, 3].filter((p) => partItems(p).length).map(async (p) => {
+      res.got = res.got || {}; /* phần đã chấm xong thì giữ, chỉ chấm lại phần lỗi */
+      const card = M.p2[res.card], jobs = [1, 2, 3].filter((p) => partItems(p).length && !res.got[p]).map(async (p) => {
         const it = partItems(p), items = [];
         for (const a of it) items.push({ q: a.q, dur: a.dur, max: a.max, tr: a.tr || "", audio: a.dur >= 1 ? (a.mp3 = a.mp3 || await toMp3(a.blob).catch(() => null)) : null, mime: "audio/mp3" });
         const j = await ST.call("grade", { token: token(), part: p, items, card: p === 2 ? card.topic + " You should say: " + card.say.join("; ") + "; " + card.end : "" });
-        return [p, j.kq];
+        res.got[p] = j.kq;
       });
-      const got = await Promise.all(jobs);
-      res.ai = {}; got.forEach(([p, kq]) => (res.ai[p] = kq));
+      const bad = (await Promise.allSettled(jobs)).find((x) => x.status === "rejected"); if (my !== run) return; /* em đã bấm Thi lại */
+      if (bad) throw bad.reason;
+      res.ai = res.got;
       res.final = SC.combine(res.ai); res.src = "ai";
       save(res); results(res, false); report(res); store(res);
     } catch (e) {
-      set(`<div class="note bad">AI chưa chấm được: ${E(e.message || e)}. Điểm ở trên là ước tính tự động. <button class="b ghost" type="button" id="retry" style="min-height:38px">Thử chấm lại</button></div>`);
-      const r = app.querySelector("#retry"); if (r) r.onclick = () => grade(res);
-      save(res); report(res); store(res);
+      if (my !== run) return;
+      const cho = GA_busy(e) && lan < WAIT.length ? WAIT[lan] : 0;
+      set(`<div class="note bad">AI chưa chấm được: ${E(loi(e))} ${res.noEst ? "" : "Điểm ở trên là ước tính tự động. "}${cho ? `Máy tự chấm lại sau <b id="cd">${cho}</b> giây, em đừng đóng trang. ` : "Em đừng đóng trang, chờ vài phút rồi bấm: "}<button class="b ghost" type="button" id="retry" style="min-height:38px">${cho ? "Chấm lại ngay" : "Thử chấm lại"}</button></div>`);
+      let left = cho, iv = null; const again = (n) => { clearInterval(iv); if (my === run) grade(res, n); };
+      if (cho) iv = setInterval(() => { if (my !== run) return clearInterval(iv); const c = app.querySelector("#cd"); if (c) c.textContent = Math.max(0, --left); else left--; if (left <= 0) again(lan + 1); }, 1000);
+      const r = app.querySelector("#retry"); if (r) r.onclick = () => again(cho ? lan + 1 : lan);
+      save(res); if (!res.sent) { res.sent = true; report(res); } store(res);
     }
   }
   /* lưu ghi âm từng câu vào Drive của cô (kèm bản ghi chữ, lỗi, điểm) để cô nghe lại trong Bảng điểm */
-  async function store(res) {
-    if (res.stored || !window.GA || !GA.can()) return; res.stored = true;
+  let saving = Promise.resolve();
+  function store(res) { saving = saving.then(() => storeNow(res)).catch(() => {}); return saving; }
+  async function storeNow(res) {
+    if (!window.GA || !GA.can()) return;
+    const my = run, coAI = !!res.ai; res.saved = res.saved || {}; /* câu → đã lưu kèm nhận xét AI hay chưa */
     const el = () => app.querySelector("#saveBox"), set = (h) => { const b = el(); if (b) b.innerHTML = h; };
-    const list = Object.values(ans).filter((a) => a.dur >= 1).sort((a, b) => a.part - b.part || a.i - b.i).map((a) => {
+    const all = Object.values(ans).filter((a) => a.dur >= 1), cau = (a) => "P" + a.part + "." + (a.i + 1);
+    const list = all.filter((a) => !(cau(a) in res.saved) || (coAI && !res.saved[cau(a)])).sort((a, b) => a.part - b.part || a.i - b.i).map((a) => {
       const pa = res.ai && res.ai[a.part], it = pa && (pa.items || [])[a.i];
       return { bai: M.id, cau: "P" + a.part + "." + (a.i + 1), cau_hoi: a.q, giay: a.dur, blob: a.blob, mp3: a.mp3, tr: (it && it.transcript) || a.tr || "",
         diem: pa ? `Part ${a.part}: FC ${pa.fc} · LR ${pa.lr} · GRA ${pa.gra} · P ${pa.p}` : "",
         nhan_xet: it ? [(it.errors || []).map((e) => "✗ " + e.sai + " → " + e.dung + " (" + e.vi + ")").join("\n"), (it.pron || []).map((e) => "🔈 " + e.tu + ": " + e.loi).join("\n"), it.better ? "Bản nâng cấp: " + it.better : ""].filter(Boolean).join("\n") : "" };
     });
     if (!list.length) return;
-    const ok = await GA.saveAll(list, (i, n) => set(`<p class="msg"><span class="spin"></span> Đang lưu ghi âm cho cô ${i + 1}/${n}… Đừng đóng trang.</p>`));
-    set(ok === list.length ? `<p class="msg">✓ Đã lưu ${ok} bản ghi âm cho cô.</p>` : `<div class="note">Đã lưu ${ok}/${list.length} bản ghi âm. Lỗi: ${E((list.find((x) => x.err) || {}).err || "")}</div>`);
+    window.onbeforeunload = () => "Ghi âm chưa lưu xong";
+    await GA.saveAll(list, (i, n) => set(`<p class="msg"><span class="spin"></span> Đang lưu ghi âm cho cô ${i + 1}/${n}… Đừng đóng trang.</p>`));
+    if (my !== run) return;
+    list.forEach((x) => { if (!x.err) res.saved[x.cau] = coAI; });
+    const ok = all.filter((a) => cau(a) in res.saved).length, bad = list.find((x) => x.err);
+    if (ok === all.length) window.onbeforeunload = null; /* còn bản chưa lưu thì trình duyệt hỏi lại trước khi đóng trang */
+    if (!bad) return set(`<p class="msg">✓ Đã lưu ${ok} bản ghi âm cho cô.</p>`);
+    set(`<div class="note">Đã lưu ${ok}/${all.length} bản ghi âm. ${E(loi(bad.err))} ${ok < all.length ? "<b>Em đừng đóng trang</b>, đóng là mất ghi âm. " : ""}<button class="b ghost" type="button" id="resave" style="min-height:38px">Gửi lại ghi âm</button></div>`);
+    const b = app.querySelector("#resave"); if (b) b.onclick = () => { b.disabled = true; store(res); };
   }
   function report(res) {
     if (!ST.get("hv")) return;
@@ -383,7 +403,7 @@ ${its.map(([k, x]) => item(res, k, x, p)).join("")}</section>`;
 ${sec(1, "Part 1 – " + M.p1Names.join(" & "), M.p1)}
 ${sec(2, "Part 2 – " + card.topic, [card])}
 ${M.p3.length ? sec(3, "Part 3", M.p3) : ""}`;
-    app.querySelector("#again").onclick = () => { ans = {}; intro(); scrollTo(0, 0); };
+    app.querySelector("#again").onclick = () => { run++; window.onbeforeunload = null; ans = {}; intro(); scrollTo(0, 0); };
     app.querySelector("#copy").onclick = async (e) => {
       const t = `${M.title} (${res.at})\n${ai ? "AI chấm" : "Ước tính"}: Overall ${f.overall} | FC ${f.fc} | LR ${f.lr} | GRA ${f.gra} | P ${f.p}`;
       try { await navigator.clipboard.writeText(t); e.target.textContent = "✓ Đã chép"; } catch (x) { e.target.textContent = t; }

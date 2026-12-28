@@ -36,6 +36,13 @@ function setup() {
   return 'OK – mật khẩu quản trị ở ô B2 trang HuongDan';
 }
 
+/* Cấp quyền Google Drive (lưu ghi âm, ảnh, video bài nộp): chọn hàm này → Chạy → tích đủ các ô quyền → Cho phép. */
+function capQuyenDrive() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  const f = recFolder_('Kiểm tra quyền'); f.createFile('thu.txt', 'ok').setTrashed(true); f.setTrashed(true);
+  console.log('OK – đã có quyền Google Drive, ghi âm sẽ lưu được.');
+}
+
 /* ---------- web app ---------- */
 function doGet() { return json_({ ok: true, app: 'IVY Siêu tốc' }); }
 function doPost(e) {
@@ -394,6 +401,28 @@ function slug_(name) {
  * (tuỳ chọn) GEMINI_MODEL, mặc định gemini-flash-latest; AI_LIMIT = số lần chấm mỗi tài khoản mỗi ngày, mặc định 30. */
 function aiStatus_() { return { ai: !!PropertiesService.getScriptProperties().getProperty('GEMINI_KEY') }; }
 
+/* Gọi Gemini. Google báo quá tải (503…) thì chờ vài giây rồi tự gọi lại, tối đa 4 lần; không gọi thêm khi đã quá 90 giây.
+ * (tuỳ chọn) thuộc tính GEMINI_MODEL_2 = model dự phòng, dùng cho lần gọi cuối. */
+function gemini_(key, parts, gc) {
+  const P = PropertiesService.getScriptProperties(), main = P.getProperty('GEMINI_MODEL') || 'gemini-flash-latest', alt = P.getProperty('GEMINI_MODEL_2');
+  const wait = [2000, 5000, 10000], t0 = Date.now();
+  const call = (m, c) => UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
+    payload: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: c })
+  });
+  for (let i = 0; ; i++) {
+    const last = i === wait.length || Date.now() - t0 > 90000, model = last && alt ? alt : main;
+    let res = call(model, Object.assign({ thinkingConfig: { thinkingLevel: 'low' } }, gc)); /* nghĩ ít cho nhanh */
+    if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = call(model, gc);
+    const code = res.getResponseCode();
+    if (code === 200) return { j: JSON.parse(res.getContentText()), model: model };
+    const ban = code === 429 || code >= 500;
+    if (!ban) throw new Error('AI chưa chấm được (' + code + '): ' + res.getContentText().slice(0, 200));
+    if (last) throw new Error(code === 429 ? 'Máy chấm AI đã hết lượt gọi của Google (429). Em chờ ít phút rồi chấm lại nhé.' : 'Máy chấm AI của Google đang quá tải (' + code + '). Em chờ ít phút rồi chấm lại nhé.');
+    Utilities.sleep(wait[i] + Math.floor(Math.random() * 1000));
+  }
+}
+
 const BANDS_ = 'IELTS Speaking band descriptors (public version), summarised:\n' +
   'FLUENCY AND COHERENCE (fc): 9 fluent, rare self-correction, fully coherent, topics fully developed. 8 fluent, occasional repetition/self-correction, develops topics coherently. 7 speaks at length without noticeable effort or loss of coherence; some language-related hesitation, repetition and/or self-correction; uses a range of connectives and discourse markers with some flexibility. 6 willing to speak at length, but may lose coherence at times due to occasional repetition, self-correction or hesitation; uses a range of connectives but not always appropriately. 5 usually maintains flow of speech but uses repetition, self-correction and/or slow speech to keep going; may over-use certain connectives; simple speech fluent but more complex communication causes fluency problems. 4 cannot respond without noticeable pauses, may speak slowly with frequent repetition and self-correction; links basic sentences with repetitious simple connectives; some breakdowns in coherence. 3 long pauses, limited ability to link sentences, gives only simple responses, frequently unable to convey basic message. 2 pauses lengthily before most words, little communication possible.\n' +
   'LEXICAL RESOURCE (lr): 9 full flexibility and precision, idiomatic language naturally and accurately. 8 wide resource used readily and flexibly, skilful use of less common and idiomatic vocabulary with occasional inaccuracies, paraphrases effectively. 7 uses vocabulary flexibly on a variety of topics, uses some less common and idiomatic vocabulary, shows awareness of style and collocation with some inappropriate choices, paraphrases effectively. 6 wide enough vocabulary to discuss topics at length and make meaning clear despite inappropriacies, generally paraphrases successfully. 5 manages to talk about familiar and unfamiliar topics but limited flexibility, attempts paraphrase with mixed success. 4 able to talk about familiar topics but only basic meaning on unfamiliar topics, frequent errors in word choice, rarely attempts paraphrase. 3 simple vocabulary for personal information, insufficient for less familiar topics. 2 only isolated words or memorised utterances.\n' +
@@ -440,17 +469,8 @@ function grade_(r) {
       pron: S('ARRAY', { items: S('OBJECT', { properties: { tu: S('STRING'), loi: S('STRING') }, required: ['tu', 'loi'] }) }),
       better: S('STRING') }, required: ['transcript', 'errors', 'pron', 'better'] }) }),
     tom_tat: S('STRING') }, required: ['fc', 'lr', 'gra', 'p', 'fc_note', 'lr_note', 'gra_note', 'p_note', 'items', 'tom_tat'] });
-  const model = P.getProperty('GEMINI_MODEL') || 'gemini-flash-latest';
-  const call = (gc) => UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
-    payload: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: gc })
-  });
-  const gc = { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema };
-  let res = call(Object.assign({ thinkingConfig: { thinkingLevel: 'low' } }, gc)); /* nghĩ ít cho nhanh (Apps Script chờ tối đa ~60 giây) */
-  if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = call(gc);
-  const code = res.getResponseCode(), body = res.getContentText();
-  if (code !== 200) { cache.put(ck, String(used), 21600); throw new Error('AI chưa chấm được (' + code + '): ' + body.slice(0, 200)); }
-  const j = JSON.parse(body), txt = (((j.candidates || [])[0] || {}).content || {}).parts;
+  let g; try { g = gemini_(key, parts, { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema }); } catch (x) { cache.put(ck, String(used), 21600); throw x; }
+  const j = g.j, model = g.model, txt = (((j.candidates || [])[0] || {}).content || {}).parts;
   const out = JSON.parse((txt || []).map((x) => x.text || '').join(''));
   ['fc', 'lr', 'gra', 'p'].forEach((k) => (out[k] = Math.max(0, Math.min(9, Math.round(+out[k] || 0)))));
   out.model = model;
@@ -502,17 +522,8 @@ function gradeW_(r) {
     ta: crit, cc: crit, lr: crit, gra: crit, ta_note: note, cc_note: note, lr_note: note, gra_note: note,
     errors: S('ARRAY', { items: S('OBJECT', { properties: { sai: S('STRING'), dung: S('STRING'), vi: S('STRING') }, required: ['sai', 'dung', 'vi'] }) }),
     better: S('STRING'), tom_tat: S('STRING') }, required: ['ta', 'cc', 'lr', 'gra', 'ta_note', 'cc_note', 'lr_note', 'gra_note', 'errors', 'better', 'tom_tat'] });
-  const model = P.getProperty('GEMINI_MODEL') || 'gemini-flash-latest';
-  const call = (gc) => UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
-    payload: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: gc })
-  });
-  const gc = { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema };
-  let res = call(Object.assign({ thinkingConfig: { thinkingLevel: 'low' } }, gc));
-  if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = call(gc);
-  const code = res.getResponseCode(), body = res.getContentText();
-  if (code !== 200) { cache.put(ck, String(used), 21600); throw new Error('AI chưa chấm được (' + code + '): ' + body.slice(0, 200)); }
-  const j = JSON.parse(body), txt = (((j.candidates || [])[0] || {}).content || {}).parts;
+  let g; try { g = gemini_(key, parts, { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema }); } catch (x) { cache.put(ck, String(used), 21600); throw x; }
+  const j = g.j, model = g.model, txt = (((j.candidates || [])[0] || {}).content || {}).parts;
   const out = JSON.parse((txt || []).map((x) => x.text || '').join(''));
   ['ta', 'cc', 'lr', 'gra'].forEach((k) => (out[k] = Math.max(0, Math.min(9, Math.round(+out[k] || 0)))));
   out.errors = (out.errors || []).slice(0, 12);
@@ -590,16 +601,8 @@ function gradeOne_(r, who, audio) {
     errors: S('ARRAY', { items: S('OBJECT', { properties: { sai: S('STRING'), dung: S('STRING'), vi: S('STRING') }, required: ['sai', 'dung', 'vi'] }) }),
     pron: S('ARRAY', { items: S('OBJECT', { properties: { tu: S('STRING'), loi: S('STRING') }, required: ['tu', 'loi'] }) }),
     better: S('STRING'), nhan_xet: S('STRING') }, required: ['fc', 'lr', 'gra', 'p', 'transcript', 'errors', 'pron', 'better', 'nhan_xet'] });
-  const model = P.getProperty('GEMINI_MODEL') || 'gemini-flash-latest';
-  const call = (gc) => UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
-    payload: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: gc })
-  });
-  const gc = { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema };
-  let res = call(Object.assign({ thinkingConfig: { thinkingLevel: 'low' } }, gc));
-  if (res.getResponseCode() === 400 && /thinking/i.test(res.getContentText())) res = call(gc);
-  if (res.getResponseCode() !== 200) { cache.put(ck, String(used), 21600); throw new Error('AI chưa chấm được (' + res.getResponseCode() + ')'); }
-  const j = JSON.parse(res.getContentText()), txt = (((j.candidates || [])[0] || {}).content || {}).parts;
+  let g; try { g = gemini_(key, parts, { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema }); } catch (x) { cache.put(ck, String(used), 21600); throw x; }
+  const j = g.j, model = g.model, txt = (((j.candidates || [])[0] || {}).content || {}).parts;
   const out = JSON.parse((txt || []).map((x) => x.text || '').join(''));
   ['fc', 'lr', 'gra', 'p'].forEach((k) => (out[k] = Math.max(0, Math.min(9, Math.round(+out[k] || 0)))));
   return out;

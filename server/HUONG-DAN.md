@@ -58,7 +58,8 @@ Chưa bật thì bài vẫn chạy, nhưng điểm chỉ là ước tính tự �
 4. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.** (Ai có quyền truy cập phải là **Bất kỳ ai**.)
 5. Chạy thử: lần đầu Apps Script có thể hỏi thêm quyền "kết nối dịch vụ bên ngoài" → Cho phép.
 
-Tuỳ chọn: `AI_LIMIT` (số lần chấm mỗi tài khoản mỗi ngày, mặc định 30, mỗi bài thi dùng 3 lần), `GEMINI_MODEL` (mặc định `gemini-flash-latest`).
+Tuỳ chọn: `AI_LIMIT` (số lần chấm mỗi tài khoản mỗi ngày, mặc định 30, mỗi bài thi dùng 3 lần), `GEMINI_MODEL` (mặc định `gemini-flash-latest`), `GEMINI_MODEL_2` (model dự phòng cho lần gọi cuối khi model chính quá tải; bỏ trống = không dùng).
+Google báo quá tải (503) thì máy chủ tự gọi lại tối đa 4 lần, trang Speaking tự chấm lại thêm 2 lần (sau 30 và 90 giây).
 Lưu ý: ghi âm của học viên được gửi tới Google để chấm. Với khoá miễn phí, Google có thể dùng dữ liệu để cải thiện sản phẩm; muốn tránh thì bật thanh toán cho dự án Google Cloud của khoá.
 
 ## Lưu ghi âm bài Nói vào Google Drive (mọi bài Speaking)
@@ -66,7 +67,8 @@ Khi học viên đã đăng nhập ghi âm (bài Nói theo tuần, Speaking Mock
 Cô nghe lại trên trang Giáo viên: **Bảng điểm** → bấm vào ô điểm của em → mục **🎙 Ghi âm** → **▶ Nghe**.
 
 Bật (làm 1 lần sau khi dán `Code.gs` mới):
-1. Apps Script: chọn hàm **setup** → **▶ Chạy** → Google hỏi thêm quyền **Google Drive** → **Xem xét quyền → Nâng cao → Đi tới … → Cho phép**.
+1. Apps Script: chọn hàm **capQuyenDrive** → **▶ Chạy** → **Xem xét quyền** → chọn tài khoản → **Nâng cao → Đi tới …** → **tích đủ mọi ô quyền** (nhất là Google Drive) → **Tiếp tục**. Nhật ký thực thi hiện "OK – đã có quyền Google Drive" là được.
+   Web báo "Bạn không có quyền thực hiện lệnh gọi DriveApp…" nghĩa là bước này chưa làm hoặc còn ô chưa tích.
 2. **Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.**
 
 Có `GEMINI_KEY` thì mỗi câu ở bài Nói theo tuần được AI nghe lại: ghi bản chữ, sửa ngữ pháp + phát âm, chấm 4 tiêu chí, viết bản nâng cấp. Chưa có thì web dùng chữ trình duyệt nghe được (Chrome/Edge máy tính) và ước tính điểm.
