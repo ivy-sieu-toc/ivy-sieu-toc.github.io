@@ -1,4 +1,4 @@
-/* IVY Siêu tốc – dùng chung cho các bài viết cả bài (de-viet/ và bài Viết theo tuần trong luyen-tap/lt.js)
+/* IVY Siêu tốc – dùng chung cho mọi bài viết (de-viet/, phần Writing và "viết câu" trong luyen-tap/lt.js, ô viết của bai/)
    VB.guard  : chặn dán chữ, theo dõi rời trang / mở tab khác trong lúc viết
    VB.grade  : gửi bài cho AI chấm 4 tiêu chí (thao tác gradeW trong server/Code.gs)
    VB.card   : bảng điểm + nhận xét cho học viên;  VB.text: bản chữ gửi cô trong Bảng điểm */
@@ -10,6 +10,7 @@
 .vb-gate h3{margin:0 0 6px;font-size:19px}.vb-gate p{margin:0 auto 12px;max-width:52ch}
 .vb-btn{font:inherit;font-weight:700;min-height:46px;padding:8px 24px;border-radius:12px;border:0;background:#BB0000;color:#fff;cursor:pointer}.vb-btn:hover{background:#7a0000}
 .vb-note{background:#fff4e0;border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:600}.vb-note:empty{display:none}
+.vb-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px)}
 .vb-log{font-size:14px;color:#6A6C78;margin:8px 0 0}
 .vb-crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
 .vb-crit div{background:#F4F3F1;border-radius:12px;padding:12px 14px}.vb-crit b{font-size:28px;color:#BB0000;display:block;line-height:1.1}
@@ -24,64 +25,81 @@
   const logText = (l) => (!l ? "" : l.n ? `Rời trang khi đang viết: ${l.n} lần (tổng ${dur(l.t)})` : "Không rời trang lần nào khi viết");
 
   /* ---------- canh lúc viết ----------
-     o: { ta: ô viết, on(): đang trong lúc viết (chưa nộp)?, log: {n: số lần rời, t: tổng giây, out: lúc rời đi}, save() }
+     o: { ta: ô viết, on(): đang trong lúc viết (chưa nộp)?, log(): {n: số lần rời, t: tổng giây, out: lúc rời đi}, save() }
+     Bài nhiều ô (viết câu, điền từ…): thay ta bằng fields: [các ô gõ chữ], covers: [các khối bị che].
+     Tuỳ chọn: start {h, p, btn}: lời trên tấm che lúc đầu; live: đang viết dở, khỏi che; free: bấm vào phần tử này thì lần rời trang đó không tính (chọn ảnh, mở tài liệu cô giao).
      Trình duyệt không cho web cấm mở tab, nên: máy tính viết ở toàn màn hình (ẩn thanh tab); rời trang thì ô viết bị che và được ghi lại. */
   function guard(o) {
-    const ta = o.ta;
-    if (ST.get("gv")) return { arm() {}, refresh() {} }; /* cô ivy muốn: tài khoản giáo viên không bị chặn; "Vào vai học viên" thì bị chặn như học viên */
-    const gate = document.createElement("div"), note = document.createElement("div");
-    gate.className = "vb-gate vb-off"; note.className = "vb-note"; note.setAttribute("role", "alert");
-    ta.before(gate); ta.after(note);
+    const ta = o.ta, fields = o.fields || [ta], covers = o.covers || [ta];
+    if (ST.get("gv")) return { arm() {}, refresh() {}, stop() {}, live: () => false }; /* cô ivy muốn: tài khoản giáo viên không bị chặn; "Vào vai học viên" thì bị chặn như học viên */
+    const note = document.createElement("div"), ctl = new AbortController(), sig = { signal: ctl.signal };
+    note.className = "vb-note" + (ta ? "" : " vb-toast"); note.setAttribute("role", "alert");
+    /* mỗi cụm khối bị che liền nhau có 1 tấm che */
+    const gates = covers.filter((c) => !covers.includes(c.previousElementSibling)).map((c) => { const g = document.createElement("div"); g.className = "vb-gate vb-off"; c.before(g); return g; });
+    if (ta) ta.after(note); else document.body.appendChild(note);
     const L = () => o.log();
     const FS = document.fullscreenEnabled && matchMedia("(hover:hover) and (pointer:fine)").matches; /* chỉ máy tính: điện thoại có bàn phím ảo */
-    let live = false, inFS = false, noteT = 0;
+    let live = !!o.live, inFS = live && !!document.fullscreenElement, noteT = 0, freeT = 0;
 
     const tell = (m) => { clearTimeout(noteT); note.textContent = m; noteT = setTimeout(() => (note.textContent = ""), 6000); };
     function cover(h, p, btn) {
-      gate.innerHTML = `<h3>${E(h)}</h3><p>${E(p)}</p><button class="vb-btn" type="button">${E(btn)}</button>`;
-      gate.querySelector("button").onclick = () => { arm(); ta.focus(); };
-      gate.classList.remove("vb-off"); ta.classList.add("vb-off");
+      gates.forEach((g) => {
+        g.innerHTML = `<h3>${E(h)}</h3><p>${E(p)}</p><button class="vb-btn" type="button">${E(btn)}</button>`;
+        g.querySelector("button").onclick = () => { arm(); const f = fields.find((x) => g.compareDocumentPosition(x) & 4 && !x.value) || ta; if (f) f.focus(); };
+        g.classList.remove("vb-off");
+      });
+      covers.forEach((c) => c.classList.add("vb-off"));
     }
-    const open = () => { gate.classList.add("vb-off"); ta.classList.remove("vb-off"); };
+    const open = () => { gates.forEach((g) => g.classList.add("vb-off")); covers.forEach((c) => c.classList.remove("vb-off")); };
     function arm() {
       if (!o.on()) return;
       back(); live = true; open(); o.save();
       if (FS && !document.fullscreenElement) { try { document.documentElement.requestFullscreen().then(() => (inFS = true), () => {}); } catch (e) {} }
     }
     function away(at) {
-      const l = L(); if (!live || !o.on() || l.out) return;
+      const l = L(); if (!live || !o.on() || l.out || (at || Date.now()) < freeT) return;
       l.n++; l.out = at || Date.now(); o.save();
-      cover(`⚠ Em đã rời trang viết bài (lần ${l.n})`, "Khi viết cả bài, em không mở tab hay ứng dụng khác. Lần rời trang này được ghi lại và gửi cô cùng bài viết.", "Quay lại viết tiếp");
+      cover(`⚠ Em đã rời trang viết bài (lần ${l.n})`, "Khi đang làm bài viết, em không mở tab hay ứng dụng khác. Lần rời trang này được ghi lại và gửi cô cùng bài làm.", "Quay lại viết tiếp");
     }
     function back() { const l = L(); if (l.out) { l.t += Math.max(0, Date.now() - l.out) / 1000; l.out = 0; o.save(); } }
     function refresh() {
       if (!o.on()) { live = false; open(); note.textContent = ""; if (inFS && document.fullscreenElement) document.exitFullscreen().catch(() => {}); inFS = false; return; }
-      if (!live) cover(ta.value.trim() ? "Viết tiếp bài của em" : "✍️ Viết cả bài như thi thật", "Em tự gõ bài, không dán chữ vào ô viết và không mở tab khác. Mỗi lần rời trang đều được ghi lại và gửi cô cùng bài viết.", ta.value.trim() ? "Viết tiếp" : "Bắt đầu viết");
+      if (live) return;
+      if (o.start) cover(o.start.h, o.start.p, o.start.btn);
+      else cover(ta.value.trim() ? "Viết tiếp bài của em" : "✍️ Viết cả bài như thi thật", "Em tự gõ bài, không dán chữ vào ô viết và không mở tab khác. Mỗi lần rời trang đều được ghi lại và gửi cô cùng bài viết.", ta.value.trim() ? "Viết tiếp" : "Bắt đầu viết");
     }
 
-    document.addEventListener("visibilitychange", () => (document.hidden ? away() : back()));
+    document.addEventListener("visibilitychange", () => (document.hidden ? away() : back()), sig);
     /* cửa sổ khác nằm cạnh hoặc đè lên: trang vẫn hiện nhưng mất tiêu điểm */
-    window.addEventListener("blur", () => { const at = Date.now(); setTimeout(() => { if (!document.hasFocus()) away(at); }, 700); });
-    window.addEventListener("focus", () => { if (!document.hidden) back(); });
+    window.addEventListener("blur", () => { const at = Date.now(); setTimeout(() => { if (!ctl.signal.aborted && !document.hasFocus()) away(at); }, 700); }, sig);
+    window.addEventListener("focus", () => { if (!document.hidden) back(); }, sig);
     document.addEventListener("fullscreenchange", () => {
       if (document.fullscreenElement || !inFS) return;
       inFS = false; if (live && o.on() && !L().out) cover("Em vừa thoát toàn màn hình", "Bài viết cần làm ở chế độ toàn màn hình. Bài của em vẫn còn nguyên.", "Mở lại và viết tiếp");
-    });
+    }, sig);
+    document.addEventListener("click", (e) => {
+      if (o.free && e.target.closest(o.free)) { freeT = Date.now() + 3000; return; }
+      /* sang phần khác trong web, cùng tab: không tính là rời trang */
+      const a = e.target.closest("a[href]"); if (a && !a.target && a.origin === location.origin && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.pathname + a.search !== location.pathname + location.search) live = false;
+    }, { signal: ctl.signal, capture: true });
 
     /* chặn dán, kéo thả; bàn phím điện thoại dán qua gợi ý thì nhận ra vì chữ tăng quá nhanh trong 1 lần */
     const NO = "Em tự gõ bài nhé: ô này không cho dán chữ.";
-    const stop = (e) => { if (o.on()) { e.preventDefault(); tell(NO); } };
-    ta.addEventListener("paste", stop); ta.addEventListener("drop", stop);
-    ta.addEventListener("beforeinput", (e) => { if (/^insertFrom(Paste|Drop|Yank)/.test(e.inputType || "")) stop(e); });
-    let prev = ta.value;
-    ta.addEventListener("focus", () => (prev = ta.value));
-    ta.addEventListener("input", (e) => {
-      if (o.on() && ta.value.length - prev.length > 60 && !/^history/.test(e.inputType || "")) { ta.value = prev; e.stopImmediatePropagation(); tell(NO); return; }
-      prev = ta.value;
-    }, true);
+    const stop = (e) => { if (o.on()) { e.preventDefault(); tell(NO); } }, MAX = ta ? 60 : 30;
+    fields.forEach((f) => {
+      f.addEventListener("paste", stop); f.addEventListener("drop", stop);
+      f.addEventListener("beforeinput", (e) => { if (/^insertFrom(Paste|Drop|Yank)/.test(e.inputType || "")) stop(e); });
+      let prev = f.value;
+      f.addEventListener("focus", () => (prev = f.value));
+      f.addEventListener("input", (e) => {
+        if (o.on() && f.value.length - prev.length > MAX && !/^history/.test(e.inputType || "")) { f.value = prev; e.stopImmediatePropagation(); tell(NO); return; }
+        prev = f.value;
+      }, true);
+    });
 
     refresh();
-    return { arm, refresh };
+    /* stop: gỡ canh khi trang vẽ lại ô viết */
+    return { arm, refresh, live: () => live, stop() { ctl.abort(); clearTimeout(noteT); gates.forEach((g) => g.remove()); note.remove(); } };
   }
 
   /* ---------- chấm 4 tiêu chí ---------- */

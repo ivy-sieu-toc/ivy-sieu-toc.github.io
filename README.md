@@ -36,7 +36,7 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 - Lịch giao: bộ đề dải đều 13 tuần chủ đề (Task 2 theo tuần của đề; Task 1 lần lượt 2–3 đề/tuần), sinh vào `lessons.js` (nhóm "Luyện thi cuối khóa · Writing · Tuần N") và khối `DV_PLAN` trong `luyen-tap/lt.js` (hiện ở trang tuần + trang Viết của tuần).
 - Trang giáo viên có 2 mục kho bài: Luyện thi cuối khóa (chia 4 kỹ năng, lấy theo `skill` trong `lessons.js`) và Bài tập theo tuần (chia theo tuần, lấy theo `LT.parts()`).
 - Mục chung: `luyen-thi/` (Luyện thi cuối khóa: Writing, Speaking, Reading, Listening).
-- Dùng chung `viet.js` (cả bài Viết theo tuần từ 150 từ, xem `gradeEssay` trong `luyen-tap/lt.js`): `VB.guard` chặn dán + ghi lại số lần rời trang (máy tính viết ở toàn màn hình; web không cấm được trình duyệt mở tab), `VB.grade`/`VB.card` chấm 4 tiêu chí + nhận xét, `VB.text` = bản gửi cô trong Bảng điểm.
+- Dùng chung `viet.js`: `VB.guard` áp dụng cho mọi bài viết của học viên (bộ đề này, mọi phần Writing theo tuần, phần "viết câu" trong Ngữ pháp: `wireGuard` trong `luyen-tap/lt.js`; ô "Câu trả lời" của `bai/`), chặn dán + ghi lại số lần rời trang (máy tính viết ở toàn màn hình; web không cấm được trình duyệt mở tab), `VB.grade`/`VB.card` chấm 4 tiêu chí + nhận xét, `VB.text` = bản gửi cô trong Bảng điểm.
 - Trang đề: đồng hồ 20/40 phút, đếm từ, không cho dán, lưu nháp, nộp → gửi cả bài viết cho cô (xem ở Bảng điểm). Có AI thì thao tác `gradeW` trong `server/Code.gs` chấm 4 tiêu chí (điểm gửi cô = band/9); chưa có AI thì điểm = số từ đạt / số từ tối thiểu.
 
 ## Speaking thi thử cuối khóa (`noi-cuoi-khoa/`)

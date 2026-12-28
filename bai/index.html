@@ -63,13 +63,13 @@ textarea#viet{min-height:180px;font-size:16px;line-height:1.6}
  <span class="sp"></span><a class="back" href="../">← Bài của em</a>
 </div></header>
 <main class="wrap" id="main"><div class="card"><p class="muted">Đang mở bài…</p></div></main>
-<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261225d"></script><script src="../st.js?v=20261224b"></script><script src="../giao-bai.js?v=20261221a"></script><script src="../ghi-am.js?v=1"></script>
+<script src="../config.js?v=20261221o"></script><script src="../lessons.js?v=20261225d"></script><script src="../st.js?v=20261224b"></script><script src="../giao-bai.js?v=20261221a"></script><script src="../ghi-am.js?v=1"></script><script src="../viet.js?v=4"></script>
 <script>
 const $=i=>document.getElementById(i),E=ST.esc,LB=Object.fromEntries((window.ST_LESSONS||[]).map(l=>[l.id,l]));
 const ID=new URLSearchParams(location.search).get('id')||'';
 const hv=ST.get('hv'),gv=ST.get('gv'),tok=(hv||gv||{}).token;
 const MAXV=25*1024*1024;
-let A=null,NP=null,KQ=null,F=[],REC=null; /* F: bài làm đang soạn [{loai, id?|blob, url, ten, mime}] */
+let A=null,NP=null,KQ=null,F=[],REC=null,VG=null; /* F: bài làm đang soạn [{loai, id?|blob, url, ten, mime}] */
 const dkey=()=>'ivyst-bai-'+ID+'-'+((hv||{}).id||'gv');
 function box(ic,h,t,btn){$('main').innerHTML=`<div class="card narrow" style="text-align:center"><div style="font-size:40px">${ic}</div><h1>${h}</h1><p class="muted">${t}</p>${btn||''}</div>`}
 async function start(){
@@ -80,6 +80,14 @@ async function start(){
   return box('😕','Chưa mở được bài',E(e.message),'<a class="btn" href="../">← Về trang chủ</a>')}
  F=NP?NP.files.map(f=>Object.assign({saved:1},f)):[];
  document.title=(A.ten||'Bài cô giao')+' · IVY Siêu tốc';render()}
+/* ô viết: chặn dán, canh rời trang (viet.js); số lần rời trang gửi kèm ở cuối bài viết */
+const ROI=/\n*\[(?:Rời trang khi|Không rời trang)[^\]]*\]\s*$/;
+const roi=(()=>{let l=null;return()=>{if(!l)try{l=JSON.parse(localStorage.getItem(dkey()+'-roi'))}catch(e){}return l=l||{n:0,t:0,out:0}}})();
+const npViet=()=>NP&&NP.viet?NP.viet.replace(ROI,''):'';
+function guardViet(live){const v=$('viet');if(!v||locked())return;
+ VG=VB.guard({ta:v,live,on:()=>!locked()&&document.contains(v),log:roi,save(){try{localStorage.setItem(dkey()+'-roi',JSON.stringify(roi()))}catch(e){}},
+  free:'a[target=_blank],[data-in],label.btn,#rb',
+  start:NP&&NP.viet&&!localStorage.getItem(dkey())?{h:'✓ Bài viết của em đã nộp',p:'Bấm nút dưới để xem lại hoặc sửa bài. Khi sửa, em tự gõ, không dán chữ và không mở tab khác.',btn:'Xem hoặc sửa bài'}:null})}
 const has=k=>(A.nop||'').split(',').includes(k);
 const kho=()=>LB[A.bai]&&!/^rieng\//.test(A.bai)?LB[A.bai]:null;
 const today=()=>GB.localDate();
@@ -103,7 +111,7 @@ function render(){const l=kho(),late=A.han&&A.han<today()&&!NP;
   ${locked()?(NP&&NP.diem!==''?'<p class="note">Cô đã chấm nên bài không sửa được nữa.</p>':''):`<div class="submit"><button class="btn" id="send">${GB.icon('send')} ${NP?'Nộp lại':'Nộp bài'}</button><span class="small" id="msg"></span></div><p class="note">${NP?'Nộp lại sẽ thay bài cũ. ':''}Cô xem được ngay sau khi em nộp.</p>`}</div>`:''}`;
  if(needForm)parts();
  if($('send'))$('send').onclick=send}
-function parts(){const ro=locked();let h='';
+function parts(){const ro=locked(),live=!!VG&&VG.live();if(VG)VG.stop();VG=null;let h='';
  if(has('anh'))h+=`<div class="part"><h4>${GB.icon('anh')} Ảnh bài làm <small>chụp rõ, đủ sáng, mỗi trang 1 ảnh</small></h4>
   ${ro?'':`<div class="pick"><label class="btn ghost sm">📷 Chụp ảnh<input type="file" accept="image/*" capture="environment" hidden data-in="anh"></label><label class="btn ghost sm">🖼 Chọn ảnh<input type="file" accept="image/*" multiple hidden data-in="anh"></label></div>`}
   <div class="thumbs">${F.map((f,i)=>f.loai!=='anh'?'':`<span><img src="${f.url||GB.thumb(f.id,400)}" alt="Ảnh ${i+1}">${ro?'':`<button class="x" data-rm="${i}" title="Bỏ ảnh">✕</button>`}</span>`).join('')}</div></div>`;
@@ -116,9 +124,9 @@ function parts(){const ro=locked();let h='';
  if(has('viet'))h+=`<div class="part"><h4>${GB.icon('viet')} Câu trả lời</h4><textarea id="viet" ${ro?'readonly':''} placeholder="Em gõ bài làm vào đây…"></textarea><div class="wc" id="wc"></div></div>`;
  if(has('web')&&!kho())h+=`<div class="part"><h4>${GB.icon('web')} Làm trên web</h4><label class="chk"><input type="checkbox" id="web" ${ro?'disabled':''}> Em đã làm xong bài trên web</label></div>`;
  $('parts').innerHTML=h;
- if($('viet')){const v=$('viet');v.value=NP&&NP.viet!=null&&!localStorage.getItem(dkey())?NP.viet:(localStorage.getItem(dkey())||(NP?NP.viet:''));
+ if($('viet')){const v=$('viet');v.value=localStorage.getItem(dkey())||npViet();
   const wc=()=>{const n=(v.value.trim().match(/\S+/g)||[]).length;$('wc').textContent=n+' từ'};wc();
-  v.oninput=()=>{wc();try{localStorage.setItem(dkey(),v.value)}catch(e){}}}
+  v.oninput=()=>{wc();try{localStorage.setItem(dkey(),v.value)}catch(e){}};guardViet(live)}
  if($('web'))$('web').checked=!!(NP&&NP.web);
  document.querySelectorAll('[data-in]').forEach(inp=>inp.onchange=pickFiles);
  if($('rb'))$('rb').onclick=rec}
@@ -146,7 +154,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!
  if(f.saved&&!confirm('Bỏ phần này khỏi bài nộp?'))return;F.splice(+b.dataset.rm,1);keepText();parts()});
 async function send(){const b=$('send'),m=$('msg');m.textContent='';m.className='small';
  if(REC)return m.textContent='Em dừng ghi âm trước khi nộp nhé.';
- const viet=$('viet')?$('viet').value:'',web=$('web')?$('web').checked:false;
+ const vt=$('viet')?$('viet').value:'',viet=vt.trim()&&!gv?vt.slice(0,19800)+'\n\n['+VB.logText(roi())+']':vt,web=$('web')?$('web').checked:false;
  if(!F.length&&!viet.trim()&&!web){m.className='err';return m.textContent='Em chưa có bài làm để nộp.'}
  const miss=[];if(has('anh')&&!F.some(f=>f.loai==='anh'))miss.push('ảnh');if(has('video')&&!F.some(f=>f.loai==='video'))miss.push('video');if(has('ghiam')&&!F.some(f=>f.loai==='ghiam'))miss.push('ghi âm');if(has('viet')&&!viet.trim())miss.push('câu trả lời');
  if(miss.length&&!confirm('Em chưa có '+miss.join(', ')+'. Vẫn nộp bài?'))return;
@@ -157,7 +165,7 @@ async function send(){const b=$('send'),m=$('msg');m.textContent='';m.className=
    const o=f.loai==='anh'?await GB.photo(f.file):f;
    const up=await GB.upload(hv.token,{blob:o.blob,data:o.data,mime:o.mime,ten:o.ten});Object.assign(f,{saved:1,id:up.id});delete f.blob;delete f.data;out.push(up)}
   m.textContent='Đang nộp bài…';
-  const j=await ST.call('submitTask',{token:hv.token,id:ID,viet,web,files:out});NP=j.np;F=NP.files.map(f=>Object.assign({saved:1},f));
+  const j=await ST.call('submitTask',{token:hv.token,id:ID,viet,web,files:out});NP=j.np;if(VG)VG.stop();VG=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});F=NP.files.map(f=>Object.assign({saved:1},f));
   try{localStorage.removeItem(dkey())}catch(e){}
   render();window.scrollTo({top:0,behavior:'smooth'});
   const t=document.createElement('div');t.className='card done';t.innerHTML='<b>✓ Đã nộp bài cho cô.</b> <span class="muted">Cô chấm xong, điểm và nhận xét sẽ hiện ở đây.</span>';$('main').insertBefore(t,$('main').children[1]||null)}
