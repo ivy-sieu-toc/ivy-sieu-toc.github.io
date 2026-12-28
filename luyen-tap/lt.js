@@ -185,7 +185,7 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
     const fi = kn ? -1 : secs.findIndex((x) => x.type === "essay" && minW(x) >= 150), full = fi < 0 ? null : secs[fi];
     /* mọi phần Writing và mọi bài "viết câu" (cả trong Ngữ pháp): chặn dán, canh rời trang (viet.js) */
     const viet = kn ? kn.k === "viet" : /^viet/.test(skill), canh = viet || secs.some((x) => x.type === "write" || x.type === "essay");
-    const vb = !canh ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=4"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    const vb = !canh ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=5"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     if (vb) vb.catch(() => {});
     let vguard = null;
 

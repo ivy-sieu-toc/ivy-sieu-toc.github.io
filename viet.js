@@ -10,6 +10,8 @@
 .vb-gate h3{margin:0 0 6px;font-size:19px}.vb-gate p{margin:0 auto 12px;max-width:52ch}
 .vb-btn{font:inherit;font-weight:700;min-height:46px;padding:8px 24px;border-radius:12px;border:0;background:#BB0000;color:#fff;cursor:pointer}.vb-btn:hover{background:#7a0000}
 .vb-note{background:#fff4e0;border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:600}.vb-note:empty{display:none}
+.chart,.chart img{-webkit-touch-callout:none;-webkit-user-drag:none}
+html.vb-live,html.vb-live body{overscroll-behavior-y:contain}
 .vb-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px)}
 .vb-log{font-size:14px;color:#6A6C78;margin:8px 0 0}
 .vb-crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
@@ -38,8 +40,10 @@
     const gates = covers.filter((c) => !covers.includes(c.previousElementSibling)).map((c) => { const g = document.createElement("div"); g.className = "vb-gate vb-off"; c.before(g); return g; });
     if (ta) ta.after(note); else document.body.appendChild(note);
     const L = () => o.log();
-    const FS = document.fullscreenEnabled && matchMedia("(hover:hover) and (pointer:fine)").matches; /* chỉ máy tính: điện thoại có bàn phím ảo */
-    let live = !!o.live, inFS = live && !!document.fullscreenElement, noteT = 0, freeT = 0;
+    /* điện thoại, iPad: ẩn bàn phím, kéo trang, giữ tay vào ảnh cũng làm trang mất tiêu điểm nên chỉ tính khi trang bị ẩn hẳn; iPad vuốt xuống là thoát toàn màn hình */
+    const PC = matchMedia("(hover:hover) and (pointer:fine)").matches && !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+    const FS = document.fullscreenEnabled && PC;
+    let live = !!o.live, inFS = live && !!document.fullscreenElement, noteT = 0, freeT = 0, leaving = false;
 
     const tell = (m) => { clearTimeout(noteT); note.textContent = m; noteT = setTimeout(() => (note.textContent = ""), 6000); };
     function cover(h, p, btn) {
@@ -51,27 +55,36 @@
       covers.forEach((c) => c.classList.add("vb-off"));
     }
     const open = () => { gates.forEach((g) => g.classList.add("vb-off")); covers.forEach((c) => c.classList.remove("vb-off")); };
+    /* đang viết thì tắt "kéo xuống để tải lại trang" của điện thoại */
+    const pull = () => document.documentElement.classList.toggle("vb-live", live && !!o.on());
     function arm() {
       if (!o.on()) return;
-      back(); live = true; open(); o.save();
+      back(); live = true; open(); o.save(); pull();
       if (FS && !document.fullscreenElement) { try { document.documentElement.requestFullscreen().then(() => (inFS = true), () => {}); } catch (e) {} }
     }
     function away(at) {
       const l = L(); if (!live || !o.on() || l.out || (at || Date.now()) < freeT) return;
-      l.n++; l.out = at || Date.now(); o.save();
+      l.n++; l.out = at || Date.now(); l.un = leaving ? 1 : 0; o.save();
       cover(`⚠ Em đã rời trang viết bài (lần ${l.n})`, "Khi đang làm bài viết, em không mở tab hay ứng dụng khác. Lần rời trang này được ghi lại và gửi cô cùng bài làm.", "Quay lại viết tiếp");
     }
-    function back() { const l = L(); if (l.out) { l.t += Math.max(0, Date.now() - l.out) / 1000; l.out = 0; o.save(); } }
+    function back() { const l = L(); if (l.out) { l.t += Math.max(0, Date.now() - l.out) / 1000; l.out = 0; l.un = 0; o.save(); } }
     function refresh() {
-      if (!o.on()) { live = false; open(); note.textContent = ""; if (inFS && document.fullscreenElement) document.exitFullscreen().catch(() => {}); inFS = false; return; }
+      if (!o.on()) { live = false; pull(); open(); note.textContent = ""; if (inFS && document.fullscreenElement) document.exitFullscreen().catch(() => {}); inFS = false; return; }
       if (live) return;
       if (o.start) cover(o.start.h, o.start.p, o.start.btn);
       else cover(ta.value.trim() ? "Viết tiếp bài của em" : "✍️ Viết cả bài như thi thật", "Em tự gõ bài, không dán chữ vào ô viết và không mở tab khác. Mỗi lần rời trang đều được ghi lại và gửi cô cùng bài viết.", ta.value.trim() ? "Viết tiếp" : "Bắt đầu viết");
     }
 
     document.addEventListener("visibilitychange", () => (document.hidden ? away() : back()), sig);
-    /* cửa sổ khác nằm cạnh hoặc đè lên: trang vẫn hiện nhưng mất tiêu điểm */
-    window.addEventListener("blur", () => { const at = Date.now(); setTimeout(() => { if (!ctl.signal.aborted && !document.hasFocus()) away(at); }, 700); }, sig);
+    /* máy tính: cửa sổ khác nằm cạnh hoặc đè lên thì trang vẫn hiện nhưng mất tiêu điểm. Dưới 3 giây (thông báo, bộ gõ…) thì bỏ qua */
+    let blurT = 0;
+    if (PC) window.addEventListener("blur", () => { const at = Date.now(); clearTimeout(blurT); blurT = setTimeout(() => { if (!ctl.signal.aborted && !document.hasFocus()) away(at); }, 3000); }, sig);
+    window.addEventListener("focus", () => clearTimeout(blurT), sig);
+    /* tải lại trang (kéo xuống, F5) không phải mở tab khác: lần vừa ghi lúc trang đóng thì bỏ đi */
+    window.addEventListener("pagehide", () => (leaving = true), sig);
+    window.addEventListener("pageshow", () => (leaving = false), sig);
+    const nav = performance.getEntriesByType("navigation")[0], l0 = L();
+    if (l0.out && l0.un && nav && nav.type === "reload") { l0.n = Math.max(0, l0.n - 1); l0.out = l0.un = 0; o.save(); }
     window.addEventListener("focus", () => { if (!document.hidden) back(); }, sig);
     document.addEventListener("fullscreenchange", () => {
       if (document.fullscreenElement || !inFS) return;
@@ -80,8 +93,8 @@
     document.addEventListener("click", (e) => {
       if (o.free && e.target.closest(o.free)) { freeT = Date.now() + 3000; return; }
       /* sang phần khác trong web, cùng tab: không tính là rời trang */
-      const a = e.target.closest("a[href]"); if (a && !a.target && a.origin === location.origin && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.pathname + a.search !== location.pathname + location.search) live = false;
-    }, { signal: ctl.signal, capture: true });
+      const a = e.target.closest("a[href]"); if (a && !e.defaultPrevented && !a.target && a.origin === location.origin && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.pathname + a.search !== location.pathname + location.search) live = false;
+    }, sig);
 
     /* chặn dán, kéo thả; bàn phím điện thoại dán qua gợi ý thì nhận ra vì chữ tăng quá nhanh trong 1 lần */
     const NO = "Em tự gõ bài nhé: ô này không cho dán chữ.";
@@ -99,7 +112,7 @@
 
     refresh();
     /* stop: gỡ canh khi trang vẽ lại ô viết */
-    return { arm, refresh, live: () => live, stop() { ctl.abort(); clearTimeout(noteT); gates.forEach((g) => g.remove()); note.remove(); } };
+    return { arm, refresh, live: () => live, stop() { ctl.abort(); clearTimeout(noteT); clearTimeout(blurT); document.documentElement.classList.remove("vb-live"); gates.forEach((g) => g.remove()); note.remove(); } };
   }
 
   /* ---------- chấm 4 tiêu chí ---------- */
