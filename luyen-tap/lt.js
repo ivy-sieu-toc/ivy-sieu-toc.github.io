@@ -180,10 +180,12 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
     const items = []; let N = 0; const secs = S.sections || [];
     const knAsg = () => kn && window.ST && ((ST.get("asg") || {}).ids || []).includes(knId(W.n, kn.k, kn.p));
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
-    /* bài viết cả bài (từ 150 từ): chặn dán, canh rời trang, chấm 4 tiêu chí IELTS (viet.js) */
+    /* bài viết cả bài (từ 150 từ): chấm 4 tiêu chí IELTS (viet.js) */
     const minW = (sec) => ((sec.checks || []).find((c) => c.wc) || {}).wc || 0;
     const fi = kn ? -1 : secs.findIndex((x) => x.type === "essay" && minW(x) >= 150), full = fi < 0 ? null : secs[fi];
-    const vb = !full ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=3"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    /* mọi phần Writing và mọi bài "viết câu" (cả trong Ngữ pháp): chặn dán, canh rời trang (viet.js) */
+    const viet = kn ? kn.k === "viet" : /^viet/.test(skill), canh = viet || secs.some((x) => x.type === "write" || x.type === "essay");
+    const vb = !canh ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=4"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     if (vb) vb.catch(() => {});
     let vguard = null;
 
@@ -220,7 +222,7 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       m.querySelectorAll("input:not(.name),textarea,select").forEach((el) => el.disabled = true);
       m.querySelectorAll(".rec .b").forEach((b) => b.disabled = true);
       const pct = res.tong ? Math.round(100 * res.dung / res.tong) : 0;
-      document.getElementById("score").innerHTML = `<div class="big">${saved.ai ? "Band " + res.dung : `${res.dung}<small> / ${res.tong}</small>`}</div><p>${E(saved.name || "")} · ${saved.ai ? "" : pct + "% · "}${saved.ai ? "Chấm theo 4 tiêu chí IELTS Writing, xem nhận xét ở cuối bài viết." : pct >= 80 ? "Rất tốt! 🎉" : pct >= 50 ? "Khá rồi, xem lại các câu sai nhé." : "Em xem lại đáp án và từ vựng rồi luyện lại nhé."}</p><div class="tally">${res.marks.map((x) => `<i class="${x ? "y" : "x"}"></i>`).join("")}</div>`;
+      document.getElementById("score").innerHTML = `<div class="big">${saved.ai ? "Band " + res.dung : `${res.dung}<small> / ${res.tong}</small>`}</div><p>${E(saved.name || "")} · ${saved.ai ? "" : pct + "% · "}${saved.ai ? "Chấm theo 4 tiêu chí IELTS Writing, xem nhận xét ở cuối bài viết." : pct >= 80 ? "Rất tốt! 🎉" : pct >= 50 ? "Khá rồi, xem lại các câu sai nhé." : "Em xem lại đáp án và từ vựng rồi luyện lại nhé."}</p>${!full && roiText() ? `<p class="vb-log">${E(roiText())}</p>` : ""}<div class="tally">${res.marks.map((x) => `<i class="${x ? "y" : "x"}"></i>`).join("")}</div>`;
       document.getElementById("submit").disabled = true;
       document.getElementById("redo").hidden = false;
       document.getElementById("msg").textContent = report || kn ? "" : "Bài đã nộp.";
@@ -249,9 +251,9 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       if (!a) return;
       const q = a.kq && a.kq.phan_tram !== "" ? a.kq : null;
       if (q && Math.round(100 * g.dung / g.tong) <= +q.phan_tram) return say(`Điểm cao nhất đã gửi cô: ${q.dung}/${q.tong}.`);
-      ST.report(aid, { dung: g.dung, tong: g.tong, chi_tiet: `${s.ho_ten} – Tuần ${W.n} ${SK[skill].en} · ${SK[skill].vi} – ${g.dung}/${g.tong}\n` + g.lines.join("\n") });
+      ST.report(aid, { dung: g.dung, tong: g.tong, chi_tiet: `${s.ho_ten} – Tuần ${W.n} ${SK[skill].en} · ${SK[skill].vi} – ${g.dung}/${g.tong}\n` + g.lines.concat(roiText() || []).join("\n") });
     }
-    const detail = (dung, tong, lines) => `${saved.name} – ${W.exam ? W.exam.title : "Tuần " + W.n + " " + SK[skill].en} – ${dung}/${tong}\n` + lines.join("\n");
+    const detail = (dung, tong, lines) => `${saved.name} – ${W.exam ? W.exam.title : "Tuần " + W.n + " " + SK[skill].en} – ${dung}/${tong}\n` + lines.concat(roiText() || []).join("\n");
     /* chấm cả bài bằng AI; send = gửi điểm band/9 cho cô (lần luyện thêm thì không gửi) */
     async function gradeEssay(g, send, auto) {
       if (!full) return;
@@ -425,7 +427,7 @@ ${it.model ? `<details class="model"><summary>Bài mẫu tham khảo (đọc sau
           items.push({ n, empty: () => !m.querySelector("#" + k).value.trim(), check() {
             let ok;
             if (c.wc) ok = wcount() >= c.wc; else if (c.use) ok = usedList().length >= c.use; else ok = !!(m.querySelector("#" + ck) || {}).checked;
-            return { ok, user: c.t, key: "", extra: ci === 0 ? `--- Bài viết (${wcount()} từ) ---\n${m.querySelector("#" + k).value}\n---${sec === full && saved.roi && window.VB ? "\n" + VB.logText(saved.roi) : ""}` : "" };
+            return { ok, user: c.t, key: "", extra: ci === 0 ? `--- Bài viết (${wcount()} từ) ---\n${m.querySelector("#" + k).value}\n---` : "" };
           }, mark(r) { const li = m.querySelector("#li-" + ck); if (li) li.style.color = r.ok ? "var(--ok)" : "var(--bad)"; } });
         });
         return `<div class="prompt">${sec.prompt}</div>
@@ -456,10 +458,30 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
           m.querySelectorAll("#" + k + "-u span").forEach((s, i) => s.classList.toggle("y", usedWord(t, sec.useful[i])));
         };
         ta.addEventListener("input", up); setTimeout(up, 0);
-        if (sec === full) vb.then(() => { vguard = VB.guard({ ta, on: () => !document.body.classList.contains("done"), log: () => (saved.roi = saved.roi || { n: 0, t: 0, out: 0 }), save }); }, () => {});
       });
     }
-    build();
+    /* che và canh các khối có ô làm bài; bài viết cả bài chỉ che ô viết để em đọc đề trước */
+    function wireGuard() {
+      if (!vb) return;
+      vb.then(() => {
+        const covers = [], fields = [];
+        secs.forEach((sec, i) => {
+          const el = m.querySelector("#s" + i); if (!el) return;
+          if (sec.type === "essay") { const t = el.querySelector("textarea.essay"); covers.push(t); fields.push(t); }
+          else if (sec.type === "write" || (viet && el.querySelector("[data-k]"))) { covers.push(el); fields.push(...el.querySelectorAll("textarea,input.gap,input[type=text]")); }
+        });
+        if (!covers.length) return;
+        const o = { on: () => !document.body.classList.contains("done"), log: () => (saved.roi = saved.roi || { n: 0, t: 0, out: 0 }), save };
+        if (covers.length === 1 && fields[0] === covers[0]) o.ta = fields[0];
+        else {
+          const v = Object.keys(saved.v).length && saved.roi;
+          Object.assign(o, { fields, covers, start: { h: v ? "Làm tiếp bài của em" : "✍️ " + (viet ? "Phần Writing" : "Phần viết câu") + ": em tự làm", p: "Em tự gõ, không dán chữ và không mở tab khác khi đang làm. Mỗi lần rời trang đều được ghi lại và gửi cô cùng bài làm.", btn: v ? "Làm tiếp" : "Bắt đầu làm" } });
+        }
+        vguard = VB.guard(o);
+      }, () => {});
+    }
+    const roiText = () => (vb && window.VB && saved.roi ? VB.logText(saved.roi) : "");
+    build(); wireGuard();
   }
 
   /* ---------- âm thanh ---------- */
