@@ -1,10 +1,10 @@
 /* Tạo đề Listening cuối khóa: nghe-cuoi-khoa/dNN/{index.html,data.js}, trang danh sách, khối lessons.js.
  * Nội dung ở nghe-cuoi-khoa/src/dNN.js; audio đề để ở dNN/audio.mp3. Chạy từ gốc repo: node nghe-cuoi-khoa/build.js */
 const fs = require("fs"), path = require("path");
-const ROOT = path.join(__dirname, ".."), D = __dirname, V = "1", LTV = "9", CSSV = "7";
+const ROOT = path.join(__dirname, ".."), D = __dirname, V = "2", LTV = "17", CSSV = "8";
 const pad = (n) => String(n).padStart(2, "0"), id = (T) => "nghe-cuoi-khoa/d" + pad(T.n);
 const tests = fs.readdirSync(path.join(D, "src")).filter((f) => /^d\d\d\.js$/.test(f)).sort().map((f) => require(path.join(D, "src", f)));
-const count = (T) => T.sections.filter((s) => s.w !== 0).reduce((n, s) => n + (s.items ? s.items.length : (s.paras.join(" ").match(/\[\[/g) || []).length), 0);
+const count = (T) => T.sections.filter((s) => s.w !== 0).reduce((n, s) => n + (s.items ? s.items.length : ((s.paras || []).join(" ").match(/\[\[/g) || []).length), 0);
 
 const head = (title, body) => `<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,7 @@ ${body}
 `;
 const list = tests.map((T) => {
   const dir = path.join(D, "d" + pad(T.n)), c = count(T), title = "Listening Đề " + T.n + " · " + T.title;
+  if (T.cho && T.cho.length && !process.argv.includes("--nhap")) throw new Error("Đề " + T.n + " còn thiếu đáp án: " + T.cho.join(", ") + " (thêm --nhap để dựng bản nháp)");
   if (c !== 10) throw new Error("Đề " + T.n + " có " + c + " câu");
   if (!fs.existsSync(path.join(dir, "audio.mp3"))) throw new Error("Đề " + T.n + " thiếu audio.mp3");
   const data = { exam: { id: id(T), title, kick: "Luyện thi cuối khóa · Listening · Đề " + T.n + " · " + T.topic, h1: "🎧 " + T.title, sub: T.sub, back: "nghe-cuoi-khoa/", backLabel: "Đề Listening cuối khóa" },

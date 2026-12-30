@@ -42,6 +42,7 @@ Giáo viên xem đáp án: thêm `#ivy-gv-check` vào cuối link bài.
 ## Listening cuối khóa (`nghe-cuoi-khoa/`)
 - Sửa đề ở `nghe-cuoi-khoa/src/dNN.js`, audio đề ở `dNN/audio.mp3`, chạy `node nghe-cuoi-khoa/build.js` (tạo `data.js`, trang đề, trang danh sách, khối "Luyện thi Listening" trong `lessons.js`). Mỗi đề đúng 10 câu tính điểm.
 - Phần có `w: 0` (khởi động) không tính điểm, chỉ ghi lại trong chi tiết bài làm; `from` = đánh số lại từ câu đó. Audio câu ngắn `d01/a/pN.mp3`: giọng Kokoro, tạo bằng `luyen-tap/kn-audio.py`.
+- Bài 2 bước (`d03`): `buoc: 1` + `once: true` = audio chạy 1 lần, không dừng, không tua (tải lại trang thì nghe tiếp chỗ đang dở), nộp là gửi điểm cho cô; `buoc: 2` mở sau đó, đáp án Part 1 chỉ hiện khi nộp xong bước 2.
 
 ## Speaking thi thử cuối khóa (`noi-cuoi-khoa/`)
 - Nguồn: Doc "[ST] Bộ test Speaking cuối khoá" (12 topic Part 1, 18 cue card Part 2). Mỗi đề `dNN` = Part 1 (topic mở đầu Work and study / House and home + 1 topic gần cue card, 8 câu) + Part 2 (cue card NN). Không có Part 3 (thi cuối khóa chỉ Part 1 & 2); điểm gộp Part 1 40% + Part 2 60%.

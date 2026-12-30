@@ -7,6 +7,7 @@ window.ST_LESSONS = [
   /* >>> Luyện thi Listening (tạo bởi nghe-cuoi-khoa/build.js) */
   { id: "nghe-cuoi-khoa/d01", skill: "Luyện thi cuối khóa · Listening", ic: "🎧", title: "Listening Đề 1 · Family Visit", sub: "Travel & City · Part 1 · 10 câu · Note completion" },
   { id: "nghe-cuoi-khoa/d02", skill: "Luyện thi cuối khóa · Listening", ic: "🎧", title: "Listening Đề 2 · Guitar Group", sub: "Hobbies & Leisure · Part 1 · 10 câu · Form completion, Table completion" },
+  { id: "nghe-cuoi-khoa/d03", skill: "Luyện thi cuối khóa · Listening", ic: "🎧", title: "Listening Đề 3 · Fridge Repair Report", sub: "Shopping & Services · Part 1 · 10 câu · Note completion" },
   /* <<< Luyện thi Listening */
   /* >>> Luyện thi Reading (tạo bởi doc-cuoi-khoa/build.js) */
   { id: "doc-cuoi-khoa/d01", skill: "Luyện thi cuối khóa · Reading · Tuần 1", ic: "📖", title: "Reading Đề 1 · Drawing the City", sub: "Hobbies & Leisure · 13 câu · 20 phút · Matching headings, True / False / Not Given, Summary completion" },
