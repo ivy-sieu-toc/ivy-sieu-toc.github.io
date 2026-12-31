@@ -191,3 +191,8 @@ body:not(.done):not(.gvm) .mdl-lock::after{content:" – nộp bài rồi mới 
 .passage .pl+*{margin-left:0}
 details.goal>summary{cursor:pointer}
 [hidden]{display:none!important}
+/* bài nghe 2 bước: nghe 1 lần, chưa lộ đáp án tới khi xong bước 2 */
+.once .oncebar{flex:1 1 140px;height:8px;border-radius:99px;background:#fff;overflow:hidden}.once .oncebar i{display:block;height:100%;width:0;background:var(--acc)}.once .btn[hidden]{display:none}.once .msg{flex:1 1 100%}
+.b1x .b1 .gfb.x{font-size:0}.b1x .b1 .gfb{display:inline}.b1x .b1 .gfb.x::after{content:"✗";font-size:15px}
+.dlg p{margin:0 0 10px;padding-left:86px;position:relative}.dlg p>b.sp{position:absolute;left:0;color:var(--acc)}
+@media(max-width:560px){.dlg p{padding-left:0}.dlg p>b.sp{position:static;display:block}}

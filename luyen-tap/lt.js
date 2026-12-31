@@ -188,13 +188,15 @@ ${s ? `<div class="wrap">${flowNav(W.n, fk, fp)}</div>` : ""}
     const vb = !canh ? null : window.VB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = ROOT() + "viet.js?v=5"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     if (vb) vb.catch(() => {});
     let vguard = null;
+    /* bài 2 bước (sec.buoc 1 | 2): bước 1 làm như thi thật, nộp là có điểm và gửi cô ngay; bước 2 mới mở, điểm vẫn là điểm bước 1 */
+    const two = secs.some((x) => x.buoc === 2);
 
     function build() {
     let html = `<div class="card goal"><h2>Mục tiêu (outcomes)</h2><p style="margin:0">${E(S.goal || "")}</p>${S.note ? `<p class="msg" style="margin:6px 0 0">${S.note}</p>` : ""}</div>
 ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <b>Chấm bài</b> ở cuối trang, điểm tự gửi cho cô. Làm lại thì cô thấy điểm cao nhất.</div>` : ""}
 <div class="card who"${kn ? " hidden" : ""}><label for="name">Họ và tên</label><input class="name" id="name" type="text" autocomplete="name" placeholder="Nhập họ tên"><span class="msg">Làm xong bấm <b>Nộp bài</b> ở cuối trang (nộp 1 lần).</span></div>
 <div class="score" id="score"></div>`;
-    const body = secs.map((sec, i) => renderSec(sec, "s" + i)).join("");
+    const body = !two ? secs.map((sec, i) => renderSec(sec, "s" + i)).join("") : [1, 2].map((b) => `<div class="buoc b${b}"${b === 2 ? " hidden" : ""}>${secs.map((sec, i) => (sec.buoc === b ? renderSec(sec, "s" + i) : "")).join("")}</div>`).join("");
     if (S.passages) {
       const ps = S.passages;
       html += `<div class="read"><article class="passage" id="passage">${ps.length > 1 ? `<div class="ptabs">${ps.map((p, i) => `<button data-p="${i}" class="${i ? "" : "on"}">${E(p.tab || "Text " + (i + 1))}</button>`).join("")}</div>` : ""}${ps.map((p, i) => `<div class="pp" data-p="${i}" ${i ? "hidden" : ""}><h2>${E(p.title)}</h2>${p.paras.map((t) => `<p>${t}</p>`).join("")}${p.src ? `<p class="msg">${E(p.src)}</p>` : ""}</div>`).join("")}</article><div>${body}</div></div>`;
@@ -230,9 +232,10 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
         const go = nx ? { h: partUrl(W.n, k, nx), t: "Phần tiếp theo: " + nx.t } : k === "nen" ? { h: hubUrl(W.n, "nghe"), t: "Sang Listening" } : { h: hubUrl(W.n, k), t: "Về Tuần " + W.n };
         document.getElementById("next").innerHTML = `<a class="btn nxt" href="${go.h}">${E(go.t)} →</a>`; }
     }
-    function grade() {
+    function grade(b) {
       let dung = 0, tong = 0; const marks = [], lines = [];
       items.forEach((it) => {
+        if (b && it.buoc !== b) return;
         const r = it.check(); const w = it.weight == null ? 1 : it.weight;
         it.mark(r);
         if (!w) { if (it.log) lines.push(it.log(r)); return; } /* phần khởi động: không tính điểm, chỉ ghi lại cho cô xem */
@@ -321,6 +324,7 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       saved.done = false; save();
       document.getElementById("score").insertAdjacentHTML("beforebegin", `<div class="card"><b>🆕 Phần này có thêm ${them} câu.</b> Câu em đã viết và điểm cũ vẫn còn. Em làm tiếp câu mới rồi bấm <b>Chấm bài</b>.</div>`);
     }
+    if (two) return twoSteps(grade, lock, detail, nameEl);
     if (saved.done) { const g = grade(); lock(saved.res, false); if (kn && knAsg()) sendKn(g); gradeEssay(g, true, false); }
     else if (saved.redo) {
       const b = document.getElementById("submit");
@@ -329,6 +333,36 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
     }
 
     }
+    function twoSteps(grade, lock, detail, nameEl) {
+      const btn = document.getElementById("submit"), msg = document.getElementById("msg"), sc = document.getElementById("score"), [b1, b2] = m.querySelectorAll(".buoc");
+      const enough = (b) => { const n = items.filter((it) => it.buoc === b && it.empty && it.empty()).length; return !n || confirm(`Còn ${n} câu chưa làm. Em vẫn nộp chứ?`); };
+      const send = (lines) => { if (window.ST) ST.report(id, { dung: saved.res.dung, tong: saved.res.tong, chi_tiet: detail(saved.res.dung, saved.res.tong, lines) }); };
+      const open2 = () => {
+        document.body.classList.add("b1x"); b2.hidden = false;
+        b1.querySelectorAll("input,select,textarea").forEach((el) => el.disabled = true);
+        const g = grade(1), R = saved.res;
+        sc.style.display = "block"; sc.innerHTML = `<div class="big">${R.dung}<small> / ${R.tong}</small></div><p>${E(saved.name || "")} · Điểm Part 1. Đáp án hiện khi em nộp xong Bước 2.</p><div class="tally">${g.marks.map((x) => `<i class="${x ? "y" : "x"}"></i>`).join("")}</div>`;
+        btn.textContent = "📤 Nộp Bước 2"; btn.disabled = false; msg.textContent = "";
+        return g;
+      };
+      const wait = () => { btn.textContent = "📤 Nộp Part 1, xem điểm"; btn.disabled = !saved.heard && !GV(); msg.textContent = btn.disabled ? "Nút nộp mở khi audio chạy hết." : ""; };
+      wireOnce(m, saved, save, wait);
+      if (GV()) { b2.hidden = false; }
+      if (saved.done) { grade(); open2(); document.body.classList.remove("b1x"); lock(saved.res, false); document.getElementById("redo").hidden = true; return; }
+      if (saved.res) open2(); else wait();
+      btn.onclick = () => {
+        if (!(saved.name || "").trim()) { msg.textContent = "Em nhập họ tên trước khi nộp nhé."; nameEl.focus(); return; }
+        if (!saved.res) {
+          if (!enough(1)) return;
+          const g = grade(1); saved.res = { dung: g.dung, tong: g.tong, marks: g.marks }; save();
+          open2(); sc.scrollIntoView({ behavior: "smooth" }); send(g.lines.concat("Bước 2: chưa nộp")); return;
+        }
+        if (!enough(2)) return;
+        const g = grade(); saved.done = true; save();
+        document.body.classList.remove("b1x"); lock(saved.res, true); document.getElementById("redo").hidden = true; send(g.lines);
+        sc.scrollIntoView({ behavior: "smooth" });
+      };
+    }
     /* ---------- các dạng bài ---------- */
     function head(sec) { return `${sec.title ? `<h2 class="sec">${E(sec.title)}</h2>` : ""}${sec.inst ? `<p class="inst">${sec.inst}</p>` : ""}`; }
     function renderSec(sec, sid) {
@@ -336,6 +370,7 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
       if (!f) return "";
       if (sec.from) N = sec.from - 1; /* đánh số lại từ câu này */
       const i0 = items.length, h = f(sec, sid);
+      if (sec.buoc) items.slice(i0).forEach((it) => { it.buoc = sec.buoc; });
       if (sec.w === 0) items.slice(i0).forEach((it) => { it.weight = 0; it.log = (r) => `${sec.tag || sec.title}, câu ${it.n}: ${String(r.user || "(bỏ trống)").replace(/\s+/g, " ")}${r.free ? "" : r.ok ? " (đúng)" : ` (sai, đáp án ${r.key})`}`; });
       return `<section class="card" id="${sid}"${sec.p != null ? ` data-sp="${sec.p}"` : ""}>${head(sec)}${h}</section>`;
     }
@@ -390,6 +425,7 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
         }).join("") + tr;
       },
       gap(sec, sid) {
+        const aud = !sec.audio ? "" : sec.once && !GV() ? oncePlayer(sec.audio) : player(sec.audio);
         let j = 0;
         const paraHtml = (p) => p.replace(/\[\[(.+?)\]\]/g, (_, raw) => {
           const keyRaw = raw.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
@@ -397,7 +433,7 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
           items.push({ n, empty: () => !m.querySelector(`#${k}`).value.trim(), check() { const u = m.querySelector(`#${k}`).value; return { ok: alts(keyRaw).some((a) => norm(a) === norm(u)), user: u.trim(), key: ans }; }, mark(r) { const el = m.querySelector(`#${k}`); el.classList.add("g", r.ok ? "right" : "wrong"); el.nextElementSibling.textContent = r.ok ? "✓" : "→ " + ans; el.nextElementSibling.classList.toggle("x", !r.ok); } });
           return `<span class="gn">${n}</span><input class="gap ${words > 2 || ans.length > 14 ? "w3" : words > 1 || ans.length > 9 ? "w2" : ""}" id="${k}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${n}"><span class="gfb ${GV() ? "k" : ""}">${GV() ? "(" + E(ans) + ")" : ""}</span>`;
         });
-        return (sec.audio ? player(sec.audio) : "") + (sec.bank ? `<div class="bank">${sec.bank.map((b) => `<span>${E(b)}</span>`).join("")}</div>` : "") +
+        return aud + (sec.bank ? `<div class="bank">${sec.bank.map((b) => `<span>${E(b)}</span>`).join("")}</div>` : "") +
           `<div class="txt">${(sec.paras || []).map((p) => /^<(table|h\d|div|ul)/.test(p) ? paraHtml(p) : `<p>${paraHtml(p.replace(/^\d+\.\s+/, "").replace(/\((\d+)\.\s*([^)]*)\)/g, "($2)"))}</p>`).join("")}</div>` +
           ((sec.script || sec.tts) ? `<div class="script"><b>Transcript (hiện sau khi nộp)</b>${(sec.script || sec.tts).map((p) => `<p>${E(p.replace(/^[a-z]{2}_[a-z]+\|/, ""))}</p>`).join("")}</div>` : "");
       },
@@ -406,7 +442,7 @@ ${knAsg() ? `<div class="card"><b>📌 Cô đã giao phần này.</b> Em bấm <
         return (sec.items || []).map((it, j) => {
           const n = ++N, k = sid + "-" + j;
           items.push({ n, empty: () => !m.querySelector("#" + k).value.trim(), check() { return { ok: false, free: true, user: m.querySelector("#" + k).value.trim(), key: it.a }; }, mark() { m.querySelector("#q-" + k + " .fb").style.display = "block"; m.querySelector("#q-" + k + " .fb .r").innerHTML = "Câu mẫu: " + E(it.a); } });
-          return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div class="cue">${E(it.q)}</div></div><textarea class="line" id="${k}" data-k="${k}" rows="1" style="min-height:46px" spellcheck="false" aria-label="Câu ${n}" placeholder="Viết lại câu bằng lời của em…"></textarea>${fb(it.a)}</div>`;
+          return `<div class="q" id="q-${k}"><div class="qt"><span class="n">${n}</span><div class="cue">${E(it.q)}</div></div><textarea class="line" id="${k}" data-k="${k}" rows="1" style="min-height:46px" spellcheck="false" aria-label="Câu ${n}" placeholder="${E(sec.ph || "Viết lại câu bằng lời của em…")}"></textarea>${fb(it.a)}</div>`;
         }).join("");
       },
       write(sec, sid) {
@@ -498,6 +534,31 @@ ${sec.model ? `<details class="model" style="margin-left:0"><summary class="mdl-
   /* ---------- âm thanh ---------- */
   function player(src) {
     return `<div class="player"><audio controls preload="metadata" src="${E(src)}"></audio><div class="rate">${[0.75, 0.9, 1].map((r) => `<button type="button" data-rate="${r}" class="${r === 1 ? "on" : ""}">${r}×</button>`).join("")}</div></div>`;
+  }
+  /* nghe đúng 1 lần như thi thật: không tua, không dừng; tải lại trang thì nghe tiếp từ chỗ đang dở */
+  function oncePlayer(src) {
+    return `<div class="player once" data-src="${E(src)}"><button class="btn" type="button">▶ Bắt đầu nghe</button><div class="oncebar"><i></i></div><span class="msg" aria-live="polite">Audio chỉ chạy <b>1 lần</b>, không dừng, không tua lại. Em đọc trước câu hỏi rồi hãy bấm.</span></div>`;
+  }
+  function wireOnce(m, saved, save, onend) {
+    const box = m.querySelector(".player.once"); if (!box) return;
+    const b = box.querySelector("button"), bar = box.querySelector("i"), t = box.querySelector(".msg"), mm = (x) => Math.floor(x / 60) + ":" + pad(Math.floor(x % 60));
+    const end = () => { b.hidden = true; bar.style.width = "100%"; t.textContent = "Audio đã hết. Em kiểm tra lại câu trả lời rồi nộp bài."; };
+    if (saved.heard) return end();
+    if (saved.at > 0) { b.textContent = "▶ Nghe tiếp"; t.textContent = "Em đang nghe dở, audio chạy tiếp từ " + mm(saved.at) + "."; }
+    const a = new Audio(); a.preload = "auto"; a.src = box.dataset.src;
+    a.addEventListener("loadedmetadata", () => { if (saved.at > 0) a.currentTime = saved.at; });
+    a.addEventListener("timeupdate", () => {
+      if (a.paused || a.currentTime < (saved.at || 0)) return;
+      saved.at = a.currentTime; bar.style.width = 100 * a.currentTime / (a.duration || 1) + "%"; t.textContent = "🎧 Đang phát " + mm(a.currentTime) + " / " + mm(a.duration || 0);
+      if (Math.floor(a.currentTime) !== wireOnce.s) { wireOnce.s = Math.floor(a.currentTime); save(); }
+    });
+    a.addEventListener("playing", () => { b.hidden = true; });
+    a.addEventListener("pause", () => { if (!a.ended) { b.hidden = false; b.textContent = "▶ Nghe tiếp"; } });
+    a.addEventListener("ended", () => { saved.heard = true; save(); end(); onend(); });
+    const fail = () => { b.hidden = false; b.textContent = "▶ Thử lại"; t.textContent = "Chưa phát được audio. Em kiểm tra mạng rồi bấm lại."; };
+    a.addEventListener("error", fail);
+    b.onclick = () => { if (a.error) a.load(); a.play().catch(fail); };
+    if ("mediaSession" in navigator) ["seekbackward", "seekforward", "seekto", "previoustrack"].forEach((x) => { try { navigator.mediaSession.setActionHandler(x, () => {}); } catch (e) {} });
   }
   function wireAudio(m) {
     m.querySelectorAll(".player").forEach((p) => p.querySelectorAll("[data-rate]").forEach((b) => b.onclick = () => {
